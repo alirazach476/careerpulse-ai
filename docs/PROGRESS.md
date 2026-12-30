@@ -11,7 +11,7 @@
 | 7 Agentic AI | Done 2026-12-29 | LangGraph supervisor, task agents, validation agent, 18 typed tools, approval interrupt, 46-task evaluation; no language model; docs/architecture/06_agents.md |
 | 8 Full-stack application | Done 2026-12-29 | accounts and roles, resume intelligence, matching, job and company pages, Copilot page, tracker, reports, admin, methodology page; docs/architecture/07_app.md |
 | 9 | Done, **not deployed** | tests, monitoring, performance, security review, containers, CI, docs (`docs/ops/`) |
-| 10 | Done in part | skill graph, career-transition graph (see the Phase 10 section); other extensions deliberately not built |
+| 10 | Done in part | skill graph, career-transition graph, graph answers without a language model, Bayesian forecast (refused), French skill reading; streaming, learning-to-rank and new markets deliberately not built |
 
 # Decision log
 - D1 (2026-12-22): Repo root is the existing folder `CareerVision AI` (not a nested `careerpulse-ai/`). Package dirs follow the spec layout, created only when they hold code.
@@ -220,5 +220,22 @@
 
 ## Phase 10 additions (2026-12-30)
 - Built: skill knowledge graph (links, strength, families) and role-to-role career graph, with a page, API, tests and a measured check (`docs/architecture/08_graph.md`, `reports/graph/graph_eval.json`).
-- Not built, on purpose: Kafka, Spark and streaming ingestion (the data loads in batches and a laptop does not need them), advanced Bayesian forecasting (the history is too short for any forecast to beat a naive guess), learning-to-rank (no hiring or click outcomes exist to learn from, so any score would be checked only against itself), GraphRAG (the Copilot has no language model to write answers over a graph), multilingual NLP and new markets (need their own evaluation and, for markets, written permission).
+- Built later the same day (user asked for all three): (A) graph answers in the Copilot and the agent system, without a language model; (B) a Bayesian skill-demand forecast, tested; (C) French skill reading, tested. Details below.
+- Not built, on purpose: Kafka, Spark and streaming ingestion (the data loads in batches and a laptop does not need them), learning-to-rank (no hiring or click outcomes exist to learn from, so any score would be checked only against itself), new markets (need written permission per source).
 - Problems met: the first graph build lost its database connection because 370,000 role rows were being inserted when 251 were needed (fixed by keeping only the roles shown); a role-map query that recomputed each role's field was too slow, so the field is stored at build time.
+
+### Phase 10, part A: graph answers without a language model
+- New tools `related_skills` and `similar_roles` (`data_platform/rag/tools.py`, agent tools `get_related_skills`, `get_similar_roles`), a Copilot route for each, and a `graph` agent in the agent system. A question such as "What skills go well with Python?" or "Which roles are similar to data analyst?" reads the stored graph and lists links with the counts behind them. Unknown skills or roles get a refusal, not a guess. Every answer says the links are not career moves.
+- Measured (`python -m data_platform.rag.evaluate_graph`, `reports/graph/graphrag_eval.json`): 12 skill and 8 role questions all routed with the right skill or role read; 10 other questions stayed on their old routes; all 4 unknown-entity questions were refused by both the Copilot and the agent system; the agent's answer check removed 0 of its claims; none of the 90 questions in the older evaluation sets changed route. The 34 questions were written by the assistant after the rules, and the rules were adjusted when 5 of them failed, so this is a check that the feature works, not an independent score.
+- Found on the way: the pay route matched "learn" because it looked for "earn" inside words ("what should I learn alongside SQL" was answered as a pay question). Fixed with word boundaries; no question in the older sets changed.
+- Not claimed: that graph expansion improves job search. It was not built, because the existing title-match check could not tell whether widened results are better.
+
+### Phase 10, part B: Bayesian skill-demand forecast
+- `python -m data_platform.ml.forecast_bayes` (`reports/ml/forecast_bayes_eval.json`): a local-level model on the logit of each skill's monthly share, exact grid posterior over its two variances (Kalman filter), one version per skill and one with variances shared by the 30 skills. Same 240 one-month-ahead forecasts as the older models.
+- Result: still **no forecast is shown**. Its point error is 1.08 times the naive guess (worse), the data rules still fail (12 months, volume grew 19.6 times with collection). What improved is the range: its 80% interval holds 74 to 78% of real values; the naive range holds 52%. The forecasts page and `/api/v1/forecasts/skills` now show this measured result. Model card updated.
+
+### Phase 10, part C: French skill reading
+- French chosen because it is the largest non-English group with long text (20,936 French ads from France and Canada; Chinese ads are short, Russian collection was stopped by the owner). `data_platform/nlp/french.py` adds 270 French phrases for 95 taxonomy skills, used only for ads the language check calls French; English reading is untouched (a test checks identical output).
+- Measured on samples labelled by the assistant (not a human): over all 20,936 French ads, skills per ad rise from 3.88 to 5.88 and ads with no skill fall from 4,727 to 1,225; recall on 20 ads read in full rises from 9 of 36 named skills to 23 of 36; of 200 skills only the French reader found, 185 were right (92.5%, 95% interval 88 to 95%). Two phrases that failed in the labelled sample were dropped afterwards. Details and errors: `docs/model_cards/french_skill_reader.md`, `reports/nlp/french_skill_eval.json`.
+- Not applied to the warehouse: stored skills for French ads are unchanged until the owner approves re-reading them and rebuilding the report tables.
+

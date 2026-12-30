@@ -83,12 +83,28 @@ DOC_WORDS = re.compile(r"\b(models?|classifiers?|transformer|fine-?tuned?|embedd
                        r"pipeline|architecture|drift|psi|weights?|decisions?|how (do|can|to) i|why (is|are|does|do|was|were|did)|typical error|which approach|split|features?|baseline|limitations?|documentation|model card)\b")
 
 
+SIMILAR_ROLE = re.compile(r"similar (roles?|jobs?|careers?|positions?|titles?)|(roles?|jobs?|careers?|positions?) (are |is )?(similar|close|near|adjacent) to|(jobs?|roles?|careers?) like|alternative (careers?|roles?|jobs?)|(switch|move|transition|pivot)\w* (from|out of)|career (change|switch|move)|next role after|(roles?|jobs?) (neighbou?ring|related to)", re.I)
+RELATED_SKILL = re.compile(r"related (skills?|to)|skills? (related|similar|close|adjacent) to|(go|goes|pair|pairs|fit|fits) (well )?with|learn (next )?(after|alongside|with)|complement\w*|skills? like|similar skills?|what else .{0,20}(learn|know)|alongside", re.I)
+
+STRICT_RELATED = re.compile(r"related skills|skills? (are |is )?(related|similar|adjacent) to|similar skills?|skills? that go with", re.I)
+
+
+def graph_intent(q: str) -> str | None:
+    """Questions about links between skills or between roles. Needs a skill or role the data knows; otherwise the question goes to the ordinary routes."""
+    if SIMILAR_ROLE.search(q) and T.find_role(q): return "similar_roles"
+    if RELATED_SKILL.search(q) and T.find_skill(q): return "related_skills"
+    if STRICT_RELATED.search(q): return "related_skills"   # clearly a question about related skills, but the skill is unknown: the tool will say so instead of guessing
+    return None
+
+
 def intent(q: str) -> str:
     ql = q.lower()
     if DOC_WORDS.search(ql) and not re.search(r"how much would|estimate .{0,25}(salary|pay) for", ql): return "documents"   # questions about how the platform and its models work
     if re.search(r"forecast|predict(ion)? (of )?(future|demand)|next (year|quarter|month)|will .{0,30}(grow|increase|rise|demand)|in (2027|2028|five years)", ql): return "forecast"
     if re.search(r"how much would|estimate .{0,25}(salary|pay)|what (salary|pay) (should|would|can)", ql): return "salary_estimate"
-    if re.search(r"(salary|salaries|pay|paid|wage|wages|earn|earning|compensation)", ql) and not re.search(r"model|accura|estimate model|disclos", ql): return "pay"
+    if re.search(r"(salary|salaries|pay|paid|wage|wages|\bearn|\bearning|compensation)", ql) and not re.search(r"model|accura|estimate model|disclos", ql): return "pay"
+    g = graph_intent(q)
+    if g: return g
     if re.search(r"(together|along|combined|alongside|pair|co-?occur).{0,30}", ql) and re.search(r"skill|python|sql|java|excel|aws|react", ql): return "skill_pairs"
     if re.search(r"skill|technolog|tools? (needed|required)|requirements?|what do (employers|jobs) (want|ask)", ql) and not re.search(r"model|what is the skill profile", ql): return "skills"
     if re.search(r"how many|number of|count of|total", ql) and re.search(r"employers|companies", ql): return "overview"
@@ -185,6 +201,22 @@ def _ask(question: str) -> Answer:
         ans.tools_used = [r.tool]; ans.evidence = [_tool_ev(r)]; ans.sample_size = r.sample_size; ans.coverage = r.coverage; ans.as_of = r.as_of; ans.limitations = r.limits
         if r.insufficient: ans.answer, ans.abstained = r.insufficient + ".", True
         else: ans.confidence = "medium"; ans.answer = f"Skills named in the same ads as {sk}: " + "; ".join(f"{x['other']} ({x['together']:,} ads)" for x in r.rows) + "."
+    elif it == "related_skills":
+        sk = T.find_skill(q)
+        r = T.related_skills(sk) if sk else T.ToolResult("related_skills", {}, [], 0, insufficient="I could not find a skill I know in your question")
+        ans.tools_used = [r.tool]; ans.evidence = [_tool_ev(r)]; ans.sample_size = r.sample_size; ans.coverage = r.coverage; ans.as_of = r.as_of; ans.limitations = r.limits
+        if r.insufficient: ans.answer, ans.abstained = r.insufficient + ".", True
+        else:
+            ans.confidence = "medium"
+            ans.answer = f"Skills most tied to {sk} in job ads: " + "; ".join(f"{x['skill']} ({x['together']:,} ads together, strength {x['strength']})" for x in r.rows) + ". These are skills named in the same ads, not observed career moves."
+    elif it == "similar_roles":
+        ro = T.find_role(q); r = T.similar_roles(ro["key"])
+        ans.tools_used = [r.tool]; ans.evidence = [_tool_ev(r)]; ans.sample_size = r.sample_size; ans.coverage = r.coverage; ans.as_of = r.as_of; ans.limitations = r.limits
+        if r.insufficient: ans.answer, ans.abstained = r.insufficient + ".", True
+        else:
+            ans.confidence = "medium"
+            ans.answer = (f"Roles whose ads ask for skills most like {ro['label']}: " + "; ".join(f"{x['role']} (similarity {x['similarity']})" + (f", adds {', '.join(a['skill'] for a in x['to_add'][:3])}" if x['to_add'] else "") for x in r.rows)
+                          + ". This compares skill profiles in ads; it is not data on people changing jobs.")
     elif it == "salary_estimate":
         m = re.search(r"(?i)(?:for|as)\s+(?:an?\s+)?(.+?)\s+in\s+([A-Za-z ]+?)[?.]*$", q)
         title, state = (m.group(1).strip(), m.group(2).strip().title()) if m else (None, None)

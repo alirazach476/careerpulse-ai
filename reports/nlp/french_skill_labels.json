@@ -1,0 +1,2543 @@
+{
+"labelled_by": "the assistant (Claude), not a human annotator; labels written by reading the ad text around each match",
+"rules": "precision items: correct=1 when the matched words mean that skill in that sentence (company descriptions and benefits count if the words really mean the skill; a different meaning counts as wrong). recall ads: the skills (from the taxonomy) that the ad names, listed before the readers were run on them.",
+"sample": {
+"french_ads_in_test_sample": 400
+},
+"precision_items": [
+{
+"ad_hash": "93b710b8fb92fdd2151211aa998a9afc",
+"skill": "Project Management",
+"start": 1084,
+"end": 1102,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "337e0fe5f3f5e83060de37250b18240f",
+"skill": "Product Management",
+"start": 4683,
+"end": 4702,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "af0489421bbc6f4299ab014ccfe44408",
+"skill": "Problem Solving",
+"start": 2159,
+"end": 2181,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "87da9d32f605637d9bab3ebca4250cd1",
+"skill": "Stakeholder Management",
+"start": 2174,
+"end": 2191,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "f9a17346c057977bde306d02a3019717",
+"skill": "Sales",
+"start": 1854,
+"end": 1865,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "d6f51986e1f55cb375d5c5910bc36d90",
+"skill": "Teamwork",
+"start": 1843,
+"end": 1859,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "b33988365eb3d8c2741b5b800772009b",
+"skill": "Customer Service",
+"start": 1986,
+"end": 2000,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "f8e08ea808a918b7e6eb7119d7462673",
+"skill": "Customer Service",
+"start": 296,
+"end": 310,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "d262930a3ba4db3f7f06ae5249a722f9",
+"skill": "Customer Service",
+"start": 754,
+"end": 776,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "f19cb1232c5d525f6aa5c78687cbd5db",
+"skill": "Banking",
+"start": 2402,
+"end": 2418,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "b9f30a01d4d49c48100075182e05e55d",
+"skill": "Electrical Engineering",
+"start": 2151,
+"end": 2167,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "0c507a7c4fb793604ff4ec78db64f9a3",
+"skill": "Interpersonal Skills",
+"start": 6066,
+"end": 6087,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "51df6690a4cf7af5f452f71e1c5ddae9",
+"skill": "Data Analysis",
+"start": 2992,
+"end": 3010,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "6f489770579ef58d8945d777749c79f7",
+"skill": "Cybersecurity",
+"start": 1483,
+"end": 1496,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "370c01036aad2fec74cc8869c9883c07",
+"skill": "Accounting",
+"start": 46,
+"end": 55,
+"set": "french_only",
+"correct": 0
+},
+{
+"ad_hash": "e27b00ee965cc1031bbe789c27533424",
+"skill": "Problem Solving",
+"start": 1855,
+"end": 1878,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "3d58e0eaa3cfa808435e5c2ad4148362",
+"skill": "Project Management",
+"start": 3149,
+"end": 3166,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "8c27472bb671f596ce8467f1a74eea64",
+"skill": "Stakeholder Management",
+"start": 533,
+"end": 550,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "3a8fc81288def0d98a6e93722f5521df",
+"skill": "Teamwork",
+"start": 2269,
+"end": 2284,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "3d58e0eaa3cfa808435e5c2ad4148362",
+"skill": "Human Resources",
+"start": 1806,
+"end": 1825,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "7d7eb540a28dbe3073772c70e2c1234c",
+"skill": "Teamwork",
+"start": 1513,
+"end": 1528,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "2004093840eef2261cdec023ec5efe97",
+"skill": "Robotics",
+"start": 503,
+"end": 512,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "e1e6dd03cfde53a9797dd358892865aa",
+"skill": "Electrical Engineering",
+"start": 1430,
+"end": 1446,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "5618beb762540bcc216e5ec131548164",
+"skill": "Decision Making",
+"start": 2239,
+"end": 2260,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "39590e8438a4904594968ab1649ff40a",
+"skill": "Stakeholder Management",
+"start": 3014,
+"end": 3031,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "3a250da705ad48480b8bb6aa9b0a0cf5",
+"skill": "Adaptability",
+"start": 2836,
+"end": 2848,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "06f86c9fa87d586a46a001ff42c5d869",
+"skill": "Customer Service",
+"start": 1571,
+"end": 1586,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "1d86dd0a79a1a4178d08baed205a5aca",
+"skill": "Artificial Intelligence",
+"start": 78,
+"end": 103,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "c871843158c7d6f989a84dafc936d07d",
+"skill": "Retail Operations",
+"start": 2787,
+"end": 2805,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "9f5d831219e606425bb339be4918d94f",
+"skill": "Teamwork",
+"start": 2443,
+"end": 2458,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "9bd22dd80af195e6bf06f60a1d948664",
+"skill": "Interpersonal Skills",
+"start": 5009,
+"end": 5030,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "493b49ab9c80be21693bbec22767477b",
+"skill": "Electronics",
+"start": 2708,
+"end": 2720,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "7304a68b1fac520549bb82d957b09881",
+"skill": "Generative AI",
+"start": 902,
+"end": 915,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "54a7afdd9fd17842c922cfdf0c4e16c8",
+"skill": "Taxation",
+"start": 2972,
+"end": 2981,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "1a42f6f4cd1656e1923db11b88f9f4c0",
+"skill": "Manufacturing",
+"start": 746,
+"end": 757,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "0d5479ffb00868547f8b0ef4929a0a12",
+"skill": "Customer Service",
+"start": 2881,
+"end": 2896,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "0121e01eada27ee3d242462a8dbcaca4",
+"skill": "Graphic Design",
+"start": 2184,
+"end": 2196,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "2004093840eef2261cdec023ec5efe97",
+"skill": "Systems Engineering",
+"start": 3368,
+"end": 3391,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "c782cecef06fac4ecb905f7adfcd0de0",
+"skill": "Interpersonal Skills",
+"start": 2859,
+"end": 2880,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "3d58e0eaa3cfa808435e5c2ad4148362",
+"skill": "Creativity",
+"start": 410,
+"end": 420,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "87da9d32f605637d9bab3ebca4250cd1",
+"skill": "Quality Assurance",
+"start": 1019,
+"end": 1036,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "d7ad52b2686effafbd31b9f68562a9b4",
+"skill": "Adaptability",
+"start": 2914,
+"end": 2926,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "84262b2f9ec1751a1151c4e0253fd3c7",
+"skill": "Payroll",
+"start": 2222,
+"end": 2226,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "adbabd5c550043484b188654b22b0853",
+"skill": "Banking",
+"start": 1707,
+"end": 1725,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "8dd03b8f731e7cd564730a4dd73542c4",
+"skill": "Manufacturing",
+"start": 1787,
+"end": 1798,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "c6270e036b8f966b561da8a8695edac7",
+"skill": "Human Resources",
+"start": 1159,
+"end": 1178,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "1dca04078051817e5561197e4476b58f",
+"skill": "Social Media",
+"start": 3094,
+"end": 3109,
+"set": "french_only",
+"correct": 0
+},
+{
+"ad_hash": "843bab2b31bc72271bc0ad832d5b5d7f",
+"skill": "Customer Service",
+"start": 1342,
+"end": 1356,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "e27b00ee965cc1031bbe789c27533424",
+"skill": "Customer Service",
+"start": 1790,
+"end": 1812,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "006a5cd47b74e6d6a784683b528f3841",
+"skill": "Problem Solving",
+"start": 2568,
+"end": 2590,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "a0732b22cf9d4cac8a96151dd69503c5",
+"skill": "Problem Solving",
+"start": 2359,
+"end": 2382,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "292023f636c744bef240753dca24f038",
+"skill": "Problem Solving",
+"start": 3608,
+"end": 3631,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "71e87bb68f3e615474e109c9bbc6d8d3",
+"skill": "Project Management",
+"start": 3316,
+"end": 3333,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "6d3cfb3a3e527c9284d38dccba25df82",
+"skill": "Problem Solving",
+"start": 2837,
+"end": 2859,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "2f2ad2afd267d6b331c90ea81a7059cd",
+"skill": "Customer Service",
+"start": 1025,
+"end": 1047,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "c54b2a51415cfdc091283c93bcd322e2",
+"skill": "Artificial Intelligence",
+"start": 7891,
+"end": 7916,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "626d0bf02fc657b0ffa144fd69488c27",
+"skill": "Negotiation",
+"start": 116,
+"end": 127,
+"set": "french_only",
+"correct": 0
+},
+{
+"ad_hash": "36f877cf97abd47d4fbf834e0374e22a",
+"skill": "Data Analysis",
+"start": 10027,
+"end": 10045,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "8c27472bb671f596ce8467f1a74eea64",
+"skill": "Civil Engineering",
+"start": 4062,
+"end": 4073,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "f5e59aaaf215d3c69dada912264ab253",
+"skill": "Teamwork",
+"start": 2543,
+"end": 2558,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "85a152f56f2a4ff310f872293483f4af",
+"skill": "Customer Service",
+"start": 787,
+"end": 802,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "0c507a7c4fb793604ff4ec78db64f9a3",
+"skill": "Accounting",
+"start": 826,
+"end": 835,
+"set": "french_only",
+"correct": 0
+},
+{
+"ad_hash": "f6b032f3af3cf83d4520f4029ef58801",
+"skill": "Creativity",
+"start": 807,
+"end": 817,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "adbabd5c550043484b188654b22b0853",
+"skill": "Teamwork",
+"start": 3989,
+"end": 4004,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "2a3a3c373d1e6b64ac4b4b0d7adee1ad",
+"skill": "Customer Service",
+"start": 2187,
+"end": 2202,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "9ce06dad87dfe50fa764b09e19b675c3",
+"skill": "Teamwork",
+"start": 1058,
+"end": 1073,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "07c1c255afa7cd3628580ac9fcc0ce38",
+"skill": "Customer Service",
+"start": 1934,
+"end": 1949,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "a571213525dfaffeb075e526df667df0",
+"skill": "Project Management",
+"start": 3477,
+"end": 3495,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "d4d6da59c94ecbe0e01f19e9ec660466",
+"skill": "Conflict Resolution",
+"start": 3181,
+"end": 3203,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "9500136bedb0f198b4c8c7c9220bbb88",
+"skill": "Health and Safety",
+"start": 1533,
+"end": 1547,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "6a601c56e117c5262f8f5394bb8399f9",
+"skill": "Problem Solving",
+"start": 1651,
+"end": 1673,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "cc5c37cfa5e014f0af18f366206ca910",
+"skill": "Negotiation",
+"start": 757,
+"end": 768,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "6d75a3d94e7c81184b3eb7e5968d9038",
+"skill": "Payroll",
+"start": 1167,
+"end": 1171,
+"set": "french_only",
+"correct": 0
+},
+{
+"ad_hash": "9a111db634260c6225a49bf9f1a2bb62",
+"skill": "Teamwork",
+"start": 3608,
+"end": 3625,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "2e350a25ffb29ccf0ab31e653086cc86",
+"skill": "Adaptability",
+"start": 4133,
+"end": 4145,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "534b2cacf52172571aad172863700129",
+"skill": "Food Safety",
+"start": 1900,
+"end": 1919,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "4a14893ec5b6e265578764e537b26baa",
+"skill": "Creativity",
+"start": 1704,
+"end": 1714,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "3d58e0eaa3cfa808435e5c2ad4148362",
+"skill": "Negotiation",
+"start": 1955,
+"end": 1963,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "abf8edcd971d839a0bc3a5550ea1d18a",
+"skill": "Negotiation",
+"start": 1105,
+"end": 1116,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "12c9747a777aa9fbba6be18580e0cb72",
+"skill": "Problem Solving",
+"start": 2473,
+"end": 2496,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "87638098e643901b5c3af4789e8cfe65",
+"skill": "Adaptability",
+"start": 2858,
+"end": 2870,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "0c921c6ee3dd20b55f87241adcd925b1",
+"skill": "Creativity",
+"start": 3059,
+"end": 3069,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "58359fb0982115fba5b98b290e36c862",
+"skill": "Civil Engineering",
+"start": 2908,
+"end": 2919,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "0d5479ffb00868547f8b0ef4929a0a12",
+"skill": "Recruitment",
+"start": 3130,
+"end": 3139,
+"set": "french_only",
+"correct": 0
+},
+{
+"ad_hash": "bab0d7eb4ceb6db93909d46e654f3466",
+"skill": "Electrical Engineering",
+"start": 4029,
+"end": 4050,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "6d3cfb3a3e527c9284d38dccba25df82",
+"skill": "Electronics",
+"start": 1290,
+"end": 1302,
+"set": "french_only",
+"correct": 0
+},
+{
+"ad_hash": "53f10c776cb383194ac6920a8bfb8ece",
+"skill": "Manufacturing",
+"start": 2824,
+"end": 2835,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "f19cb1232c5d525f6aa5c78687cbd5db",
+"skill": "Social Media",
+"start": 2859,
+"end": 2874,
+"set": "french_only",
+"correct": 0
+},
+{
+"ad_hash": "1c23be18e2a3d47da2a657e329f6dc06",
+"skill": "Customer Service",
+"start": 1937,
+"end": 1952,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "ec42d14a5e86d158f5fd809527b28f97",
+"skill": "Teamwork",
+"start": 2160,
+"end": 2180,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "3d92ebfef174e578454afab641e02a15",
+"skill": "Customer Service",
+"start": 88,
+"end": 110,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "6f489770579ef58d8945d777749c79f7",
+"skill": "Sales",
+"start": 3933,
+"end": 3957,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "44beea428256de9ef87edbdf4f918540",
+"skill": "Banking",
+"start": 2004,
+"end": 2020,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "8133180775845508f925faf299969539",
+"skill": "Mentoring",
+"start": 3669,
+"end": 3677,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "52e4a9591e6e278913f95abdd436e285",
+"skill": "Teamwork",
+"start": 935,
+"end": 950,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "44beea428256de9ef87edbdf4f918540",
+"skill": "Risk Management",
+"start": 1227,
+"end": 1247,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "76954146bc8308c50b4959096b6bfa1b",
+"skill": "Mentoring",
+"start": 3185,
+"end": 3193,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "c28d5d5b37af784b2bef76053da5cb80",
+"skill": "Problem Solving",
+"start": 948,
+"end": 971,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "dafe0272d603bb5c30a9aba28611148f",
+"skill": "Teamwork",
+"start": 2258,
+"end": 2278,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "bab0d7eb4ceb6db93909d46e654f3466",
+"skill": "Mechanical Engineering",
+"start": 4052,
+"end": 4072,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "df737f80b6dbd63a091e1961f8cc5196",
+"skill": "Teamwork",
+"start": 2178,
+"end": 2193,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "a00570fda14f800b1f06e7b86b55111d",
+"skill": "Adaptability",
+"start": 2107,
+"end": 2128,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "51df6690a4cf7af5f452f71e1c5ddae9",
+"skill": "Adaptability",
+"start": 3156,
+"end": 3177,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "6fbc305e77c97ce1f5187c1187c7050d",
+"skill": "Supply Chain",
+"start": 1083,
+"end": 1109,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "4507b0101db44597831cfe85d96839a5",
+"skill": "Customer Service",
+"start": 179,
+"end": 201,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "d7ad52b2686effafbd31b9f68562a9b4",
+"skill": "Problem Solving",
+"start": 3136,
+"end": 3159,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "61e577b4711bebadb82c88fcf017fcd3",
+"skill": "Risk Management",
+"start": 2309,
+"end": 2328,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "39590e8438a4904594968ab1649ff40a",
+"skill": "Problem Solving",
+"start": 2787,
+"end": 2810,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "5198fd5b98168dc4b16db5a884309c0a",
+"skill": "Manufacturing",
+"start": 94,
+"end": 105,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "57dfd3747b0b233315c28e9f50381ab7",
+"skill": "Adaptability",
+"start": 2202,
+"end": 2223,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "7e9c1e90bb4ecd2067c95138797f79b3",
+"skill": "Vulnerability Management",
+"start": 3064,
+"end": 3090,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "58359fb0982115fba5b98b290e36c862",
+"skill": "Project Management",
+"start": 2491,
+"end": 2509,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "c782cecef06fac4ecb905f7adfcd0de0",
+"skill": "Risk Management",
+"start": 1865,
+"end": 1884,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "d4d6da59c94ecbe0e01f19e9ec660466",
+"skill": "Cybersecurity",
+"start": 829,
+"end": 842,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "3bba632ebd09a7397e39421b05049b57",
+"skill": "Project Management",
+"start": 4235,
+"end": 4252,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "52e4a9591e6e278913f95abdd436e285",
+"skill": "Interpersonal Skills",
+"start": 912,
+"end": 933,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "f6b032f3af3cf83d4520f4029ef58801",
+"skill": "Civil Engineering",
+"start": 1870,
+"end": 1881,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "0fc377ccfe45c3635d8a3cfa5067a4b8",
+"skill": "Compliance",
+"start": 1435,
+"end": 1459,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "56dd3aeeabbc55de25bc64ba839c4436",
+"skill": "Project Management",
+"start": 2955,
+"end": 2972,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "b7312eac197809daece1830195cf9b5f",
+"skill": "Financial Analysis",
+"start": 1895,
+"end": 1913,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "64e71a41318f250881dc983d23745565",
+"skill": "Accounting",
+"start": 3866,
+"end": 3878,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "dfdea8ff4a1d0a4dbc0d8dd70c23f556",
+"skill": "Negotiation",
+"start": 2890,
+"end": 2898,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "e35a4cfa9826d21b26214392e00ea9be",
+"skill": "Teamwork",
+"start": 1819,
+"end": 1834,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "85a152f56f2a4ff310f872293483f4af",
+"skill": "Interpersonal Skills",
+"start": 3581,
+"end": 3604,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "c10edb995152f4955aae7d0c0c19c425",
+"skill": "Attention to Detail",
+"start": 1941,
+"end": 1962,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "befe89532eb508fddb1900a916fc2e84",
+"skill": "Stakeholder Management",
+"start": 2490,
+"end": 2507,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "93b710b8fb92fdd2151211aa998a9afc",
+"skill": "Creativity",
+"start": 1635,
+"end": 1645,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "0d2b72dbcfb1e9008757b35af5936cca",
+"skill": "Sales",
+"start": 762,
+"end": 786,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "169d01c5d26d297a00cfcdaac6317047",
+"skill": "Stakeholder Management",
+"start": 514,
+"end": 531,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "ed005c1e2b6e4b102609ded82cd78ccb",
+"skill": "Project Management",
+"start": 1154,
+"end": 1168,
+"set": "french_only",
+"correct": 0
+},
+{
+"ad_hash": "a2201a2c2c914786e19d32fbde3fafc1",
+"skill": "Decision Making",
+"start": 1284,
+"end": 1302,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "8719c3e201bc30be29008bb67be04481",
+"skill": "Teamwork",
+"start": 1512,
+"end": 1527,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "4d8c5c0f6969653326e9d1b533d11eab",
+"skill": "Manufacturing",
+"start": 693,
+"end": 700,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "b2b232390a667f1ec8a254d6353364b8",
+"skill": "Civil Engineering",
+"start": 8,
+"end": 19,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "d6f51986e1f55cb375d5c5910bc36d90",
+"skill": "Financial Analysis",
+"start": 1199,
+"end": 1217,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "c28d5d5b37af784b2bef76053da5cb80",
+"skill": "Interpersonal Skills",
+"start": 3613,
+"end": 3640,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "1d7237600f13460529dfb92dde5011e7",
+"skill": "Stakeholder Management",
+"start": 2290,
+"end": 2307,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "ec42d14a5e86d158f5fd809527b28f97",
+"skill": "Problem Solving",
+"start": 1196,
+"end": 1218,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "f5ff3c65989482abd327e81a348a7930",
+"skill": "Mentoring",
+"start": 4042,
+"end": 4050,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "df737f80b6dbd63a091e1961f8cc5196",
+"skill": "Negotiation",
+"start": 2271,
+"end": 2282,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "1dca04078051817e5561197e4476b58f",
+"skill": "Recruitment",
+"start": 2396,
+"end": 2405,
+"set": "french_only",
+"correct": 0
+},
+{
+"ad_hash": "c3ff31c4a50cda4fd7ce6e8c1b808e0a",
+"skill": "Interpersonal Skills",
+"start": 5645,
+"end": 5674,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "ed005c1e2b6e4b102609ded82cd78ccb",
+"skill": "Negotiation",
+"start": 3119,
+"end": 3131,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "e831f52c140f9b8ea9a1f02c5aa78637",
+"skill": "Teamwork",
+"start": 1431,
+"end": 1446,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "005f1882deaca2bd30710f8399941181",
+"skill": "Recruitment",
+"start": 6623,
+"end": 6632,
+"set": "french_only",
+"correct": 0
+},
+{
+"ad_hash": "6ce28765c302b8922e4c170d52fdc48e",
+"skill": "Teamwork",
+"start": 2981,
+"end": 2996,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "25c13debbc1e1746125b4f85a63ef16f",
+"skill": "Interpersonal Skills",
+"start": 2707,
+"end": 2728,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "5dd47574b9b8b1bd10cd10ded23c10d7",
+"skill": "Civil Engineering",
+"start": 2731,
+"end": 2742,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "3c13ca5261ff1c0a09a5136c7a5685a8",
+"skill": "Recruitment",
+"start": 4508,
+"end": 4517,
+"set": "french_only",
+"correct": 0
+},
+{
+"ad_hash": "e84b37c5976dc96bdcb127cf6cc85121",
+"skill": "Manufacturing",
+"start": 94,
+"end": 105,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "4507b0101db44597831cfe85d96839a5",
+"skill": "Insurance",
+"start": 1049,
+"end": 1069,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "87638098e643901b5c3af4789e8cfe65",
+"skill": "Customer Service",
+"start": 2205,
+"end": 2227,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "bab0d7eb4ceb6db93909d46e654f3466",
+"skill": "Risk Management",
+"start": 3385,
+"end": 3404,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "bab73b7e5364677a85813b61934acdb6",
+"skill": "Customer Service",
+"start": 505,
+"end": 520,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "7304a68b1fac520549bb82d957b09881",
+"skill": "Electronics",
+"start": 1798,
+"end": 1810,
+"set": "french_only",
+"correct": 0
+},
+{
+"ad_hash": "ec3181af8d7a1fa9a05328cd65dd118e",
+"skill": "Negotiation",
+"start": 2423,
+"end": 2431,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "3c13ca5261ff1c0a09a5136c7a5685a8",
+"skill": "Creativity",
+"start": 5324,
+"end": 5334,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "91ed1057e2f9d25e0fb69e42c798a8d5",
+"skill": "Sales",
+"start": 2136,
+"end": 2147,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "0d06f62f7931e222b29653c908618163",
+"skill": "Banking",
+"start": 1514,
+"end": 1534,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "521b2c4d1d8ed7f6101ea90a092503a7",
+"skill": "Teamwork",
+"start": 2674,
+"end": 2694,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "8c27472bb671f596ce8467f1a74eea64",
+"skill": "Creativity",
+"start": 3000,
+"end": 3010,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "dafe0272d603bb5c30a9aba28611148f",
+"skill": "Adaptability",
+"start": 2836,
+"end": 2848,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "ead28045cfc1034860120343b166fb04",
+"skill": "Project Management",
+"start": 2367,
+"end": 2385,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "11ba1e22604745080991691693d16d46",
+"skill": "Sales",
+"start": 1561,
+"end": 1585,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "05fce489390d12ff280fa068745ac1ee",
+"skill": "Teamwork",
+"start": 1536,
+"end": 1551,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "3ca3c0c19362d4cb8b1ba3aa89cdc2a7",
+"skill": "Teamwork",
+"start": 1870,
+"end": 1885,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "8133180775845508f925faf299969539",
+"skill": "Taxation",
+"start": 4181,
+"end": 4190,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "521b2c4d1d8ed7f6101ea90a092503a7",
+"skill": "Product Management",
+"start": 2403,
+"end": 2422,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "6a601c56e117c5262f8f5394bb8399f9",
+"skill": "Decision Making",
+"start": 992,
+"end": 1009,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "ed3829e53be3a89ec87e93da085fd563",
+"skill": "Project Management",
+"start": 1078,
+"end": 1095,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "4224b31fdbebefa0e991f250d45dd1be",
+"skill": "Construction Management",
+"start": 389,
+"end": 408,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "69315b33b7b3968ca7ae2bad93bf4051",
+"skill": "Customer Service",
+"start": 63,
+"end": 85,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "1d7237600f13460529dfb92dde5011e7",
+"skill": "Presentation Skills",
+"start": 3183,
+"end": 3208,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "a2201a2c2c914786e19d32fbde3fafc1",
+"skill": "Teamwork",
+"start": 179,
+"end": 194,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "fd4f9273b683db23f0c4ef766823545d",
+"skill": "Recruitment",
+"start": 1759,
+"end": 1768,
+"set": "french_only",
+"correct": 0
+},
+{
+"ad_hash": "dfdea8ff4a1d0a4dbc0d8dd70c23f556",
+"skill": "Teamwork",
+"start": 4225,
+"end": 4240,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "91ed1057e2f9d25e0fb69e42c798a8d5",
+"skill": "Taxation",
+"start": 2627,
+"end": 2636,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "7e9c1e90bb4ecd2067c95138797f79b3",
+"skill": "Risk Management",
+"start": 2652,
+"end": 2671,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "f19cb1232c5d525f6aa5c78687cbd5db",
+"skill": "Microsoft Office",
+"start": 2589,
+"end": 2600,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "fd1dc7f644446e9b02b9c01835fd50b0",
+"skill": "Electrical Engineering",
+"start": 1451,
+"end": 1467,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "98967e4b6087add48bd10cb1bfe2f50f",
+"skill": "Teamwork",
+"start": 1742,
+"end": 1757,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "61e577b4711bebadb82c88fcf017fcd3",
+"skill": "Accounting",
+"start": 1252,
+"end": 1264,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "9bb18ba71055db923c3a97483a8fad50",
+"skill": "Cybersecurity",
+"start": 526,
+"end": 539,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "c5a0c1c14cfeb58e54a6db234c2cac16",
+"skill": "Banking",
+"start": 2352,
+"end": 2368,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "7dcfaff882b7f2fbcf1cfede4e21b48e",
+"skill": "Customer Service",
+"start": 2202,
+"end": 2216,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "87da9d32f605637d9bab3ebca4250cd1",
+"skill": "Manufacturing",
+"start": 1002,
+"end": 1013,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "4f60facb34d7a885cd3722fef9ec7cb5",
+"skill": "Customer Service",
+"start": 1533,
+"end": 1548,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "b7bb19ec3c08423b4439b62241de1474",
+"skill": "Negotiation",
+"start": 2897,
+"end": 2908,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "370c01036aad2fec74cc8869c9883c07",
+"skill": "Teaching",
+"start": 1966,
+"end": 1975,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "28a887d9f3542db600f23332c16c77fa",
+"skill": "Accounting",
+"start": 2771,
+"end": 2780,
+"set": "french_only",
+"correct": 0
+},
+{
+"ad_hash": "c6270e036b8f966b561da8a8695edac7",
+"skill": "Problem Solving",
+"start": 3930,
+"end": 3953,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "45dbf90746d2d2712f0463e2482d7f83",
+"skill": "Project Management",
+"start": 519,
+"end": 533,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "fbceaacdc8e090237a942b03933551b1",
+"skill": "Teamwork",
+"start": 1574,
+"end": 1589,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "56dd3aeeabbc55de25bc64ba839c4436",
+"skill": "Adaptability",
+"start": 3648,
+"end": 3669,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "3a79cb186164047b57c3912072f4130b",
+"skill": "Electrical Engineering",
+"start": 2535,
+"end": 2551,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "d0d936485fb69908015639a05e8c95aa",
+"skill": "Leadership",
+"start": 1639,
+"end": 1657,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "a040e8b887e3e6440de82ae53a0555fe",
+"skill": "Business Analysis",
+"start": 2405,
+"end": 2419,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "12c9747a777aa9fbba6be18580e0cb72",
+"skill": "Stakeholder Management",
+"start": 3760,
+"end": 3777,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "87da9d32f605637d9bab3ebca4250cd1",
+"skill": "Electronics",
+"start": 3100,
+"end": 3112,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "d5257c71d447a27668579b3c78bd992b",
+"skill": "Creativity",
+"start": 2787,
+"end": 2797,
+"set": "french_only",
+"correct": 1
+},
+{
+"ad_hash": "571527830ff9b8f780869658fcc12555",
+"skill": "Inventory Management",
+"start": 13357,
+"end": 13366,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "a925a25050c7f56490df5f81d07bf197",
+"skill": "Adaptability",
+"start": 1486,
+"end": 1495,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "68480e485bde435986b673f6473f9b1d",
+"skill": "Spring Boot",
+"start": 4187,
+"end": 4198,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "519a5c503b532c3f59f7b64e301e0392",
+"skill": "Social Work",
+"start": 5051,
+"end": 5061,
+"set": "english_reader",
+"correct": 0
+},
+{
+"ad_hash": "26546457dbf22790d601aa518b95ad19",
+"skill": "Inventory Management",
+"start": 4895,
+"end": 4904,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "2e350a25ffb29ccf0ab31e653086cc86",
+"skill": "Maintenance",
+"start": 184,
+"end": 195,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "370c01036aad2fec74cc8869c9883c07",
+"skill": "Human Resources",
+"start": 1362,
+"end": 1372,
+"set": "english_reader",
+"correct": 0
+},
+{
+"ad_hash": "6d3cfb3a3e527c9284d38dccba25df82",
+"skill": "Maintenance",
+"start": 1206,
+"end": 1217,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "850ea77d463f60074832bd3dff9a8c70",
+"skill": "Empathy",
+"start": 3606,
+"end": 3616,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "6f489770579ef58d8945d777749c79f7",
+"skill": "CFA",
+"start": 4566,
+"end": 4569,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "176e67c8903facab2a2933ff164c4cd2",
+"skill": "Azure",
+"start": 2152,
+"end": 2157,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "b7a00c4bc6691eb51a892ffe45d8c036",
+"skill": "Communication",
+"start": 2302,
+"end": 2315,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "8dd03b8f731e7cd564730a4dd73542c4",
+"skill": "Stakeholder Management",
+"start": 6443,
+"end": 6455,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "42a709eb78b0ee2472d6ce847bead460",
+"skill": "COBOL",
+"start": 2549,
+"end": 2554,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "05fce489390d12ff280fa068745ac1ee",
+"skill": "Maintenance",
+"start": 611,
+"end": 622,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "7304a68b1fac520549bb82d957b09881",
+"skill": "Product Management",
+"start": 2655,
+"end": 2668,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "519a5c503b532c3f59f7b64e301e0392",
+"skill": "Hospitality",
+"start": 7921,
+"end": 7932,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "c54b2a51415cfdc091283c93bcd322e2",
+"skill": "Communication",
+"start": 3333,
+"end": 3347,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "fa56174ade594848dc2423c32eec44da",
+"skill": "Financial Analysis",
+"start": 6577,
+"end": 6586,
+"set": "english_reader",
+"correct": 0
+},
+{
+"ad_hash": "eb4e4cdc3262f6499cb5bff145b99ed1",
+"skill": "Teamwork",
+"start": 10559,
+"end": 10572,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "fedcd8824ec31802a59a88ec1179febd",
+"skill": "Leadership",
+"start": 4307,
+"end": 4317,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "e84b37c5976dc96bdcb127cf6cc85121",
+"skill": "Agile",
+"start": 623,
+"end": 628,
+"set": "english_reader",
+"correct": 0
+},
+{
+"ad_hash": "c28d5d5b37af784b2bef76053da5cb80",
+"skill": "Communication",
+"start": 3578,
+"end": 3591,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "fd1dc7f644446e9b02b9c01835fd50b0",
+"skill": "Maintenance",
+"start": 1486,
+"end": 1497,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "7304a68b1fac520549bb82d957b09881",
+"skill": "Linux",
+"start": 4642,
+"end": 4646,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "9bb18ba71055db923c3a97483a8fad50",
+"skill": "Agile",
+"start": 2333,
+"end": 2338,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "36f877cf97abd47d4fbf834e0374e22a",
+"skill": "Leadership",
+"start": 2113,
+"end": 2123,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "6fbc305e77c97ce1f5187c1187c7050d",
+"skill": "Communication",
+"start": 3290,
+"end": 3303,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "0fc377ccfe45c3635d8a3cfa5067a4b8",
+"skill": "Communication",
+"start": 1279,
+"end": 1292,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "17c95f8930508d1abf71714c1be11c6f",
+"skill": "Mechanical Engineering",
+"start": 8363,
+"end": 8366,
+"set": "english_reader",
+"correct": 0
+},
+{
+"ad_hash": "875f3b96fa48e63aac862a88fe09e68c",
+"skill": "Agile",
+"start": 3131,
+"end": 3138,
+"set": "english_reader",
+"correct": 0
+},
+{
+"ad_hash": "5567de790ba98add2482589c0469b566",
+"skill": "Marketing",
+"start": 11216,
+"end": 11225,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "296181698e8fecb5d2bde1ff3e688310",
+"skill": "PowerPoint",
+"start": 3073,
+"end": 3083,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "ff80348bf8cdef29f66a6c30a88d6d97",
+"skill": "Manufacturing",
+"start": 7392,
+"end": 7405,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "64e71a41318f250881dc983d23745565",
+"skill": "Google Cloud",
+"start": 2378,
+"end": 2381,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "b259d745e3732a41437c83a88dec95a2",
+"skill": "Electronics",
+"start": 5127,
+"end": 5138,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "b7312eac197809daece1830195cf9b5f",
+"skill": "Excel",
+"start": 2069,
+"end": 2074,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "f188e123090cbdd6ef61f76ead69e3d4",
+"skill": "Sales",
+"start": 3803,
+"end": 3808,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "ec3181af8d7a1fa9a05328cd65dd118e",
+"skill": "Marketing",
+"start": 1789,
+"end": 1798,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "56dd3aeeabbc55de25bc64ba839c4436",
+"skill": "Teamwork",
+"start": 5600,
+"end": 5611,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "c3ff31c4a50cda4fd7ce6e8c1b808e0a",
+"skill": "Stakeholder Management",
+"start": 12063,
+"end": 12075,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "a2201a2c2c914786e19d32fbde3fafc1",
+"skill": "Microsoft Office",
+"start": 1200,
+"end": 1216,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "626d0bf02fc657b0ffa144fd69488c27",
+"skill": "Jenkins",
+"start": 10294,
+"end": 10301,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "61e577b4711bebadb82c88fcf017fcd3",
+"skill": "SQL",
+"start": 2873,
+"end": 2876,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "58359fb0982115fba5b98b290e36c862",
+"skill": "Microsoft Office",
+"start": 1495,
+"end": 1505,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "6a601c56e117c5262f8f5394bb8399f9",
+"skill": "Communication",
+"start": 1601,
+"end": 1614,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "80d8f89ade3aa5f4e945f97d80917992",
+"skill": "Teamwork",
+"start": 87,
+"end": 100,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "ab00f29e76bc4d69bd407eb1c854fc71",
+"skill": "Teamwork",
+"start": 5500,
+"end": 5511,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "c27aaeed64ed03e8a4175d3c1b8b6325",
+"skill": "SolidWorks",
+"start": 8160,
+"end": 8165,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "a86d77847e944e296705467a7874f751",
+"skill": "Marketing",
+"start": 58,
+"end": 67,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "71d5aca9f8bffe7161c84d162f1dd859",
+"skill": "Leadership",
+"start": 2717,
+"end": 2727,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "56dd3aeeabbc55de25bc64ba839c4436",
+"skill": "Compliance",
+"start": 4578,
+"end": 4588,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "5618beb762540bcc216e5ec131548164",
+"skill": "Maintenance",
+"start": 218,
+"end": 229,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "db69d21001f42738520931a07d16933f",
+"skill": "Prompt Engineering",
+"start": 3670,
+"end": 3688,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "abf8edcd971d839a0bc3a5550ea1d18a",
+"skill": "PowerPoint",
+"start": 1713,
+"end": 1723,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "039b6aa98e4ec911df615236c58ee002",
+"skill": "Communication",
+"start": 2385,
+"end": 2398,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "78597a8c7d7ccbc7798a9f3689ccf7e2",
+"skill": "Maintenance",
+"start": 1452,
+"end": 1463,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "504a6e0289bba8c5824e528beed394de",
+"skill": "Stakeholder Management",
+"start": 5089,
+"end": 5101,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "504a6e0289bba8c5824e528beed394de",
+"skill": "Sales",
+"start": 6319,
+"end": 6324,
+"set": "english_reader",
+"correct": 0
+},
+{
+"ad_hash": "504a6e0289bba8c5824e528beed394de",
+"skill": "Automotive",
+"start": 11177,
+"end": 11187,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "be66a008a8058e6fb6c82d63aeacf029",
+"skill": "Agile",
+"start": 2353,
+"end": 2358,
+"set": "english_reader",
+"correct": 0
+},
+{
+"ad_hash": "60b341cdc61726bf5bc15bafc960e087",
+"skill": "Problem Solving",
+"start": 12596,
+"end": 12613,
+"set": "english_reader",
+"correct": 0
+},
+{
+"ad_hash": "85a152f56f2a4ff310f872293483f4af",
+"skill": "Teamwork",
+"start": 5016,
+"end": 5029,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "fbceaacdc8e090237a942b03933551b1",
+"skill": "VBA",
+"start": 1117,
+"end": 1120,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "9734e0b622d895d75969169ad603b898",
+"skill": "Communication",
+"start": 5450,
+"end": 5463,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "42a709eb78b0ee2472d6ce847bead460",
+"skill": "Agile",
+"start": 1719,
+"end": 1724,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "87da9d32f605637d9bab3ebca4250cd1",
+"skill": "Microsoft Office",
+"start": 3688,
+"end": 3704,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "abf8edcd971d839a0bc3a5550ea1d18a",
+"skill": "Teamwork",
+"start": 755,
+"end": 768,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "e1451b7487fbe510931d4a363bddfe72",
+"skill": "Marketing",
+"start": 1353,
+"end": 1362,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "7304a68b1fac520549bb82d957b09881",
+"skill": "Jira",
+"start": 4611,
+"end": 4621,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "a040e8b887e3e6440de82ae53a0555fe",
+"skill": "ERP",
+"start": 3051,
+"end": 3054,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "eef08c139c0250328062af1749f0d589",
+"skill": "Python",
+"start": 4317,
+"end": 4323,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "53245adcc6724a86edfc865a681a3294",
+"skill": "Excel",
+"start": 5628,
+"end": 5633,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "fa56174ade594848dc2423c32eec44da",
+"skill": "Stakeholder Management",
+"start": 8502,
+"end": 8514,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "3f9947c65c50316d0903e51353fc66cc",
+"skill": "Electronics",
+"start": 1946,
+"end": 1957,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "99191780a8e395ae7766fc9154ca86c7",
+"skill": "Communication",
+"start": 2317,
+"end": 2330,
+"set": "english_reader",
+"correct": 0
+},
+{
+"ad_hash": "6f489770579ef58d8945d777749c79f7",
+"skill": "Risk Management",
+"start": 3275,
+"end": 3290,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "7405a545807aa2c183c2ace5559d148f",
+"skill": "Conflict Resolution",
+"start": 13217,
+"end": 13236,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "87de9cd3cefb6541b42e38245762493f",
+"skill": "Prompt Engineering",
+"start": 3220,
+"end": 3238,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "519a5c503b532c3f59f7b64e301e0392",
+"skill": "Git",
+"start": 3128,
+"end": 3131,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "c74f640739cebeb111f6ee3afceb8876",
+"skill": "ERP",
+"start": 1877,
+"end": 1880,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "61e577b4711bebadb82c88fcf017fcd3",
+"skill": "Teamwork",
+"start": 1230,
+"end": 1243,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "aa0f2a14ba4e4d54e46d2a0a8ed09183",
+"skill": "Teamwork",
+"start": 1659,
+"end": 1672,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "7e9c1e90bb4ecd2067c95138797f79b3",
+"skill": "Azure",
+"start": 3051,
+"end": 3056,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "082353ed00d145ae7df1cfe73f2966e3",
+"skill": "Marketing",
+"start": 1353,
+"end": 1362,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "d6f51986e1f55cb375d5c5910bc36d90",
+"skill": "IFRS",
+"start": 1604,
+"end": 1608,
+"set": "english_reader",
+"correct": 0
+},
+{
+"ad_hash": "fd8a57182aa89eb5fea8d766b55a80b1",
+"skill": "Compliance",
+"start": 5931,
+"end": 5941,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "4e4d069e6a26fa642a823bb9b4bd3232",
+"skill": "AutoCAD",
+"start": 2905,
+"end": 2912,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "eb4e4cdc3262f6499cb5bff145b99ed1",
+"skill": "Terraform",
+"start": 10723,
+"end": 10732,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "451eaac59f1ce736f77a4ff5607c5cb4",
+"skill": "Maintenance",
+"start": 1682,
+"end": 1693,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "ab00f29e76bc4d69bd407eb1c854fc71",
+"skill": "Creativity",
+"start": 5610,
+"end": 5629,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "337e0fe5f3f5e83060de37250b18240f",
+"skill": "CI/CD",
+"start": 2780,
+"end": 2785,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "ead28045cfc1034860120343b166fb04",
+"skill": "Azure",
+"start": 1408,
+"end": 1413,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "bed5ba3dc7adbec0c738b71969396357",
+"skill": "CI/CD",
+"start": 3471,
+"end": 3476,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "26546457dbf22790d601aa518b95ad19",
+"skill": "ERP",
+"start": 5051,
+"end": 5062,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "68480e485bde435986b673f6473f9b1d",
+"skill": "Git",
+"start": 4642,
+"end": 4645,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "571527830ff9b8f780869658fcc12555",
+"skill": "Maintenance",
+"start": 13593,
+"end": 13604,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "eef08c139c0250328062af1749f0d589",
+"skill": "Teamwork",
+"start": 4786,
+"end": 4799,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "7a6c074912683665aa30bd397fe476de",
+"skill": "Telecommunications",
+"start": 6132,
+"end": 6150,
+"set": "english_reader",
+"correct": 1
+},
+{
+"ad_hash": "c3ff31c4a50cda4fd7ce6e8c1b808e0a",
+"skill": "PMP",
+"start": 6903,
+"end": 6934,
+"set": "english_reader",
+"correct": 1
+}
+],
+"recall_ads": [
+{
+"ad_hash": "b0f89f29bd54909dda32ccc07ccb0331",
+"skills_named_in_ad": [
+"Customer Service"
+]
+},
+{
+"ad_hash": "d11b4df0e2420e2d0e66ac6b1bb3ad62",
+"skills_named_in_ad": []
+},
+{
+"ad_hash": "066221766441a65e2b563babfe41eb1d",
+"skills_named_in_ad": [
+"Health and Safety",
+"Teamwork"
+]
+},
+{
+"ad_hash": "180637cce938b962b4c65836af355f8e",
+"skills_named_in_ad": [
+"Quality Assurance",
+"Manufacturing",
+"Teamwork"
+]
+},
+{
+"ad_hash": "d60d614503eb753dd73554b46365c8aa",
+"skills_named_in_ad": [
+"Artificial Intelligence"
+]
+},
+{
+"ad_hash": "a97a1ded894753b1de452b908ca9608d",
+"skills_named_in_ad": [
+"SQL",
+"Java",
+"Power BI",
+"Azure",
+"HTML",
+"CSS",
+"Oracle Database"
+]
+},
+{
+"ad_hash": "d5fcac313635e9356fe78f7ec6bd37be",
+"skills_named_in_ad": [
+"Teamwork",
+"Adaptability"
+]
+},
+{
+"ad_hash": "4433b4a240a2b8197855131cd1e7441c",
+"skills_named_in_ad": [
+"Adaptability"
+]
+},
+{
+"ad_hash": "4cfd853e753bd81d98d6cd6c3b5658be",
+"skills_named_in_ad": [
+"Patient Care",
+"Communication",
+"Teamwork"
+]
+},
+{
+"ad_hash": "97dbb395472d476d6688ffbe1a561cf5",
+"skills_named_in_ad": []
+},
+{
+"ad_hash": "fdfc9e88a8de9c262748ca8d02dafc66",
+"skills_named_in_ad": []
+},
+{
+"ad_hash": "a77a9f5716147527f674a1d387243296",
+"skills_named_in_ad": [
+"Excel",
+"Power BI",
+"Teamwork"
+]
+},
+{
+"ad_hash": "352a3b113c7074a1d108720f1957d0e4",
+"skills_named_in_ad": [
+"Payroll",
+"Artificial Intelligence"
+]
+},
+{
+"ad_hash": "4661838fa3ab72bd1e79ff865c2cdf56",
+"skills_named_in_ad": [
+"Teamwork",
+"Interpersonal Skills"
+]
+},
+{
+"ad_hash": "855ff3ea8ff8016464edebc030b475e1",
+"skills_named_in_ad": [
+"Interpersonal Skills"
+]
+},
+{
+"ad_hash": "86c77ba98a4c714b01452f9abbbe21a8",
+"skills_named_in_ad": [
+"Sales",
+"Teamwork"
+]
+},
+{
+"ad_hash": "05d052d66c39a9287a17c70f628f2bdd",
+"skills_named_in_ad": [
+"Communication",
+"Teamwork",
+"Health and Safety"
+]
+},
+{
+"ad_hash": "aa281c29dc64ddf76dfb87eccde5b07d",
+"skills_named_in_ad": [
+"Procurement",
+"Cybersecurity"
+]
+},
+{
+"ad_hash": "867e76367284958c9b3cbca6e84b8b67",
+"skills_named_in_ad": [
+"Interpersonal Skills"
+]
+},
+{
+"ad_hash": "7ab4c8ad14f125c1dc87a07dac95ee68",
+"skills_named_in_ad": []
+}
+]
+}

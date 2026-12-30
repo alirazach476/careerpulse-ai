@@ -30,7 +30,7 @@ CareerPulse AI turns hundreds of thousands of collected job advertisements into 
 | **Job explorer** | Keyword and meaning (semantic) search, filters for place, level, work mode, stated pay and skill, and a full-size detail window for every job. |
 | **Resume matching** | Upload a resume (PDF, DOCX, TXT, scans by OCR), correct what was read, and get ranked jobs with matched and missing skills. A compatibility score is never presented as a chance of being hired. |
 | **Career Copilot** | A multi-agent system with approved SQL tools, retrieval over ads and documents, citations and an approval step. No language model is used, so it says "I cannot answer that" instead of guessing. |
-| **Career graph** | Which roles ask for alike skills (with the skills to add when moving between them), which skills go together, and a map of roles joined by similar skill profiles. Not observed career moves; the page says so. |
+| **Career graph** | Which roles ask for alike skills (with the skills to add when moving between them), which skills go together, and a map of roles joined by similar skill profiles. Not observed career moves; the page says so. The Copilot answers the same questions ("what goes with Python?") without a language model. |
 | **Company comparison** | Up to four employers side by side on a radar chart and a skill table. |
 | **Interview preparation** | Practice topics built from real skills in the ads, with a rule-based answer check. |
 | **Operations** | Admin dashboard for pipelines, models and live latency; Prometheus metrics; audit log; role-based access. |
@@ -146,7 +146,7 @@ The app needs a loaded warehouse to show data. The full pipeline (collection, lo
 
 ## Known limits
 
-Counts describe the advertisements collected, not the whole job market. Job field, level and work mode are read from titles by rules (about 89% right in a 150-title hand check). Skill reading is rule-based and strongest on English text. Only a few ads state their pay, so pay figures are examples, not going rates. No forecast is shown because the history held is too short to beat a naive guess.
+Counts describe the advertisements collected, not the whole job market. Job field, level and work mode are read from titles by rules (about 89% right in a 150-title hand check). Skill reading is rule-based and strongest on English text; a French-aware reader exists and was tested on a sample labelled by the assistant (see its [model card](docs/model_cards/french_skill_reader.md)) but is not yet applied to the stored data. Only a few ads state their pay, so pay figures are examples, not going rates. No forecast is shown because the history held is too short to beat a naive guess; a Bayesian model was tried too and did not beat it either (its ranges are better calibrated, its point forecasts are not better).
 
 ## License
 

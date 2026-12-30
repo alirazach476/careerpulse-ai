@@ -17,3 +17,10 @@ Built by `python -m data_platform.analytics.graph` (about 80 seconds) from the 7
 A neighbour is a role whose ads ask for alike skills. It is **not** an observed career move: no data on people changing jobs is held, so no direction, frequency or success rate is claimed. The page says this next to every result.
 
 Measured output: `reports/graph/graph_eval.json`. Tests: `tests/integration/test_app.py` (graph endpoints, evaluation beats chance) and `tests/e2e/test_e2e.py` (page, accessibility).
+
+## Graph answers in the Copilot (no language model)
+- Routes: `related_skills` (skills most tied to a named skill) and `similar_roles` (roles with the closest skill profile, plus the skills each adds). The skill is found by longest match against the taxonomy names and aliases (names that are also ordinary words, like Go and R, need exact capitals); the role by longest match against the 251 role labels.
+- Both the Copilot (`data_platform/rag/copilot.py`) and the agent system (`graph` agent, tools `get_related_skills` and `get_similar_roles`) answer from the stored tables; the agent's validation step still checks every number and every listed skill against the tool's own data.
+- When the question clearly asks for related skills but no known skill is named, the answer is a refusal.
+- Check: `python -m data_platform.rag.evaluate_graph` writes `reports/graph/graphrag_eval.json` (routing, entity reading, refusal, answer check, no change for older questions). The questions were written by the assistant, so it is a feature check, not an independent benchmark.
+

@@ -1,0 +1,64 @@
+{
+ "labelled_by": "the assistant (Claude), not a human annotator; labels written by reading the ad text around each match",
+ "rules": "precision items: correct=1 when the matched words mean that skill in that sentence (company descriptions and benefits count if the words really mean the skill; a different meaning counts as wrong). recall ads: the skills (from the taxonomy) that the ad names, listed before the readers were run on them.",
+ "language": "French (ads that the language check calls fr; France and Canada sources)",
+ "precision_french_only": {
+  "items": 200,
+  "correct": 185,
+  "precision": 0.925,
+  "interval_95": [
+   0.88,
+   0.954
+  ]
+ },
+ "precision_english_reader": {
+  "items": 100,
+  "correct": 89,
+  "precision": 0.89,
+  "interval_95": [
+   0.814,
+   0.937
+  ]
+ },
+ "precision_french_only_after_removing_two_failed_aliases": {
+  "in_sample": true,
+  "items": 192,
+  "correct": 185,
+  "precision": 0.964
+ },
+ "wrong_french_only_by_skill": {
+  "Recruitment": 5,
+  "Accounting": 3,
+  "Social Media": 2,
+  "Electronics": 2,
+  "Negotiation": 1,
+  "Payroll": 1,
+  "Project Management": 1
+ },
+ "recall_20_ads": {
+  "skills_named": 36,
+  "found_by_english_reader": 9,
+  "found_by_french_reader": 23,
+  "recall_english": 0.25,
+  "recall_french": 0.639,
+  "note": "20 ads is a small sample; the interval is wide",
+  "interval_95_french": [
+   0.476,
+   0.775
+  ]
+ },
+ "all_french_ads": {
+  "ads": 20936,
+  "skills_per_ad_english_reader": 3.88,
+  "skills_per_ad_french_reader": 5.88,
+  "ads_with_no_skill_english": 4727,
+  "ads_with_no_skill_french": 1225
+ },
+ "limits": [
+  "Alias list and labels were both written by the assistant; no human checked either.",
+  "Levels (required / preferred) and standard company paragraphs use English cues and are not reliable for French.",
+  "One language only. Other languages (German, Spanish, Italian, Chinese) are read as before.",
+  "Skills the taxonomy lacks (for example XML, PL/SQL) are not found in any language.",
+  "The French reader is used by extract_any() and is not yet wired into the main pipeline or the warehouse: stored skills for French ads are unchanged."
+ ]
+}

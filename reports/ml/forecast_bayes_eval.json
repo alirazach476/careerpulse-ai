@@ -1,0 +1,47 @@
+{
+ "months_with_at_least_8000_ads": 12,
+ "months_needed_for_yearly_pattern": 24,
+ "model": "Bayesian local level on logit(share); grid posterior over drift and noise variance (169 pairs); Kalman filter",
+ "backtest_one_month_ahead": {
+  "naive": {
+   "forecasts": 240,
+   "mae_share_points": 1.143,
+   "rmse_share_points": 1.587,
+   "mase": 1.377,
+   "interval_80_coverage": 0.517,
+   "interval_80_mean_width_share_points": 2.055,
+   "interval_score": 6.979
+  },
+  "per_skill": {
+   "forecasts": 240,
+   "mae_share_points": 1.258,
+   "rmse_share_points": 1.677,
+   "mase": 1.499,
+   "interval_80_coverage": 0.775,
+   "interval_80_mean_width_share_points": 3.899,
+   "interval_score": 5.886
+  },
+  "pooled": {
+   "forecasts": 240,
+   "mae_share_points": 1.239,
+   "rmse_share_points": 1.659,
+   "mase": 1.483,
+   "interval_80_coverage": 0.738,
+   "interval_80_mean_width_share_points": 3.669,
+   "interval_score": 5.578
+  }
+ },
+ "notes": [
+  "'naive' interval: last month plus the 10th and 90th percentile of that skill's own past one-month changes.",
+  "Interval score: width plus a penalty for misses (lower is better).",
+  "Coverage is judged on 240 forecasts that overlap in time and skills, so the figure is rough (about +-0.05)."
+ ],
+ "best_bayesian_version": "pooled",
+ "mase_vs_naive_ratio": 1.077,
+ "publishable": false,
+ "reasons_not_publishable": [
+  "only 12 months with 8000+ ads read; 24 needed",
+  "ads per month grew 19.6 times because collection was expanded and older ads have expired, not because the market grew",
+  "the Bayesian model does not beat the naive guess by 10% or more"
+ ]
+}

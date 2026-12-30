@@ -53,6 +53,7 @@ Thumbs.db
 !/reports/ml/classification_checks.json
 /reports/nlp/*
 !/reports/nlp/*_eval.json
+!/reports/nlp/french_skill_labels.json
 /reports/rag/*
 !/reports/rag/rag_eval*.json
 /reports/resume/*

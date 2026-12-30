@@ -168,4 +168,69 @@ def forecast_status() -> ToolResult:
     return ToolResult("forecast_status", {}, [], None, insufficient="; ".join(fc.get("reasons_not_publishable", ["the forecast check has not been run"])) if not fc.get("publishable") else None)
 
 
-TOOLS = {"ads_overview": ads_overview, "top_skills": top_skills, "pay_summary": pay_summary, "top_employers": top_employers, "skill_pairs": skill_pairs, "salary_estimate": salary_estimate, "forecast_status": forecast_status}
+GRAPH_NOTE = "Links come from skills named in the same ads and from roles whose ads ask for alike skills. They are not observed career moves: no data on people changing jobs is held."
+
+
+def _norm(t: str) -> str:
+    return re.sub(r"[^a-z0-9+#.]+", " ", t.lower()).strip()
+
+
+def find_skill(text: str) -> str | None:
+    """The longest skill name or alias found in the text at word boundaries (taxonomy dictionary). Names that are also ordinary words (Go, R, C) need exact capitals."""
+    from data_platform.nlp.taxonomy import SKILLS
+    low = " " + _norm(text) + " "; raw = " " + re.sub(r"[^A-Za-z0-9+#.]+", " ", text).strip() + " "; best = None
+    for sk in SKILLS:
+        terms = ([sk.name] if sk.name_matches else []) + list(sk.aliases)
+        for a in terms:
+            k = _norm(a)
+            if not k: continue
+            hit = (f" {a} " in raw) if (sk.case_sensitive or sk.needs_context) else (f" {k} " in low)
+            if hit and (best is None or len(k) > best[0]):
+                best = (len(k), sk.name)
+    return best[1] if best else None
+
+
+def find_role(text: str) -> dict | None:
+    """The role (with a similarity list) whose label is found in the text; the longest label wins."""
+    t = " " + _norm(text) + " "; best = None
+    for r in _q("SELECT p.name AS key, p.label FROM wh.career_path p WHERE p.kind = 'role' AND EXISTS (SELECT 1 FROM wh.role_neighbor n WHERE n.role_key = p.name)"):
+        k = _norm(r["label"])
+        if len(k) >= 4 and (f" {k} " in t or f" {k}s " in t) and (best is None or len(k) > len(best[0])):
+            best = (k, r)
+    return best[1] if best else None
+
+
+def related_skills(skill: str, limit: int = 8) -> ToolResult:
+    p = {"skill": skill, "n": min(limit, 20)}
+    me = _q("SELECT skill_id, name FROM nlp.skill WHERE name = %(s)s", {"s": skill})
+    if not me:
+        return ToolResult("related_skills", p, [], 0, insufficient=f"'{skill}' is not one of the {_q('SELECT count(*) AS n FROM nlp.skill')[0]['n']} skills the reader knows")
+    rows = _q("""SELECT k.name AS skill, k.category, e.together::bigint AS together, round(e.lift::numeric, 1)::float8 AS lift, round(e.npmi::numeric, 2)::float8 AS strength
+                 FROM wh.skill_edge e JOIN nlp.skill k ON k.skill_id = CASE WHEN e.skill_a = %(i)s THEN e.skill_b ELSE e.skill_a END
+                 WHERE %(i)s IN (e.skill_a, e.skill_b) ORDER BY e.npmi DESC LIMIT %(n)s""", {"i": me[0]["skill_id"], "n": p["n"]})
+    if not rows:
+        return ToolResult("related_skills", p, [], 0, insufficient=f"'{skill}' has no skill that shares ads with it often enough to count (at least 100 ads together)")
+    return ToolResult("related_skills", p, rows, sum(r["together"] for r in rows), coverage="all countries, ads with readable text",
+                      limits=[LIMITS, GRAPH_NOTE, "Strength is normalised pointwise mutual information: 0 is no link, 1 is always together."])
+
+
+def similar_roles(role: str, limit: int = 5) -> ToolResult:
+    p = {"role": role, "n": min(limit, 12)}
+    me = _q("SELECT name, label, ads_with_skills FROM wh.career_path WHERE kind = 'role' AND name = %(k)s", {"k": role})
+    if not me:
+        return ToolResult("similar_roles", p, [], 0, insufficient="that role is not one of the roles with enough ads to compare (300 or more ads, 30 naming skills)")
+    rows = _q("""SELECT p.label AS role, p.ads_with_skills AS ads, round(x.cosine::numeric, 2)::float8 AS similarity, x.neighbor_key AS key FROM wh.role_neighbor x
+                 JOIN wh.career_path p ON p.kind = 'role' AND p.name = x.neighbor_key WHERE x.role_key = %(k)s ORDER BY x.cosine DESC LIMIT %(n)s""", {"k": role, "n": p["n"]})
+    mine = {r["skill"]: r["share"] for r in _q("""SELECT n.name AS skill, s.ads::float8 / p.ads_with_skills AS share FROM wh.career_path_skill s JOIN wh.career_path p USING (kind, name)
+                                                    JOIN nlp.skill n USING (skill_id) WHERE s.kind = 'role' AND s.name = %(k)s""", {"k": role})}
+    for r in rows:
+        theirs = _q("""SELECT n.name AS skill, s.ads::float8 / p.ads_with_skills AS share FROM wh.career_path_skill s JOIN wh.career_path p USING (kind, name)
+                       JOIN nlp.skill n USING (skill_id) WHERE s.kind = 'role' AND s.name = %(k)s""", {"k": r["key"]})
+        add = sorted(((x["skill"], x["share"]) for x in theirs if x["share"] >= 0.07 and mine.get(x["skill"], 0) < 0.03), key=lambda y: -y[1])[:4]
+        r["to_add"] = [{"skill": s, "share": round(v, 4)} for s, v in add]
+        r.pop("key")
+    return ToolResult("similar_roles", {"role": me[0]["label"], "n": p["n"]}, rows, me[0]["ads_with_skills"], coverage="roles with 300 or more ads, all countries",
+                      limits=[LIMITS, GRAPH_NOTE, "Skills to add are named by 7% or more of the other role's ads and under 3% of this role's ads; a difference between two skill profiles, not a hiring requirement."])
+
+
+TOOLS = {"ads_overview": ads_overview, "top_skills": top_skills, "pay_summary": pay_summary, "top_employers": top_employers, "skill_pairs": skill_pairs, "salary_estimate": salary_estimate, "forecast_status": forecast_status, "related_skills": related_skills, "similar_roles": similar_roles}

@@ -60,9 +60,11 @@ def models() -> dict[str, Any]:
 
 @router.get("/forecasts/skills")
 def forecasts_skills() -> dict[str, Any]:
-    fc = serve.report("forecast_eval")
+    fc = serve.report("forecast_eval"); bay = serve.report("forecast_bayes_eval")
     if not fc or not fc["publishable"]:
         return {"available": False, "forecasts": [], "reasons": (fc or {}).get("reasons_not_publishable", ["forecast check has not been run"]),
+                "bayesian_check": ({"publishable": bay["publishable"], "mase_vs_naive_ratio": bay["mase_vs_naive_ratio"], "reasons": bay["reasons_not_publishable"],
+                                    "interval_80_coverage": bay["backtest_one_month_ahead"][bay["best_bayesian_version"]]["interval_80_coverage"], "naive_interval_80_coverage": bay["backtest_one_month_ahead"]["naive"]["interval_80_coverage"]} if bay else None),
                 "detail": "No forecast is shown: the history is too short and its volume follows how much we collected."}
     return {"available": False, "forecasts": [], "reasons": ["forecast serving is not implemented"]}
 

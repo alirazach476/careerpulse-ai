@@ -106,6 +106,16 @@ class SkillDemandIn(BaseModel):
     limit: int = Field(default=10, ge=1, le=25)
 
 
+class RelatedSkillsIn(BaseModel):
+    skill: str = Field(min_length=1, max_length=60)
+    limit: int = Field(default=8, ge=1, le=20)
+
+
+class SimilarRolesIn(BaseModel):
+    role: str = Field(min_length=2, max_length=80, description="role key from the career graph, as given by the role finder")
+    limit: int = Field(default=5, ge=1, le=12)
+
+
 class CompareIn(BaseModel):
     a: str = Field(min_length=2, max_length=80)
     b: str = Field(min_length=2, max_length=80)
@@ -255,6 +265,16 @@ def get_market_overview(a: Country) -> ToolOutput:
 @tool("get_skill_demand", SkillDemandIn, "Most named skills (share of ads read) for a country and/or job field; refuses under 100 ads with readable text.")
 def get_skill_demand(a: SkillDemandIn) -> ToolOutput:
     return _from(T.top_skills(a.country, a.job_field, None, a.limit))
+
+
+@tool("get_related_skills", RelatedSkillsIn, "Skills most often named in the same ads as a skill (skill graph); says nothing about career moves.")
+def get_related_skills(a: RelatedSkillsIn) -> ToolOutput:
+    return _from(T.related_skills(a.skill, a.limit))
+
+
+@tool("get_similar_roles", SimilarRolesIn, "Roles whose ads ask for the most similar skills, with the skills each adds (role graph); not observed career moves.")
+def get_similar_roles(a: SimilarRolesIn) -> ToolOutput:
+    return _from(T.similar_roles(a.role, a.limit))
 
 
 @tool("get_salary_statistics", PayIn, "Median and middle-half advertised pay (yearly, one currency) for a country and optional job field; refuses under 30 ads or 5 employers.")

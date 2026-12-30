@@ -29,6 +29,7 @@ MAX_STEPS, MAX_TOOL_CALLS, MAX_SECONDS = 12, 25, 180
 PERMIT = {
     "job_search": {"search_jobs", "get_job_details"},
     "analytics": {"get_market_overview", "get_skill_demand", "get_salary_statistics", "compare_job_roles", "predict_salary", "forecast_skill_demand", "execute_approved_analytics_query", "create_chart_data", "get_company_profile"},
+    "graph": {"get_related_skills", "get_similar_roles"},
     "resume": {"analyze_resume"},
     "recommend": {"recommend_jobs", "match_resume_to_job", "get_job_details"},
     "skill_gap": {"calculate_skill_gap", "generate_learning_roadmap"},
@@ -171,6 +172,8 @@ def supervisor(s: State) -> State:
         if want_gap: plan.append("skill_gap")
     elif FORECAST.search(q):
         plan = ["analytics"]
+    elif CP.graph_intent(q):
+        plan = ["graph"]
     elif REPORT.search(q):
         plan = ["analytics", "report"]
     elif JOBS.search(q) and not (OVERQ.search(q) and not re.search(r"\b(find|search|show|look)", q, re.I)):
@@ -212,6 +215,32 @@ def job_search(s: State) -> State:
         age = f"{j['age_days']} days ago" if j.get("age_days") is not None else "date unknown"
         cx.claim(f"{j['title']} at {j['employer']}, {j.get('place') or j.get('country')} (posted {j['posted']}, {age}): {j['url']}", [eid], "link", ad_key=j["ad_key"], url=j["url"])
     if o.evidence.get("dropped_closed"): s["flags"].append(f"{o.evidence['dropped_closed']} closed ads were left out")
+    return s
+
+
+@safe("graph")
+def graph_agent(s: State) -> State:
+    """Questions about links between skills or roles, answered from the stored skill and role graphs (no language model, no query expansion)."""
+    cx = Ctx(s, "graph"); q = _q(s); kind = CP.graph_intent(q)
+    if kind == "similar_roles":
+        ro = CP.T.find_role(q)
+        eid, o = cx.use("get_similar_roles", {"role": ro["key"], "limit": 5})
+        if not o.ok or not o.data.get("rows"):
+            cx.claim(f"No similar roles are shown: {o.insufficient or o.error}", [eid], "refusal"); return s
+        for r in o.data["rows"]:
+            add = ", ".join(f"{a['skill']} ({a['share'] * 100:.1f}% of its ads)" for a in r["to_add"][:3])
+            cx.claim(f"{r['role']}: skill similarity {r['similarity']} to {ro['label']}" + (f"; skills it asks for that {ro['label']} ads rarely do: {add}" if add else "") + ".", [eid], items=[a["skill"] for a in r["to_add"][:3]])
+        cx.claim("These roles are close in the skills their ads ask for. This is not data on people changing jobs.", [eid])
+    else:
+        sk = CP.T.find_skill(q)
+        if not sk:
+            eid, o = cx.use("get_related_skills", {"skill": "?"})
+            cx.claim("No related skills are shown: no skill I know was named in the question.", [eid], "refusal"); return s
+        eid, o = cx.use("get_related_skills", {"skill": sk, "limit": 8})
+        if not o.ok or not o.data.get("rows"):
+            cx.claim(f"No related skills are shown: {o.insufficient or o.error}", [eid], "refusal"); return s
+        cx.claim(f"Skills most tied to {sk} in job ads: " + "; ".join(f"{r['skill']} ({r['together']:,} ads together, strength {r['strength']})" for r in o.data["rows"]) + ".", [eid], items=[r["skill"] for r in o.data["rows"]])
+        cx.claim("Related means named in the same ads, not a learning order or a career move.", [eid])
     return s
 
 
@@ -380,13 +409,13 @@ def finish(s: State) -> State:
 
 def build():
     g = StateGraph(State)
-    for name, fn in (("supervisor", supervisor), ("job_search", job_search), ("analytics", analytics), ("resume", resume), ("recommend", recommend), ("skill_gap", skill_gap), ("report", report),
+    for name, fn in (("supervisor", supervisor), ("job_search", job_search), ("analytics", analytics), ("graph", graph_agent), ("resume", resume), ("recommend", recommend), ("skill_gap", skill_gap), ("report", report),
                      ("knowledge", knowledge), ("approval", approval), ("validation", validation), ("finish", finish)):
         g.add_node(name, fn)
     g.add_edge(START, "supervisor")
-    dest = {k: k for k in ("job_search", "analytics", "resume", "recommend", "skill_gap", "report", "knowledge", "approval", "validation", "finish")}
+    dest = {k: k for k in ("job_search", "analytics", "graph", "resume", "recommend", "skill_gap", "report", "knowledge", "approval", "validation", "finish")}
     g.add_conditional_edges("supervisor", route, dest)
-    for a in ("job_search", "analytics", "resume", "recommend", "skill_gap", "report", "knowledge", "approval"):
+    for a in ("job_search", "analytics", "graph", "resume", "recommend", "skill_gap", "report", "knowledge", "approval"):
         g.add_conditional_edges(a, route, dest)
     g.add_edge("validation", "finish"); g.add_edge("finish", END)
     return g.compile(checkpointer=MemorySaver())

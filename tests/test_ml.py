@@ -72,3 +72,20 @@ def test_psi_is_zero_for_same_data_and_large_for_a_shift():
     assert status(psi(a, shifted)) == "retrain"
     n = pd.Series(np.random.default_rng(1).normal(0, 1, 5000))
     assert status(psi(n, n + 0.0)) == "steady" and status(psi(n, n + 3)) == "retrain"
+
+
+def test_bayesian_forecast_filter_and_gate():
+    import json
+    from pathlib import Path
+
+    import numpy as np
+
+    from data_platform.ml.forecast_bayes import QQ, kalman, mixture
+    y = np.log(np.array([0.1, 0.11, 0.1, 0.12, 0.11]) / 0.9)
+    ll, m, var = kalman(y)
+    assert ll.shape == m.shape == var.shape == QQ.shape and np.all(var > 0) and np.isfinite(ll).all()
+    point, draws = mixture(ll, m, var)
+    assert 0.05 < 1 / (1 + np.exp(-point)) < 0.2 and draws.min() >= 0 and draws.max() <= 1
+    rep = Path(__file__).resolve().parents[1] / "reports/ml/forecast_bayes_eval.json"
+    if rep.exists():
+        assert json.loads(rep.read_text())["publishable"] is False   # 12 months of ads: the data rules refuse whatever the model does
