@@ -1,0 +1,4 @@
+id,title,organization,organization_type,sector,province,published_at,deadline,total_vacancies,bps_min,bps_max,salary_range,education_required,experience_required,age_limit,gender,cities,qualifications,categories,url
+1,Software Engineer SYNTHETIC,TestCo,Private,Private,,2026-12-01,2026-12-30,2,,,"PKR 100,000 – 150,000",BS CS,2 Years,As per advertisement,Both,Lahore; Karachi,,IT Jobs,https://example.test/job/1
+2,Clerk SYNTHETIC,Test Dept,Federal Government,Government,Punjab,2026-12-02,,5,5,7,PKR 30000,Matric,,18-25,Both,,,Govt Jobs,https://example.test/job/2
+3,No Org SYNTHETIC,,Private,Private,,2026-12-03,,1,,,,Any,,,Both,Multan,,Misc,https://example.test/job/3

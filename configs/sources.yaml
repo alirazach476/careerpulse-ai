@@ -1,0 +1,267 @@
+# Source registry. A source runs ONLY if permission_status == approved AND a connector exists.
+# verified_on = date the API/terms were last checked by a human/agent. Re-verify periodically.
+sources:
+  - source_id: remotive
+    name: Remotive public API
+    url: https://remotive.com/api/remote-jobs
+    connector: remotive
+    collection_method: official_api
+    permission_status: approved
+    permission_notes: >
+      API access is offered to developers (see legal notice in API payload). Conditions: link back to
+      the Remotive URL, mention Remotive as source, do not submit jobs to third-party job sites
+      (Jooble, Google Jobs, LinkedIn Jobs...), do not use listings to harvest sign-ups.
+    license_notes: Feed is delayed 24h by Remotive. Paid private API exists (not used).
+    redistribution_restrictions: Attribution + backlink mandatory; no resubmission to job aggregators.
+    attribution: "Source: Remotive (https://remotive.com)"
+    rate_limit_notes: Remotive advises max ~4 requests/day; excessive requests are blocked.
+    min_request_interval_s: 2.0
+    min_hours_between_runs: 6
+    geographic_coverage: Worldwide remote only (no Pakistan on-site coverage)
+    verified_on: "2026-12-22"
+    options:
+      categories: []   # empty = collect all (feed is small; categories are display names e.g. 'Software Development'); classify downstream
+
+  - source_id: jobicy
+    name: Jobicy public API
+    url: https://jobicy.com/api/jobs
+    connector: jobicy
+    collection_method: official_api
+    permission_status: approved
+    permission_notes: >
+      Public API. Condition from feed notice: credit Jobicy with a direct link and make all apply
+      buttons point to the job URL in the feed. Legacy /api/v2 endpoint is deprecated; unified /api/jobs used.
+    redistribution_restrictions: Attribution + apply links must use feed URL.
+    attribution: "Source: Jobicy (https://jobicy.com)"
+    rate_limit_notes: Not published; use conservative cadence (1 request/run).
+    min_request_interval_s: 2.0
+    min_hours_between_runs: 6
+    geographic_coverage: Worldwide remote only
+    verified_on: "2026-12-22"
+    options:
+      count: 50
+
+  - source_id: greenhouse_boards
+    name: Greenhouse Job Board API (employer boards)
+    url: https://developers.greenhouse.io/job-board.html
+    connector: greenhouse
+    collection_method: official_api
+    permission_status: approved
+    permission_notes: >
+      Unauthenticated GET endpoints are documented by Greenhouse for publishing an employer's own
+      open jobs. Only boards listed below are collected. Add a board only after checking the employer's terms.
+    redistribution_restrictions: Link back to employer posting; do not re-host as if employer-endorsed.
+    min_request_interval_s: 1.0
+    min_hours_between_runs: 12
+    geographic_coverage: Per employer
+    verified_on: "2026-12-22"
+    options:
+      boards_file: configs/boards/greenhouse.yaml
+      boards:
+        - {token: gitlab, company: GitLab}
+
+  - source_id: lever_boards
+    name: Lever Postings API (employer boards)
+    url: https://github.com/lever/postings-api
+    connector: lever
+    collection_method: official_api
+    permission_status: approved
+    permission_notes: Public documented Postings API for employers' own open postings. Listed boards only.
+    redistribution_restrictions: Link back to hostedUrl/applyUrl.
+    min_request_interval_s: 1.0
+    min_hours_between_runs: 12
+    geographic_coverage: Per employer
+    verified_on: "2026-12-22"
+    options:
+      boards_file: configs/boards/lever.yaml
+      boards:
+        - {token: palantir, company: Palantir}
+        - {token: outreach, company: Outreach}
+
+  - source_id: ashby_boards
+    name: Ashby Job Posting API (employer boards)
+    url: https://developers.ashbyhq.com/docs/public-job-posting-api
+    connector: ashby
+    collection_method: official_api
+    permission_status: approved
+    permission_notes: Public documented Job Posting API for employers' own listed jobs. Listed boards only.
+    redistribution_restrictions: Link back to jobUrl/applyUrl.
+    min_request_interval_s: 1.0
+    min_hours_between_runs: 12
+    geographic_coverage: Per employer
+    verified_on: "2026-12-22"
+    options:
+      boards_file: configs/boards/ashby.yaml
+      boards:
+        - {token: ashby, company: Ashby}
+
+  - source_id: himalayas
+    name: Himalayas public jobs API
+    url: https://himalayas.app/api
+    connector: himalayas
+    collection_method: official_api
+    permission_status: approved
+    permission_notes: >
+      Free public JSON API, no key required (docs read 2026-12-22). API terms: use the applicationLink
+      unchanged for every Apply button; show a visible link to the job/himalayas.app as source; show jobs
+      only on sites/apps we operate; do NOT pass jobs to other boards/aggregators/Google Jobs/LinkedIn;
+      remove jobs once expired. Free key (HIMALAYAS_API_KEY) gives 60 req/min and 10k/day.
+    redistribution_restrictions: No onward redistribution to other job boards or aggregators. Remove expired jobs.
+    attribution: "Source: Himalayas (https://himalayas.app)"
+    rate_limit_notes: Max 20 jobs/page. Unkeyed limits are lower and unpublished; we throttle 3 s/request (slowed after an HTTP 429 on 2026-12-22) and back off on 429.
+    min_request_interval_s: 3.0
+    min_hours_between_runs: 0
+    geographic_coverage: Remote jobs worldwide (location restrictions per job; includes Pakistan-eligible roles)
+    verified_on: "2026-12-22"
+    options:
+      max_pages_per_run: 100
+
+  - source_id: arbeitnow
+    name: Arbeitnow job board API
+    url: https://www.arbeitnow.com/blog/job-board-api
+    connector: arbeitnow
+    collection_method: official_api
+    permission_status: approved
+    permission_notes: >
+      Free public API ("please do not abuse", link back appreciated, agree to Arbeitnow ToS). Commercial use
+      requires contacting Arbeitnow for a fee - this project must stay non-commercial until that is arranged.
+    redistribution_restrictions: Link back to the Arbeitnow job URL. Non-commercial use only without agreement.
+    attribution: "Source: Arbeitnow (https://www.arbeitnow.com)"
+    rate_limit_notes: Updated hourly; 300 jobs/page.
+    min_request_interval_s: 2.0
+    min_hours_between_runs: 6
+    geographic_coverage: Germany / Europe, some remote
+    verified_on: "2026-12-22"
+    options:
+      max_pages_per_run: 60
+
+  - source_id: remoteok
+    name: Remote OK API
+    url: https://remoteok.com/api
+    connector: remoteok
+    collection_method: official_api
+    permission_status: approved
+    permission_notes: >
+      API legal notice: link back (follow, no nofollow) to the Remote OK URL and mention Remote OK as the
+      source, else access is suspended. Do not use the Remote OK logo without written permission.
+    redistribution_restrictions: Attribution + backlink mandatory; no logo use.
+    attribution: "Source: Remote OK (https://remoteok.com)"
+    rate_limit_notes: Single request per run (about 100 newest jobs).
+    min_request_interval_s: 2.0
+    min_hours_between_runs: 6
+    geographic_coverage: Worldwide remote
+    verified_on: "2026-12-22"
+    options: {}
+
+  - source_id: smartrecruiters_boards
+    name: SmartRecruiters Posting API (employer boards)
+    url: https://developers.smartrecruiters.com/docs/posting-api
+    connector: smartrecruiters
+    collection_method: official_api
+    permission_status: approved
+    permission_notes: >
+      Public documented Posting API for companies' own public postings (visibility PUBLIC). Only boards in
+      configs/boards/smartrecruiters.yaml are collected. Includes Pakistani employers (e.g. Devsinc, Cubix,
+      eOcean, Purelogics). Link back to postingUrl/applyUrl.
+    redistribution_restrictions: Link back to the employer posting; do not present as employer-endorsed.
+    min_request_interval_s: 0.5
+    min_hours_between_runs: 12
+    geographic_coverage: Per employer
+    verified_on: "2026-12-23"
+    options:
+      boards_file: configs/boards/smartrecruiters.yaml
+
+  - source_id: skillzdunya_dataset
+    name: SkillzDunya Pakistan Government & Private Job Ads (monthly open dataset)
+    url: https://huggingface.co/datasets/skillzdunya/pakistan-government-and-private-job-ads
+    connector: skillzdunya_dataset
+    collection_method: licensed_dataset
+    permission_status: approved
+    permission_notes: >
+      Dataset card + Zenodo record declare CC BY 4.0, ungated (verified 2026-12-23; Zenodo DOI
+      10.5281/zenodo.25090083). Attribution with a clickable link to each record's SkillzDunya URL is required.
+      The live API is separate and currently needs a key (1 job/day/key); this dataset is the permitted bulk route.
+      Snapshot of ads open on 2026-12-10 (not a full history). No description text; salary period not stated.
+    license_notes: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+    redistribution_restrictions: Allowed with attribution (CC BY 4.0).
+    attribution: "Source: SkillzDunya (https://skillzdunya.com), CC BY 4.0"
+    min_hours_between_runs: 0
+    geographic_coverage: Pakistan (government + private, all provinces)
+    verified_on: "2026-12-23"
+    options:
+      path: data/external/skillzdunya_2026-12/jobs.csv
+      licence: CC-BY-4.0
+      doi: 10.5281/zenodo.25090083
+      source_page: https://huggingface.co/datasets/skillzdunya/pakistan-government-and-private-job-ads
+
+  - source_id: workable_boards
+    name: Workable public widget API (employer boards)
+    url: https://help.workable.com/hc/en-us/articles/115012771647
+    connector: workable
+    collection_method: official_api
+    permission_status: approved
+    permission_notes: >
+      Public documented account widget endpoint intended for embedding an employer's own open jobs.
+      Only boards LINKED FROM THE EMPLOYER'S OWN CAREER PAGE (configs/boards/workable.yaml, from the company
+      registry) are collected. Workable rate-limits bulk probing (HTTP 429), so no board guessing.
+    redistribution_restrictions: Link back to the employer posting (application_url); do not present as employer-endorsed.
+    min_request_interval_s: 2.0
+    min_hours_between_runs: 12
+    geographic_coverage: Per employer
+    verified_on: "2026-12-23"
+    options:
+      boards_file: configs/boards/workable.yaml
+
+  - source_id: adzuna
+    name: Adzuna API
+    url: https://developer.adzuna.com/
+    connector: null
+    collection_method: official_api
+    permission_status: pending
+    permission_notes: Requires free API key (app_id/app_key) and terms acceptance by the project owner. Pakistan is not a documented Adzuna market; check country list when keys exist.
+    geographic_coverage: US, UK, CA, AU, DE and others (unverified for this project)
+    options: {}
+
+  - source_id: rozee_pk
+    name: Rozee.pk
+    url: https://www.rozee.pk/
+    connector: null
+    collection_method: none
+    permission_status: blocked
+    permission_notes: >
+      robots.txt request returned HTTP 403 to an automated client on 2026-12-22, i.e. automated access is
+      not welcomed (bare-domain robots.txt is readable but terms not cleared). No API known. Do not scrape. Next step: ask Rozee for written permission or a data partnership.
+    geographic_coverage: Pakistan (primary local portal)
+    options: {}
+
+  - source_id: mustakbil
+    name: Mustakbil
+    url: https://www.mustakbil.com/
+    connector: null
+    collection_method: none
+    permission_status: blocked
+    permission_notes: >
+      Reviewed 2026-12-22. robots.txt permits generic crawlers, BUT the Terms of Use (/about/terms) prohibit
+      "scrape, crawl, harvest, mirror, frame, or otherwise extract content or data from the Services using any
+      automated means" and building databases from the Services. robots.txt does not override the terms.
+      Next step: request written permission (support@mustakbil.com) before any collection.
+    geographic_coverage: Pakistan
+    options: {}
+
+  - source_id: onet_esco
+    name: O*NET / ESCO taxonomies
+    url: https://www.onetcenter.org/database.html
+    connector: null
+    collection_method: bulk_download
+    permission_status: pending
+    permission_notes: Reference taxonomies (Phase 4). O*NET is CC BY 4.0 per its site; ESCO terms to be confirmed before use.
+    options: {}
+
+  - source_id: linkedin_indeed
+    name: LinkedIn / Indeed
+    url: https://www.linkedin.com/
+    connector: null
+    collection_method: none
+    permission_status: blocked
+    permission_notes: Restricted platforms. No scraping without authorized access (project policy).
+    options: {}

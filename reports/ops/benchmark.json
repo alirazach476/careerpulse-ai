@@ -1,0 +1,108 @@
+{
+ "machine": {
+  "cpu": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+  "logical_cores": 12,
+  "ram_gb": 15.7,
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10",
+  "note": "API, PostgreSQL (in Docker) and the load generator share one laptop"
+ },
+ "single_user": {
+  "health": {
+   "median_ms": 6.6,
+   "p95_ms": 7.7,
+   "max_ms": 7.7,
+   "non_200": 0,
+   "runs": 15
+  },
+  "overview (cube)": {
+   "median_ms": 10.2,
+   "p95_ms": 11.9,
+   "max_ms": 11.9,
+   "non_200": 0,
+   "runs": 15
+  },
+  "skills demand": {
+   "median_ms": 12.8,
+   "p95_ms": 14.1,
+   "max_ms": 14.1,
+   "non_200": 0,
+   "runs": 15
+  },
+  "jobs list, 1 filter": {
+   "median_ms": 60.9,
+   "p95_ms": 90.7,
+   "max_ms": 90.7,
+   "non_200": 0,
+   "runs": 15
+  },
+  "jobs list, title + skill filter": {
+   "median_ms": 391.1,
+   "p95_ms": 556.2,
+   "max_ms": 556.2,
+   "non_200": 0,
+   "runs": 15
+  },
+  "job detail": {
+   "median_ms": 35.9,
+   "p95_ms": 59.3,
+   "max_ms": 59.3,
+   "non_200": 0,
+   "runs": 15
+  },
+  "companies search": {
+   "median_ms": 140.5,
+   "p95_ms": 224.2,
+   "max_ms": 224.2,
+   "non_200": 0,
+   "runs": 15
+  },
+  "keyword search": {
+   "median_ms": 863.7,
+   "p95_ms": 1347.4,
+   "max_ms": 1347.4,
+   "non_200": 0,
+   "runs": 15
+  },
+  "semantic search": {
+   "median_ms": 221.0,
+   "p95_ms": 271.6,
+   "max_ms": 271.6,
+   "non_200": 0,
+   "runs": 15
+  },
+  "copilot question": {
+   "median_ms": 177.1,
+   "p95_ms": 228.3,
+   "max_ms": 228.3,
+   "non_200": 0,
+   "runs": 15
+  },
+  "salary estimate": {
+   "median_ms": 85.5,
+   "p95_ms": 420.1,
+   "max_ms": 420.1,
+   "non_200": 0,
+   "runs": 15
+  }
+ },
+ "load": {
+  "4 concurrent users, mixed reads, 15s": {
+   "requests": 99,
+   "per_second": 6.1,
+   "median_ms": 196.8,
+   "p95_ms": 2320.1,
+   "p99_ms": 3843.6,
+   "errors": 0
+  },
+  "16 concurrent users, mixed reads, 15s": {
+   "requests": 159,
+   "per_second": 8.1,
+   "median_ms": 738.3,
+   "p95_ms": 6103.3,
+   "p99_ms": 8731.9,
+   "errors": 0
+  }
+ },
+ "api_process_memory_mb": 4
+}

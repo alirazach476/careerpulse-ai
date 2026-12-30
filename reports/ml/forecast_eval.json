@@ -1,0 +1,87 @@
+{
+ "months_with_any_ads": 24,
+ "months_with_at_least_8000_ads": 12,
+ "months_needed_for_yearly_pattern": 24,
+ "ads_read_per_month": {
+  "2025-01-01": 1226,
+  "2025-02-01": 1076,
+  "2025-03-01": 1641,
+  "2025-04-01": 1369,
+  "2025-05-01": 1751,
+  "2025-06-01": 1802,
+  "2025-07-01": 2604,
+  "2025-08-01": 2576,
+  "2025-09-01": 2874,
+  "2025-10-01": 4290,
+  "2025-11-01": 4009,
+  "2025-12-01": 5022,
+  "2026-01-01": 8007,
+  "2026-02-01": 9303,
+  "2026-03-01": 14494,
+  "2026-04-01": 17707,
+  "2026-05-01": 19723,
+  "2026-06-01": 28246,
+  "2026-07-01": 33461,
+  "2026-08-01": 36257,
+  "2026-09-01": 57619,
+  "2026-10-01": 128770,
+  "2026-11-01": 256904,
+  "2026-12-01": 157182
+ },
+ "volume_growth_first_to_last_usable_month": 19.6,
+ "backtest_months": [
+  "2026-01-01",
+  "2026-02-01",
+  "2026-03-01",
+  "2026-04-01",
+  "2026-05-01",
+  "2026-06-01",
+  "2026-07-01",
+  "2026-08-01",
+  "2026-09-01",
+  "2026-10-01",
+  "2026-11-01",
+  "2026-12-01"
+ ],
+ "skills_whose_share_tracks_the_us_share_of_ads_corr_above_0.7": 4,
+ "backtest_one_month_ahead": {
+  "naive (last month)": {
+   "forecasts": 240,
+   "mae_share_points": 1.143,
+   "rmse_share_points": 1.587,
+   "wape": 0.074,
+   "mase": 1.377
+  },
+  "mean of last 3 months": {
+   "forecasts": 240,
+   "mae_share_points": 1.437,
+   "rmse_share_points": 1.901,
+   "wape": 0.093,
+   "mase": 1.72
+  },
+  "exponential smoothing": {
+   "forecasts": 240,
+   "mae_share_points": 1.263,
+   "rmse_share_points": 1.698,
+   "wape": 0.082,
+   "mase": 1.474
+  },
+  "ARIMA(1,1,0)": {
+   "forecasts": 240,
+   "mae_share_points": 1.228,
+   "rmse_share_points": 1.691,
+   "wape": 0.08,
+   "mase": 1.429
+  }
+ },
+ "not_run": {
+  "SARIMA, Prophet, seasonal naive": "need at least 24 months (two yearly cycles); only 12 usable",
+  "gradient boosting with lags, LSTM": "too few points per series (12)"
+ },
+ "publishable": false,
+ "reasons_not_publishable": [
+  "only 12 months with 8000+ ads read; 24 needed",
+  "ads per month grew 19.6 times because collection was expanded and older ads have expired, not because the market grew",
+  "no model beats the naive guess by 10% or more"
+ ]
+}

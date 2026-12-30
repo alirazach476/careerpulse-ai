@@ -1,0 +1,21 @@
+version: 2
+models:
+  - name: int_ad_features
+    columns:
+      - {name: ad_key, tests: [unique, not_null]}
+      - {name: job_field, tests: [not_null]}
+      - {name: job_level, tests: [{accepted_values: {arguments: {values: [Intern or trainee, Entry level, Senior, Manager or lead, Director or executive, Not stated]}}}]}
+      - {name: work_mode, tests: [{accepted_values: {arguments: {values: [Remote, Hybrid, Not stated]}}}]}
+  - name: mart_pay_ads
+    columns: [{name: ad_key, tests: [unique, not_null]}, {name: yearly, tests: [not_null]}]
+  - name: mart_ad_cube
+  - name: mart_employer_cube
+  - name: mart_city_cube
+  - name: mart_skill_cube
+  - name: mart_skill_base
+  - name: mart_skill_pairs
+  - name: mart_text_skill_cube
+  - name: mart_text_skill_base
+  - name: mart_text_skill_pairs
+  - name: mart_text_quality
+  - name: mart_dup_summary

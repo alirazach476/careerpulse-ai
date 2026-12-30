@@ -1,0 +1,262 @@
+{
+ "meaning": "records needing review, not confirmed problems",
+ "pay": {
+  "ads_checked": 12020,
+  "robust_z_over_4": 159,
+  "isolation_forest_1pct": 104,
+  "flagged_by_both": 13,
+  "examples_most_extreme": [
+   {
+    "title": "Board Certified Assistant Behavior Analyst (BCABA)",
+    "job_field": "Administration and public office",
+    "job_level": "Not stated",
+    "yearly": 850000.0,
+    "z": 11.4
+   },
+   {
+    "title": "Revenue Leader, Brand Partnerships",
+    "job_field": "Marketing, design and media",
+    "job_level": "Not stated",
+    "yearly": 337500.0,
+    "z": 10.5
+   },
+   {
+    "title": "Servers",
+    "job_field": "Hospitality and food",
+    "job_level": "Not stated",
+    "yearly": 8320.0,
+    "z": -9.3
+   },
+   {
+    "title": "Senior Institutional Equity Sales — Long-Only and Hedge Fund coverage",
+    "job_field": "Finance and insurance",
+    "job_level": "Senior",
+    "yearly": 375000.0,
+    "z": 8.5
+   },
+   {
+    "title": "Experienced Automotive Sales Associates - Grow Your Career with Us!",
+    "job_field": "Retail",
+    "job_level": "Not stated",
+    "yearly": 175000.0,
+    "z": 8.0
+   },
+   {
+    "title": "Health and Wellness Case Manager- 2025880",
+    "job_field": "Healthcare",
+    "job_level": "Manager or lead",
+    "yearly": 46800.0,
+    "z": -8.0
+   },
+   {
+    "title": "Application Engineer 4 (UI)",
+    "job_field": "Marketing, design and media",
+    "job_level": "Not stated",
+    "yearly": 215280.0,
+    "z": 7.8
+   },
+   {
+    "title": "Automotive Sales Associate - Mercedes-Benz",
+    "job_field": "Retail",
+    "job_level": "Not stated",
+    "yearly": 165000.0,
+    "z": 7.7
+   },
+   {
+    "title": "Senior Technical Support Representative",
+    "job_field": "Software and IT",
+    "job_level": "Senior",
+    "yearly": 45760.0,
+    "z": -7.5
+   },
+   {
+    "title": "Audio Engineer",
+    "job_field": "Engineering",
+    "job_level": "Not stated",
+    "yearly": 8100.0,
+    "z": -7.4
+   },
+   {
+    "title": "Creative Technologist, Hinge Futures",
+    "job_field": "Marketing, design and media",
+    "job_level": "Not stated",
+    "yearly": 200812.5,
+    "z": 7.4
+   },
+   {
+    "title": "Luxury Automotive Sales Associate - Mercedes-Benz '$1000 sign-on Bonus for Experienced Automotive Salespeople!'",
+    "job_field": "Retail",
+    "job_level": "Not stated",
+    "yearly": 150000.0,
+    "z": 7.2
+   },
+   {
+    "title": "Assistant Health Center Manager",
+    "job_field": "Healthcare",
+    "job_level": "Manager or lead",
+    "yearly": 53500.0,
+    "z": -6.9
+   },
+   {
+    "title": "US Policy Team Member - Rolling Applications",
+    "job_field": "Retail",
+    "job_level": "Not stated",
+    "yearly": 140000.0,
+    "z": 6.8
+   },
+   {
+    "title": "Sr. Account Executive - North America New Logo & Strategic Accounts",
+    "job_field": "Finance and insurance",
+    "job_level": "Senior",
+    "yearly": 290000.0,
+    "z": 6.8
+   }
+  ],
+  "groups_too_small_to_judge": 733
+ },
+ "employers_with_most_repeated_ads_min_50_ads": [
+  {
+   "employer": "Private Equity Insights",
+   "ads_in_dup_table": 687,
+   "repeat_share": 0.642
+  },
+  {
+   "employer": "Intelcom",
+   "ads_in_dup_table": 70,
+   "repeat_share": 0.514
+  },
+  {
+   "employer": "Eastern Cape Provincial Government: Department of Health",
+   "ads_in_dup_table": 262,
+   "repeat_share": 0.511
+  },
+  {
+   "employer": "Life Fitness",
+   "ads_in_dup_table": 76,
+   "repeat_share": 0.434
+  },
+  {
+   "employer": "Western Cape Provincial Government: Department of Social Development",
+   "ads_in_dup_table": 87,
+   "repeat_share": 0.356
+  },
+  {
+   "employer": "Salmon Group",
+   "ads_in_dup_table": 64,
+   "repeat_share": 0.297
+  },
+  {
+   "employer": "Limpopo Provincial Government: Department of Economic Development, Environment and Tourism",
+   "ads_in_dup_table": 88,
+   "repeat_share": 0.295
+  },
+  {
+   "employer": "LEARFIELD",
+   "ads_in_dup_table": 94,
+   "repeat_share": 0.266
+  },
+  {
+   "employer": "District Health Office, Islamabad",
+   "ads_in_dup_table": 91,
+   "repeat_share": 0.264
+  },
+  {
+   "employer": "Columbia Sportswear",
+   "ads_in_dup_table": 473,
+   "repeat_share": 0.262
+  },
+  {
+   "employer": "Topgolf",
+   "ads_in_dup_table": 612,
+   "repeat_share": 0.253
+  },
+  {
+   "employer": "Sandvik",
+   "ads_in_dup_table": 66,
+   "repeat_share": 0.242
+  },
+  {
+   "employer": "Rocket EMS",
+   "ads_in_dup_table": 54,
+   "repeat_share": 0.241
+  },
+  {
+   "employer": "Department of Land Reform and Rural Development",
+   "ads_in_dup_table": 327,
+   "repeat_share": 0.232
+  },
+  {
+   "employer": "Department of Agriculture, Land Reform and Rural Development",
+   "ads_in_dup_table": 53,
+   "repeat_share": 0.226
+  }
+ ],
+ "incomplete": {
+  "ads_read": 824620,
+  "text_under_300_chars": 26608,
+  "english_ads_with_no_skill_read": 27337,
+  "both_short_and_no_skill": 25777
+ },
+ "dataset_months_with_over_5x_jump": [
+  {
+   "dataset": "France, open data",
+   "month": "2026-10-01T00:00:00.000",
+   "ads": 12356,
+   "avg_previous_3_months": "1112"
+  },
+  {
+   "dataset": "Taiwan, government open data",
+   "month": "2026-11-01T00:00:00.000",
+   "ads": 8634,
+   "avg_previous_3_months": "871"
+  },
+  {
+   "dataset": "Global",
+   "month": "2026-12-01T00:00:00.000",
+   "ads": 6354,
+   "avg_previous_3_months": "722"
+  },
+  {
+   "dataset": "France, employer ads",
+   "month": "2026-09-01T00:00:00.000",
+   "ads": 5531,
+   "avg_previous_3_months": "1093"
+  },
+  {
+   "dataset": "China, employer ads",
+   "month": "2026-09-01T00:00:00.000",
+   "ads": 2838,
+   "avg_previous_3_months": "298"
+  },
+  {
+   "dataset": "France, open data",
+   "month": "2026-09-01T00:00:00.000",
+   "ads": 2670,
+   "avg_previous_3_months": "268"
+  },
+  {
+   "dataset": "Malaysia, employer ads",
+   "month": "2026-09-01T00:00:00.000",
+   "ads": 1651,
+   "avg_previous_3_months": "190"
+  },
+  {
+   "dataset": "Global",
+   "month": "2026-11-01T00:00:00.000",
+   "ads": 1553,
+   "avg_previous_3_months": "238"
+  },
+  {
+   "dataset": "Pakistan",
+   "month": "2026-01-01T00:00:00.000",
+   "ads": 1151,
+   "avg_previous_3_months": "178"
+  },
+  {
+   "dataset": "Taiwan, employer ads",
+   "month": "2026-09-01T00:00:00.000",
+   "ads": 1016,
+   "avg_previous_3_months": "162"
+  }
+ ]
+}

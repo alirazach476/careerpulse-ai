@@ -1,0 +1,47 @@
+# Runs on every push and pull request. The integration and end-to-end tests need the full warehouse (1.3 million ads), which a CI machine does not have,
+# so they run on the developer's computer (pytest tests/integration, pytest tests/e2e). Here: lint, types, unit tests, frontend build, image builds, dependency audits.
+name: ci
+on:
+  push: {branches: [main]}
+  pull_request:
+permissions: {contents: read}
+concurrency: {group: "ci-${{ github.ref }}", cancel-in-progress: true}
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install --extra-index-url https://download.pytorch.org/whl/cpu -e ".[dev,app,agents,ml]"
+      - run: ruff check apps tests data_platform ingestion
+      - run: mypy apps/backend/app/security.py apps/backend/app/crypto.py apps/backend/app/mailer.py apps/backend/app/metrics.py data_platform/export data_platform/resume/parse.py data_platform/resume/profile.py data_platform/resume/analyze.py
+      - run: pytest --ignore=tests/integration --ignore=tests/e2e -q --cov=apps --cov=data_platform --cov=ingestion --cov-report=term
+      - name: Security scan (high severity, medium confidence and up)
+        run: bandit -q -r apps data_platform ingestion -lll -ii
+      - name: Dependency audit
+        run: pip-audit --progress-spinner off --ignore-vuln GHSA-fhjh-xqqj-cjf5 --ignore-vuln GHSA-rr9w-vmjp-9cg9   # lightgbm and pillow: no fix yet, not reachable (see docs/ops/security_review.md)
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: {run: {working-directory: apps/frontend}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22, cache: npm, cache-dependency-path: apps/frontend/package-lock.json}
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+        env: {API_URL: "http://127.0.0.1:8000"}
+      - run: npm audit --audit-level=high
+
+  images:
+    runs-on: ubuntu-latest
+    needs: [python, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - run: docker build -f infrastructure/docker/web/Dockerfile -t careerpulse-web:ci .
+      - run: docker build -f infrastructure/docker/api/Dockerfile -t careerpulse-api:ci .

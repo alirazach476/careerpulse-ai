@@ -1,0 +1,328 @@
+{
+ "ads": 12020,
+ "employers": 788,
+ "split": {
+  "train": 8409,
+  "validation": 1720,
+  "test": 1891
+ },
+ "models": {
+  "median baseline": {
+   "mae_usd": 45152,
+   "rmse_usd": 65402,
+   "r2_usd": -0.091,
+   "r2_log": -0.008,
+   "mae_log": 0.429
+  },
+  "median by field and level": {
+   "mae_usd": 32480,
+   "rmse_usd": 51966,
+   "r2_usd": 0.312,
+   "r2_log": 0.4,
+   "mae_log": 0.306
+  },
+  "ridge": {
+   "mae_usd": 31797,
+   "rmse_usd": 52341,
+   "r2_usd": 0.302,
+   "r2_log": 0.495,
+   "mae_log": 0.284
+  },
+  "random forest": {
+   "mae_usd": 28826,
+   "rmse_usd": 48309,
+   "r2_usd": 0.405,
+   "r2_log": 0.562,
+   "mae_log": 0.263
+  },
+  "lightgbm (tuned, 40 Optuna trials)": {
+   "mae_usd": 27528,
+   "rmse_usd": 47538,
+   "r2_usd": 0.424,
+   "r2_log": 0.594,
+   "mae_log": 0.25
+  },
+  "xgboost (tuned, 20 Optuna trials)": {
+   "mae_usd": 28215,
+   "rmse_usd": 47434,
+   "r2_usd": 0.426,
+   "r2_log": 0.59,
+   "mae_log": 0.255
+  },
+  "catboost (tuned, 15 Optuna trials)": {
+   "mae_usd": 27565,
+   "rmse_usd": 47415,
+   "r2_usd": 0.427,
+   "r2_log": 0.592,
+   "mae_log": 0.249
+  },
+  "linear quantile regression (median)": {
+   "mae_usd": 31925,
+   "rmse_usd": 52658,
+   "r2_usd": 0.293,
+   "r2_log": 0.49,
+   "mae_log": 0.286
+  }
+ },
+ "interval_80": {
+  "raw_coverage_test": 0.69,
+  "calibrated_coverage_test": 0.795,
+  "calibration_widening_log": 0.085,
+  "median_width_ratio_calibrated": 2.33,
+  "target": 0.8
+ },
+ "suppression": {
+  "rule": "job field and state each seen in >= 30 training ads, field known, calibrated interval no wider than 3 times its low end",
+  "share_shown": 0.833,
+  "mae_usd_shown": 25724,
+  "mae_usd_suppressed": 36516,
+  "coverage_shown": 0.798
+ },
+ "permutation_importance_top15": [
+  {
+   "feature": "job_level",
+   "mae_log_increase": 0.0681
+  },
+  {
+   "feature": "job_field",
+   "mae_log_increase": 0.0456
+  },
+  {
+   "feature": "us_state",
+   "mae_log_increase": 0.0223
+  },
+  {
+   "feature": "employment_type",
+   "mae_log_increase": 0.0164
+  },
+  {
+   "feature": "title_vec_1",
+   "mae_log_increase": 0.0123
+  },
+  {
+   "feature": "title_vec_13",
+   "mae_log_increase": 0.0123
+  },
+  {
+   "feature": "title_vec_0",
+   "mae_log_increase": 0.0112
+  },
+  {
+   "feature": "title_vec_7",
+   "mae_log_increase": 0.0092
+  },
+  {
+   "feature": "title_vec_16",
+   "mae_log_increase": 0.0044
+  },
+  {
+   "feature": "title_vec_9",
+   "mae_log_increase": 0.0031
+  },
+  {
+   "feature": "title_vec_8",
+   "mae_log_increase": 0.003
+  },
+  {
+   "feature": "title_vec_22",
+   "mae_log_increase": 0.0025
+  },
+  {
+   "feature": "title_vec_5",
+   "mae_log_increase": 0.0023
+  },
+  {
+   "feature": "Customer Service",
+   "mae_log_increase": 0.0023
+  },
+  {
+   "feature": "title_vec_20",
+   "mae_log_increase": 0.0022
+  }
+ ],
+ "shap_top15": [
+  {
+   "feature": "job_level",
+   "mean_abs_log_effect": 0.1396
+  },
+  {
+   "feature": "job_field",
+   "mean_abs_log_effect": 0.1075
+  },
+  {
+   "feature": "us_state",
+   "mean_abs_log_effect": 0.0591
+  },
+  {
+   "feature": "title_vec_7",
+   "mean_abs_log_effect": 0.0464
+  },
+  {
+   "feature": "title_vec_1",
+   "mean_abs_log_effect": 0.0442
+  },
+  {
+   "feature": "employment_type",
+   "mean_abs_log_effect": 0.0438
+  },
+  {
+   "feature": "title_vec_13",
+   "mean_abs_log_effect": 0.0426
+  },
+  {
+   "feature": "title_vec_0",
+   "mean_abs_log_effect": 0.0321
+  },
+  {
+   "feature": "title_vec_15",
+   "mean_abs_log_effect": 0.0194
+  },
+  {
+   "feature": "title_vec_16",
+   "mean_abs_log_effect": 0.0173
+  },
+  {
+   "feature": "title_vec_11",
+   "mean_abs_log_effect": 0.0157
+  },
+  {
+   "feature": "title_vec_22",
+   "mean_abs_log_effect": 0.0142
+  },
+  {
+   "feature": "title_vec_19",
+   "mean_abs_log_effect": 0.0133
+  },
+  {
+   "feature": "title_vec_20",
+   "mean_abs_log_effect": 0.0127
+  },
+  {
+   "feature": "title_vec_2",
+   "mean_abs_log_effect": 0.0117
+  }
+ ],
+ "error_by_field_test": {
+  "Administration and public office": {
+   "ads": 37,
+   "mae_log": 0.268
+  },
+  "Customer service": {
+   "ads": 34,
+   "mae_log": 0.272
+  },
+  "Education": {
+   "ads": 44,
+   "mae_log": 0.239
+  },
+  "Engineering": {
+   "ads": 279,
+   "mae_log": 0.218
+  },
+  "Finance and insurance": {
+   "ads": 101,
+   "mae_log": 0.232
+  },
+  "Healthcare": {
+   "ads": 370,
+   "mae_log": 0.236
+  },
+  "Human resources": {
+   "ads": 42,
+   "mae_log": 0.186
+  },
+  "Legal and compliance": {
+   "ads": 36,
+   "mae_log": 0.314
+  },
+  "Management and consulting": {
+   "ads": 153,
+   "mae_log": 0.276
+  },
+  "Marketing, design and media": {
+   "ads": 57,
+   "mae_log": 0.225
+  },
+  "Not classified": {
+   "ads": 159,
+   "mae_log": 0.25
+  },
+  "Retail": {
+   "ads": 101,
+   "mae_log": 0.369
+  },
+  "Sales": {
+   "ads": 72,
+   "mae_log": 0.291
+  },
+  "Software and IT": {
+   "ads": 114,
+   "mae_log": 0.211
+  },
+  "Trades, production and maintenance": {
+   "ads": 144,
+   "mae_log": 0.259
+  },
+  "Transport and logistics": {
+   "ads": 35,
+   "mae_log": 0.199
+  }
+ },
+ "disclosure_bias": {
+  "sample_us_ads": 88002,
+  "share_with_pay": 0.035,
+  "share_with_pay_by_job_field": {
+   "Administration and public office": 0.041,
+   "Customer service": 0.042,
+   "Cybersecurity": 0.041,
+   "Data and AI": 0.034,
+   "Education": 0.058,
+   "Engineering": 0.045,
+   "Finance and insurance": 0.032,
+   "Healthcare": 0.025,
+   "Hospitality and food": 0.048,
+   "Human resources": 0.04,
+   "Legal and compliance": 0.032,
+   "Management and consulting": 0.037,
+   "Marketing, design and media": 0.041,
+   "Not classified": 0.034,
+   "Retail": 0.028,
+   "Sales": 0.035,
+   "Science, research and farming": 0.039,
+   "Security and public safety": 0.031,
+   "Social care, community and sport": 0.025,
+   "Software and IT": 0.034,
+   "Trades, production and maintenance": 0.039,
+   "Transport and logistics": 0.025
+  },
+  "share_with_pay_by_job_level": {
+   "Director or executive": 0.038,
+   "Entry level": 0.059,
+   "Intern or trainee": 0.033,
+   "Manager or lead": 0.035,
+   "Not stated": 0.034,
+   "Senior": 0.037
+  },
+  "share_with_pay_by_state_top": {
+   "Maryland": 0.116,
+   "Illinois": 0.084,
+   "Colorado": 0.073,
+   "Virginia": 0.069,
+   "Massachusetts": 0.06,
+   "Minnesota": 0.06,
+   "California": 0.055,
+   "Nevada": 0.054
+  },
+  "share_with_pay_by_state_bottom": {
+   "Pennsylvania": 0.022,
+   "Arizona": 0.021,
+   "North Carolina": 0.021,
+   "Tennessee": 0.02,
+   "Oregon": 0.016,
+   "unknown": 0.016,
+   "Missouri": 0.015,
+   "South Carolina": 0.012
+  }
+ },
+ "registered_model": "salary_us_usd"
+}

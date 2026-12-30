@@ -1,0 +1,389 @@
+# Candidate list from general knowledge; domain_hint and industry are UNVERIFIED hints until discover_companies.py confirms.
+companies:
+- name: Ebryx
+  domain_hint: ebryx.com
+  industry: it_software
+- name: Kualitatem
+  domain_hint: kualitatem.com
+  industry: it_software
+- name: TRG Pakistan
+  domain_hint: trgpk.com
+  industry: it_software
+- name: Xavor Corporation
+  domain_hint: xavor.com
+  industry: it_software
+- name: Arpatech
+  domain_hint: arpatech.com
+  industry: it_software
+- name: Cogilent Solutions
+  domain_hint: cogilent.com
+  industry: it_software
+- name: Netixsol
+  domain_hint: netixsol.com
+  industry: it_software
+- name: Technology Vision
+  domain_hint: technologyvision.com.pk
+  industry: it_software
+- name: Mindbridge Software
+  domain_hint: mindbridge.com
+  industry: it_software
+- name: Octopus Digital
+  domain_hint: octopusdigital.com
+  industry: it_software
+- name: HBL
+  domain_hint: hbl.com
+  industry: banking
+- name: United Bank Limited
+  domain_hint: ubl.com.pk
+  industry: banking
+- name: MCB Bank
+  domain_hint: mcb.com.pk
+  industry: banking
+- name: Allied Bank
+  domain_hint: abl.com
+  industry: banking
+- name: Bank Alfalah
+  domain_hint: bankalfalah.com
+  industry: banking
+- name: Meezan Bank
+  domain_hint: meezanbank.com
+  industry: banking
+- name: Faysal Bank
+  domain_hint: faysalbank.com
+  industry: banking
+- name: Askari Bank
+  domain_hint: askaribank.com
+  industry: banking
+- name: Habib Metropolitan Bank
+  domain_hint: hmb.com.pk
+  industry: banking
+- name: Bank of Punjab
+  domain_hint: bop.com.pk
+  industry: banking
+- name: Standard Chartered Pakistan
+  domain_hint: sc.com
+  industry: banking
+- name: Soneri Bank
+  domain_hint: soneribank.com
+  industry: banking
+- name: JS Bank
+  domain_hint: jsbl.com
+  industry: banking
+- name: National Bank of Pakistan
+  domain_hint: nbp.com.pk
+  industry: banking
+- name: U Microfinance Bank
+  domain_hint: ubank.com.pk
+  industry: banking
+- name: Khushhali Microfinance Bank
+  domain_hint: khushhalibank.com.pk
+  industry: banking
+- name: Jubilee Life Insurance
+  domain_hint: jubileelife.com
+  industry: insurance
+- name: EFU Life
+  domain_hint: efulife.com
+  industry: insurance
+- name: State Life Insurance
+  domain_hint: statelife.com.pk
+  industry: insurance
+- name: Nayatel
+  domain_hint: nayatel.com
+  industry: telecom
+- name: StormFiber
+  domain_hint: stormfiber.com
+  industry: telecom
+- name: Wateen
+  domain_hint: wateen.com
+  industry: telecom
+- name: Cybernet
+  domain_hint: cybernet.com.pk
+  industry: telecom
+- name: Multinet
+  domain_hint: multinet.com.pk
+  industry: telecom
+- name: WorldCall
+  domain_hint: worldcall.com.pk
+  industry: telecom
+- name: Telemart
+  domain_hint: telemart.pk
+  industry: ecommerce
+- name: HomeShopping
+  domain_hint: homeshopping.pk
+  industry: ecommerce
+- name: Markaz
+  domain_hint: markaz.app
+  industry: ecommerce
+- name: Yayvo
+  domain_hint: yayvo.com
+  industry: ecommerce
+- name: Shopistic
+  domain_hint: shopistic.pk
+  industry: ecommerce
+- name: Marham
+  domain_hint: marham.pk
+  industry: healthtech
+- name: Oladoc
+  domain_hint: oladoc.com
+  industry: healthtech
+- name: Sehat Kahani
+  domain_hint: sehatkahani.com
+  industry: healthtech
+- name: Dawaai
+  domain_hint: dawaai.pk
+  industry: healthtech
+- name: Healthwire
+  domain_hint: healthwire.pk
+  industry: healthtech
+- name: Taleemabad
+  domain_hint: taleemabad.com
+  industry: edtech
+- name: Maqsad
+  domain_hint: maqsad.io
+  industry: edtech
+- name: Sabaq.pk
+  domain_hint: sabaq.pk
+  industry: edtech
+- name: Trax Logistics
+  domain_hint: trax.pk
+  industry: logistics
+- name: Rider
+  domain_hint: rider.pk
+  industry: logistics
+- name: BlueEx
+  domain_hint: blue-ex.com
+  industry: logistics
+- name: M&P Express Logistics
+  domain_hint: mulphilog.com
+  industry: logistics
+- name: Call Courier
+  domain_hint: callcourier.com.pk
+  industry: logistics
+- name: Swyft Logistics
+  domain_hint: swyftlogistics.com
+  industry: logistics
+- name: Pakistan Post
+  domain_hint: pakpost.gov.pk
+  industry: logistics
+- name: QisstPay
+  domain_hint: qisstpay.com
+  industry: fintech
+- name: Paymob Pakistan
+  domain_hint: paymob.com
+  industry: fintech
+- name: 1LINK
+  domain_hint: 1link.net.pk
+  industry: fintech
+- name: Kuickpay
+  domain_hint: kuickpay.com
+  industry: fintech
+- name: PayFast
+  domain_hint: gopayfast.com
+  industry: fintech
+- name: Haball
+  domain_hint: haball.com
+  industry: fintech
+- name: Engro Corporation
+  domain_hint: engro.com
+  industry: industry
+- name: Lucky Cement
+  domain_hint: lucky-cement.com
+  industry: industry
+- name: Fauji Foundation
+  domain_hint: fauji.org.pk
+  industry: industry
+- name: Packages Limited
+  domain_hint: packages.com.pk
+  industry: industry
+- name: Nestle Pakistan
+  domain_hint: nestle.pk
+  industry: industry
+- name: Unilever Pakistan
+  domain_hint: unilever.pk
+  industry: industry
+- name: Pakistan State Oil
+  domain_hint: psopk.com
+  industry: energy
+- name: OGDCL
+  domain_hint: ogdcl.com
+  industry: energy
+- name: Pakistan Petroleum Limited
+  domain_hint: ppl.com.pk
+  industry: energy
+- name: K-Electric
+  domain_hint: ke.com.pk
+  industry: energy
+- name: Hub Power Company
+  domain_hint: hubpower.com
+  industry: energy
+- name: Attock Refinery
+  domain_hint: arl.com.pk
+  industry: energy
+- name: Descon Engineering
+  domain_hint: descon.com
+  industry: industry
+- name: Interloop
+  domain_hint: interloop-pk.com
+  industry: industry
+- name: Gul Ahmed
+  domain_hint: gulahmedshop.com
+  industry: retail
+- name: Khaadi
+  domain_hint: khaadi.com
+  industry: retail
+- name: Nishat Mills
+  domain_hint: nishatmillsltd.com
+  industry: industry
+- name: Service Industries
+  domain_hint: servis.com
+  industry: industry
+- name: Indus Motor Company
+  domain_hint: toyota-indus.com
+  industry: industry
+- name: Pak Suzuki
+  domain_hint: paksuzuki.com.pk
+  industry: industry
+- name: Honda Atlas
+  domain_hint: honda.com.pk
+  industry: industry
+- name: Dawlance
+  domain_hint: dawlance.com.pk
+  industry: industry
+- name: Haier Pakistan
+  domain_hint: haier.com.pk
+  industry: industry
+- name: Getz Pharma
+  domain_hint: getzpharma.com
+  industry: pharma
+- name: Searle Pakistan
+  domain_hint: searlecompany.com
+  industry: pharma
+- name: AGP Limited
+  domain_hint: agp.com.pk
+  industry: pharma
+- name: Aga Khan University
+  domain_hint: aku.edu
+  industry: education
+- name: Shaukat Khanum Hospital
+  domain_hint: shaukatkhanum.org.pk
+  industry: healthcare
+- name: Indus Hospital
+  domain_hint: indushospital.org.pk
+  industry: healthcare
+- name: Shifa International
+  domain_hint: shifa.com.pk
+  industry: healthcare
+- name: LUMS
+  domain_hint: lums.edu.pk
+  industry: education
+- name: NUST
+  domain_hint: nust.edu.pk
+  industry: education
+- name: FAST NUCES
+  domain_hint: nu.edu.pk
+  industry: education
+- name: COMSATS University
+  domain_hint: comsats.edu.pk
+  industry: education
+- name: IBA Karachi
+  domain_hint: iba.edu.pk
+  industry: education
+- name: GIKI
+  domain_hint: giki.edu.pk
+  industry: education
+- name: UET Lahore
+  domain_hint: uet.edu.pk
+  industry: education
+- name: PUCIT
+  domain_hint: pucit.edu.pk
+  industry: education
+- name: Information Technology University
+  domain_hint: itu.edu.pk
+  industry: education
+- name: NED University
+  domain_hint: neduet.edu.pk
+  industry: education
+- name: Habib University
+  domain_hint: habib.edu.pk
+  industry: education
+- name: Air University
+  domain_hint: au.edu.pk
+  industry: education
+- name: Bahria University
+  domain_hint: bahria.edu.pk
+  industry: education
+- name: SZABIST
+  domain_hint: szabist.edu.pk
+  industry: education
+- name: Quaid-i-Azam University
+  domain_hint: qau.edu.pk
+  industry: education
+- name: University of the Punjab
+  domain_hint: pu.edu.pk
+  industry: education
+- name: Virtual University of Pakistan
+  domain_hint: vu.edu.pk
+  industry: education
+- name: Allama Iqbal Open University
+  domain_hint: aiou.edu.pk
+  industry: education
+- name: NADRA
+  domain_hint: nadra.gov.pk
+  industry: government_it
+- name: PITB
+  domain_hint: pitb.gov.pk
+  industry: government_it
+- name: PSEB
+  domain_hint: pseb.org.pk
+  industry: government_it
+- name: NITB
+  domain_hint: nitb.gov.pk
+  industry: government_it
+- name: Ignite National Technology Fund
+  domain_hint: ignite.org.pk
+  industry: government_it
+- name: National Science and Technology Park
+  domain_hint: nastp.gov.pk
+  industry: government_it
+- name: P@SHA
+  domain_hint: pasha.org.pk
+  industry: it_association
+- name: Microsoft Pakistan
+  domain_hint: microsoft.com
+  industry: multinational
+- name: Cisco Pakistan
+  domain_hint: cisco.com
+  industry: multinational
+- name: Intel Pakistan
+  domain_hint: intel.com
+  industry: multinational
+- name: Siemens Pakistan
+  domain_hint: siemens.com
+  industry: multinational
+- name: Siemens EDA
+  domain_hint: eda.sw.siemens.com
+  industry: multinational
+- name: Cadence Design Systems
+  domain_hint: cadence.com
+  industry: multinational
+- name: Synopsys
+  domain_hint: synopsys.com
+  industry: multinational
+- name: ZTE Pakistan
+  domain_hint: zte.com.cn
+  industry: multinational
+- name: PepsiCo Pakistan
+  domain_hint: pepsico.com
+  industry: multinational
+- name: A.F. Ferguson (PwC Pakistan)
+  domain_hint: pwc.com
+  industry: consulting
+- name: EY Ford Rhodes
+  domain_hint: ey.com
+  industry: consulting
+- name: KPMG Taseer Hadi
+  domain_hint: kpmg.com
+  industry: consulting
+- name: Deloitte Yousuf Adil
+  domain_hint: deloitte.com
+  industry: consulting

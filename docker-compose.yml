@@ -1,0 +1,118 @@
+# Local dev services. Database only:  docker compose --profile db up -d
+# The application (API + web):         docker compose --profile app up -d --build     (web http://127.0.0.1:3000; first: docker compose --profile app run --rm api alembic upgrade head)
+# Database and Airflow:               docker compose --profile db --profile airflow up -d   (http://127.0.0.1:8088)
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    profiles: ["db", "airflow", "app"]
+    container_name: careerpulse-postgres
+    shm_size: 512mb  # parallel queries share this area; 256 MB ran out under 16 concurrent searches (see reports/ops/benchmark.json)
+    environment:
+      POSTGRES_USER: careerpulse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: careerpulse
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U careerpulse"]
+      interval: 5s
+      retries: 10
+
+  # One small container (scheduler + web page). Workflows start paused; switch them on in the web page.
+  airflow:
+    build: infrastructure/docker/airflow
+    image: careerpulse-airflow:local
+    profiles: ["airflow"]
+    container_name: careerpulse-airflow
+    depends_on: {postgres: {condition: service_healthy}}
+    mem_limit: 1200m
+    environment:
+      CONNECTION_CHECK_MAX_COUNT: "0"  # the image checks for its database before the command below can create it
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__PARALLELISM: "2"
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/careerpulse/data_platform/airflow/dags
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://careerpulse:${POSTGRES_PASSWORD}@postgres:5432/airflow
+      AIRFLOW__WEBSERVER__WORKERS: "1"
+      AIRFLOW__WEBSERVER__WEB_SERVER_WORKER_TIMEOUT: "300"
+      AIRFLOW__WEBSERVER__SECRET_KEY: ${AIRFLOW_SECRET_KEY:-set-me}
+      AIRFLOW__SCHEDULER__PARSING_PROCESSES: "1"
+      AIRFLOW_ADMIN_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD:-}
+      DATABASE_URL: postgresql+psycopg://careerpulse:${POSTGRES_PASSWORD}@postgres:5432/careerpulse
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      PGHOST: postgres
+      PGPORT: "5432"
+      DBT_PROFILES_DIR: /opt/careerpulse/data_platform/dbt
+      DBT_TARGET_PATH: /tmp/dbt_target
+      DBT_LOG_PATH: /tmp/dbt_logs
+      SILVER_WORKERS: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    ports: ["127.0.0.1:8088:8080"]
+    volumes:
+      - ./data_platform:/opt/careerpulse/data_platform:ro
+      - ./ingestion:/opt/careerpulse/ingestion:ro
+      - ./configs:/opt/careerpulse/configs:ro
+      - ./scripts:/opt/careerpulse/scripts:ro
+      - ./reports:/opt/careerpulse/reports:ro
+      - ./reports/research:/opt/careerpulse/reports/research
+      - ./data:/opt/careerpulse/data
+    command:
+      - bash
+      - -c
+      - |
+        python - <<'PY'
+        import os, psycopg2
+        c = psycopg2.connect(host="postgres", user="careerpulse", password=os.environ["POSTGRES_PASSWORD"], dbname="careerpulse")
+        c.autocommit = True
+        k = c.cursor()
+        k.execute("SELECT 1 FROM pg_database WHERE datname='airflow'")
+        if not k.fetchone():
+            k.execute("CREATE DATABASE airflow")
+        PY
+        airflow db migrate
+        [ -n "$$AIRFLOW_ADMIN_PASSWORD" ] && airflow users create -u admin -p "$$AIRFLOW_ADMIN_PASSWORD" -f Local -l Admin -r Admin -e admin@example.com >/dev/null
+        airflow scheduler & exec airflow webserver
+  # The application. Both services are optional (profile "app") so a laptop does not run them unless asked.
+  api:
+    build: {context: ., dockerfile: infrastructure/docker/api/Dockerfile}
+    image: careerpulse-api:local
+    profiles: ["app"]
+    container_name: careerpulse-api
+    depends_on: {postgres: {condition: service_healthy}}
+    mem_limit: 3g
+    environment:
+      DATABASE_URL: postgresql+psycopg://careerpulse:${POSTGRES_PASSWORD}@postgres:5432/careerpulse
+      RESUME_KEY: ${RESUME_KEY:?set RESUME_KEY in .env (a Fernet key)}
+      APP_ENV: ${APP_ENV:-production}
+      METRICS_TOKEN: ${METRICS_TOKEN:-}
+      PREWARM_COUNTRIES: ${PREWARM_COUNTRIES:-United States}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-}
+      SMTP_SECURITY: ${SMTP_SECURITY:-starttls}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      APP_BASE_URL: ${APP_BASE_URL:-http://127.0.0.1:3000}
+    volumes:
+      - ./data/ml:/app/data/ml:ro
+      - ./reports:/app/reports:ro
+      - apicache:/app/data/cache
+      - hfcache:/cache
+    ports: ["127.0.0.1:8000:8000"]
+    restart: unless-stopped
+
+  web:
+    build: {context: ., dockerfile: infrastructure/docker/web/Dockerfile, args: {API_URL: "http://api:8000"}}
+    image: careerpulse-web:local
+    profiles: ["app"]
+    container_name: careerpulse-web
+    depends_on: [api]
+    mem_limit: 512m
+    ports: ["127.0.0.1:3000:3000"]
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  apicache:
+  hfcache:

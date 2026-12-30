@@ -1,0 +1,5 @@
+# Verified by scripts/discover_boards.py - boards that exist and list jobs.
+boards:
+- token: ampere
+  company: Ampere
+  jobs_seen: 15

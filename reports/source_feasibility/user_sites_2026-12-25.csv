@@ -1,0 +1,20 @@
+﻿site,url,classification,evidence
+builtin,https://builtin.com/companies,Restricted or prohibited,"Community terms 3(f) prohibit bots, spiders, scrapers and crawlers (terms/robots read 2026-12-25)."
+pathfinder,https://pathfinder.pk/job-postings,Restricted or prohibited,Terms prohibit bots/scrapers without written permission (terms/robots read 2026-12-25).
+speedyapply,https://www.speedyapply.com/jobs,Restricted or prohibited,Terms prohibit data extraction/scraping tools (terms/robots read 2026-12-25).
+crawljobs,https://www.crawljobs.com/,Restricted or prohibited,Returned HTTP 403 to an identified research client (checked 2026-12-25).
+accaglobal,https://jobs.accaglobal.com/jobs/,Restricted or prohibited,Returned HTTP 403 to an identified research client (checked 2026-12-25).
+engineeralerts,https://engineeralerts.com/,Permission required,"RSS feed and permissive robots.txt, but terms forbid republishing, reproducing or copying material (terms/robots read 2026-12-25)."
+jobbeacon,https://jobbeacon.app/companies,Permission required,"Terms bar harvesting for resale only, but llms.txt tells agents not to access /companies (terms/robots read 2026-12-25)."
+bebee,https://bebee.com/pk/jobs,Restricted or prohibited,Terms 10.2 prohibit scraping without authorization and automated bots (terms/robots read 2026-12-25).
+jobleads,https://www.jobleads.com/,Restricted or prohibited,Returned HTTP 403 to an identified research client (checked 2026-12-25).
+sargaai,https://sargaai.com/career-tools?from=companies,Deprecated or inactive,Not a job board: portfolio tool; robots.txt notes its jobs features are switched off (terms/robots read 2026-12-25).
+praxy,https://praxy.me/jobs/companies,Permission required,"Free public search API, but documented for individual searches only, no bulk exports; terms forbid scraping (terms/robots read 2026-12-25)."
+jobjunction,https://jobjunction.pk/,Restricted or prohibited,Terms prohibit scraping/copying without written permission (terms/robots read 2026-12-25).
+bayt,https://www.bayt.com/en/pakistan/,Restricted or prohibited,Returned HTTP 403 to an identified research client (checked 2026-12-25).
+jobstore,https://www.jobstore.com/pk,Restricted or prohibited,Returned HTTP 403 to an identified research client (checked 2026-12-25).
+nayinoukri,https://www.nayinoukri.com/,Permission required,No terms page found; robots.txt allows public pages; no explicit authorisation (terms/robots read 2026-12-25).
+landed,https://www.landed.jobs/,Restricted or prohibited,Terms prohibit scraping/harvesting except as expressly permitted (terms/robots read 2026-12-25).
+jobrapido,https://pk.jobrapido.com/,Restricted or prohibited,Returned HTTP 403 to an identified research client (checked 2026-12-25).
+simplify,https://simplify.jobs/,Restricted or prohibited,"Terms prohibit Automated Means without express authorization, including building a job database (terms/robots read 2026-12-25)."
+hrpostingpartner,https://www.hrpostingpartner.com/,Permission required,Terms contain no automation clause and no authorisation; no robots.txt (terms/robots read 2026-12-25).

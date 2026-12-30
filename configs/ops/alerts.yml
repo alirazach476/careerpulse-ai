@@ -1,0 +1,23 @@
+# Prometheus alert rules for CareerPulse AI. Thresholds are starting points chosen from the local benchmark in reports/ops/benchmark.json, not tuned on production traffic.
+groups:
+  - name: careerpulse
+    rules:
+      - alert: ApiErrors
+        expr: sum(rate(careerpulse_requests_total{status="5xx"}[5m])) / sum(rate(careerpulse_requests_total[5m])) > 0.02
+        for: 10m
+        annotations: {summary: "More than 2% of requests fail with 5xx for 10 minutes"}
+      - alert: ApiSlow
+        expr: histogram_quantile(0.95, sum by (le) (rate(careerpulse_request_ms_bucket{route!~"/api/v1/(assistant|agent|recommendations).*"}[5m]))) > 1000
+        for: 10m
+        annotations: {summary: "p95 latency over 1 s (excluding the slow AI routes)"}
+      - alert: DatabaseDown
+        expr: careerpulse_database_up == 0
+        for: 2m
+        annotations: {summary: "The API cannot reach the database"}
+      - alert: DataStale
+        expr: careerpulse_last_load_age_hours > 48
+        for: 30m
+        annotations: {summary: "No warehouse load for 48 hours"}
+      - alert: ApiRestarted
+        expr: careerpulse_uptime_seconds < 300
+        annotations: {summary: "The API restarted in the last 5 minutes"}

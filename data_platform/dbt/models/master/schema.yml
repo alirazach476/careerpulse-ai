@@ -1,0 +1,33 @@
+version: 2
+models:
+  - name: stg_ads
+    description: "Every row of the master list: real ads and AI-written profiles, told apart by record_type."
+    columns:
+      - {name: ad_key, tests: [not_null]}
+      - {name: employer, tests: [not_null]}
+      - {name: title, tests: [not_null]}
+      - {name: record_type, tests: [not_null, {accepted_values: {arguments: {values: [real, real_closed, ai_profile]}}}]}
+      - {name: text_origin, tests: [not_null, {accepted_values: {arguments: {values: [employer, ai]}}}]}
+  - name: int_real_ads
+    description: "Real ads only, with exact duplicates marked."
+    columns:
+      - {name: ad_key, tests: [unique, not_null]}
+      - {name: canonical_ad_key, tests: [not_null]}
+      - {name: record_type, tests: [{accepted_values: {arguments: {values: [real, real_closed]}}}]}
+      - {name: state, tests: [{accepted_values: {arguments: {values: [open, unknown, closed]}}}]}
+  - name: mart_ads_by_country
+    description: "Real ads we hold per country. Shows what was collected, not the size of a labour market."
+    columns: [{name: country, tests: [unique, not_null]}]
+  - name: mart_ads_by_dataset
+    columns: [{name: dataset, tests: [unique, not_null]}]
+  - name: mart_ad_employers
+    columns: [{name: employer_key, tests: [unique, not_null]}]
+  - name: mart_ad_skill_demand
+    description: "Skills of real ads by country; AI-suggested skills are kept in their own column."
+    columns: [{name: skill, tests: [not_null]}]
+  - name: mart_ads_by_month
+    columns: [{name: month, tests: [not_null]}]
+  - name: mart_ad_pay
+    description: "Pay stated in ads, per currency and period; no conversion."
+  - name: mart_ads_quality
+    columns: [{name: dataset, tests: [unique, not_null]}]

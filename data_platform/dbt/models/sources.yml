@@ -1,0 +1,45 @@
+version: 2
+sources:
+  - name: raw
+    schema: raw
+    description: Append-only landing tables loaded from silver Parquet by data_platform.warehouse.load.
+    tables:
+      - name: pipeline_runs
+        loaded_at_field: loaded_at
+        freshness:
+          warn_after: {count: 36, period: hour}
+          error_after: {count: 7, period: day}
+      - name: job_observations
+      - name: job_seen
+      - name: master_loads
+  - name: wh
+    schema: wh
+    description: Star schema maintained by Alembic + merge.sql.
+    tables:
+      - name: fact_job_postings
+      - name: fact_job_daily_snapshots
+      - name: fact_pipeline_runs
+      - name: dim_source
+      - name: dim_company
+      - name: dim_location
+      - name: dim_work_mode
+      - name: dim_employment_type
+      - name: dim_date
+      - name: fact_job_ads
+      - name: job_ad_texts
+      - name: bridge_ad_skill
+      - name: dim_dataset
+      - name: dim_country
+      - name: dim_employer
+      - name: dim_skill
+      - name: title_features
+  - name: nlp
+    schema: nlp
+    description: Skills, roles, embeddings and repeated ads read from employer-written ad text (Phase 4).
+    tables:
+      - name: skill
+      - name: ad_text
+      - name: ad_skill
+      - name: role
+      - name: title_role
+      - name: dup

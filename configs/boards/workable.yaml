@@ -1,0 +1,8 @@
+# Boards linked from the employer's own career page (company registry). No guessing: Workable 429s on probing.
+boards:
+- token: devsinc-17
+  company: Devsinc
+  jobs_seen: 0
+- token: huggingface
+  company: Hugging Face
+  jobs_seen: 0

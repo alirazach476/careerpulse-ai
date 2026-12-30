@@ -1,0 +1,10 @@
+# Hosted career sites with Pakistan jobs found by web search 2026-12-25. Collected by scripts/collect_pk_hosted.py (Pakistan jobs only).
+# Checked 2026-12-25: robots allow; terms silent on automated access (Zoho, JazzHR) or provider publishes a public feed (Recruitee /api/offers, Teamtailor jobs.rss).
+# Teamtailor robots.txt signals ai-train=no: do not use those ads to train models.
+# NOT collected: careers-page.com (Manatal), BambooHR, Simplicant - terms forbid automated access; Breezy - terms could not be read.
+zoho: [dplit, fiveriverstech, tkxel, basecampdata, hybridmediaworks, sohoby, erphub, kpsiaj, teachtheworldfoundation, taleemabad, lynchpinconsulting,
+  kavak, nutrifactor, thecococurls, hrcpakistan, shopdev, retailo, techlogix, healthwire, infosecurity, thevalueengineeringpk, alluredigital, getcrate, evergreenir, buffersprings, cardinaldelta]
+jazzhr: [northbay, codup, datamaticstechnologies, kalsoft, gamedistrict, carbonteq, cloudelligent, sukuktechnologies, acemoneytransfer, assembly]
+recruitee: [allshoretalent, allshorevirtualstaffing, eworgmbh]
+teamtailor: [fortrayglobalservices, softwarefinder.na, toppansecurity]
+smartrecruiters: [RapidSilicon, rnssolutions]

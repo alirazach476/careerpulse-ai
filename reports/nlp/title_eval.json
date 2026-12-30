@@ -1,0 +1,22 @@
+{
+ "titles_checked": 60,
+ "reader": "one reader (the assistant)",
+ "uniform": {
+  "titles": 30,
+  "good": 0.767,
+  "too_broad": 0.033,
+  "noise_or_wrong": 0.2
+ },
+ "by ads": {
+  "titles": 30,
+  "good": 0.8,
+  "too_broad": 0.067,
+  "noise_or_wrong": 0.133
+ },
+ "all": {
+  "titles": 60,
+  "good": 0.783,
+  "too_broad": 0.05,
+  "noise_or_wrong": 0.167
+ }
+}

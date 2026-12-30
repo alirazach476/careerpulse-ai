@@ -1,0 +1,45 @@
+{
+ "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+ "train_ads": 50000,
+ "epochs": 1,
+ "test_ads": 26756,
+ "minutes": 17.9,
+ "transformer": {
+  "accuracy": 0.443,
+  "macro_precision": 0.388,
+  "macro_recall": 0.46,
+  "macro_f1": 0.398,
+  "weighted_f1": 0.431
+ },
+ "linear_svm_same_test": {
+  "accuracy": 0.669,
+  "macro_precision": 0.618,
+  "macro_recall": 0.638,
+  "macro_f1": 0.625,
+  "weighted_f1": 0.668
+ },
+ "accuracy_check": 0.443,
+ "per_class_f1": {
+  "Administration and public office": 0.268,
+  "Customer service": 0.248,
+  "Cybersecurity": 0.217,
+  "Data and AI": 0.365,
+  "Education": 0.655,
+  "Engineering": 0.535,
+  "Finance and insurance": 0.512,
+  "Healthcare": 0.797,
+  "Hospitality and food": 0.381,
+  "Human resources": 0.348,
+  "Legal and compliance": 0.478,
+  "Management and consulting": 0.05,
+  "Marketing, design and media": 0.461,
+  "Retail": 0.528,
+  "Sales": 0.361,
+  "Science, research and farming": 0.301,
+  "Security and public safety": 0.289,
+  "Social care, community and sport": 0.274,
+  "Software and IT": 0.385,
+  "Trades, production and maintenance": 0.506,
+  "Transport and logistics": 0.389
+ }
+}

@@ -1,0 +1,338 @@
+# Seed list from the project brief (section 7) + found employers. domain_hint is a HINT to verify, never trusted.
+companies:
+- name: Systems Limited
+  domain_hint: systemsltd.com
+  industry: software
+- name: NETSOL Technologies
+  domain_hint: netsoltech.com
+  industry: software
+- name: i2c Inc.
+  domain_hint: i2cinc.com
+  industry: fintech
+- name: Devsinc
+  domain_hint: devsinc.com
+  industry: software
+- name: Contour Software
+  domain_hint: contoursoftware.com
+  industry: software
+- name: Programmers Force
+  domain_hint: programmersforce.com
+  industry: software
+- name: Xeven Solutions
+  domain_hint: xevensolutions.com
+  industry: software
+- name: 10Pearls
+  domain_hint: 10pearls.com
+  industry: software
+- name: Tkxel
+  domain_hint: tkxel.com
+  industry: software
+- name: Confiz
+  domain_hint: confiz.com
+  industry: software
+- name: Arbisoft
+  domain_hint: arbisoft.com
+  industry: software
+- name: CureMD
+  domain_hint: curemd.com
+  industry: healthtech
+- name: Rolustech
+  domain_hint: rolustech.com
+  industry: software
+- name: VentureDive
+  domain_hint: venturedive.com
+  industry: software
+- name: Dubizzle Labs
+  domain_hint: dubizzlelabs.com
+  industry: software
+- name: Motive
+  domain_hint: gomotive.com
+  industry: software
+- name: Afiniti
+  domain_hint: afiniti.com
+  industry: ai
+- name: S&P Global Pakistan
+  domain_hint: spglobal.com
+  industry: finance
+- name: Avanceon
+  domain_hint: avanceon.com
+  industry: industrial
+- name: Folio3
+  domain_hint: folio3.com
+  industry: software
+- name: Techlogix
+  domain_hint: techlogix.com
+  industry: software
+- name: Teradata Pakistan
+  domain_hint: teradata.com
+  industry: data
+- name: IBM Pakistan
+  domain_hint: ibm.com
+  industry: global
+- name: Oracle Pakistan
+  domain_hint: oracle.com
+  industry: global
+- name: Huawei Pakistan
+  domain_hint: huawei.com
+  industry: telecom
+- name: Ericsson Pakistan
+  domain_hint: ericsson.com
+  industry: telecom
+- name: Nokia Pakistan
+  domain_hint: nokia.com
+  industry: telecom
+- name: IBEX
+  domain_hint: ibex.co
+  industry: bpo
+- name: Wamo Labs
+  domain_hint: wamolabs.com
+  industry: software
+- name: SymuFolk
+  domain_hint: symufolk.com
+  industry: software
+- name: Kavtech Solutions
+  domain_hint: kavtechsolutions.com
+  industry: software
+- name: Gigalabs
+  domain_hint: gigalabs.co
+  industry: software
+- name: Devbox
+  domain_hint: devbox.co
+  industry: software
+- name: Coding Pixel
+  domain_hint: codingpixel.com
+  industry: software
+- name: Visnext
+  domain_hint: visnext.com
+  industry: software
+- name: ReallyticsAI
+  domain_hint: reallytics.ai
+  industry: ai
+- name: Techesthete
+  domain_hint: techesthete.net
+  industry: software
+- name: Hashlogics
+  domain_hint: hashlogics.com
+  industry: software
+- name: DOT LABS
+  domain_hint: dotlabs.ai
+  industry: ai
+- name: Revoech
+  domain_hint: revoech.com
+  industry: software
+- name: Mashkraft
+  domain_hint: mashkraft.com
+  industry: software
+- name: Emumba
+  domain_hint: emumba.com
+  industry: software
+- name: Educative
+  domain_hint: educative.io
+  industry: edtech
+- name: Tintash
+  domain_hint: tintash.com
+  industry: software
+- name: PureLogics
+  domain_hint: purelogics.com
+  industry: software
+- name: InvoZone
+  domain_hint: invozone.com
+  industry: software
+- name: Code District
+  domain_hint: codedistrict.com
+  industry: software
+- name: Strategic Systems International
+  domain_hint: ssi-net.com
+  industry: software
+- name: NorthBay Solutions
+  domain_hint: northbaysolutions.com
+  industry: cloud
+- name: Nextbridge
+  domain_hint: nextbridge.com
+  industry: software
+- name: Intelliscence
+  domain_hint: intelliscence.com
+  industry: software
+- name: FiveRivers Technologies
+  domain_hint: fiveriverstech.com
+  industry: software
+- name: Mindstorm Studios
+  domain_hint: mindstormstudios.com
+  industry: games
+- name: GenITeam Solutions
+  domain_hint: geniteam.com
+  industry: software
+- name: Conrad Labs
+  domain_hint: conradlabs.com
+  industry: software
+- name: Addo AI
+  domain_hint: addo.ai
+  industry: ai
+- name: 7Vals
+  domain_hint: 7vals.com
+  industry: software
+- name: Securiti
+  domain_hint: securiti.ai
+  industry: security
+- name: Creative Chaos
+  domain_hint: creativechaos.com
+  industry: software
+- name: Nisum
+  domain_hint: nisum.com
+  industry: software
+- name: Turing Technologies
+  domain_hint: turing.com
+  industry: ai
+- name: AlphaBOLD
+  domain_hint: alphabold.com
+  industry: software
+- name: Techverx
+  domain_hint: techverx.com
+  industry: software
+- name: Phaedra Solutions
+  domain_hint: phaedrasolutions.com
+  industry: software
+- name: CarbonTeq
+  domain_hint: carbonteq.com
+  industry: software
+- name: RepairDesk
+  domain_hint: repairdesk.co
+  industry: software
+- name: Ekkel AI
+  domain_hint: ekkel.ai
+  industry: ai
+- name: AppsGenii
+  domain_hint: appsgenii.com
+  industry: software
+- name: Datum Labs
+  domain_hint: datumlabs.io
+  industry: data
+- name: Jazz
+  domain_hint: jazz.com.pk
+  industry: telecom
+- name: Zong
+  domain_hint: zong.com.pk
+  industry: telecom
+- name: Ufone
+  domain_hint: ufone.com
+  industry: telecom
+- name: Telenor Pakistan
+  domain_hint: telenor.com.pk
+  industry: telecom
+- name: PTCL
+  domain_hint: ptcl.com.pk
+  industry: telecom
+- name: Easypaisa
+  domain_hint: easypaisa.com.pk
+  industry: fintech
+- name: JazzCash
+  domain_hint: jazzcash.com.pk
+  industry: fintech
+- name: SadaPay
+  domain_hint: sadapay.pk
+  industry: fintech
+- name: NayaPay
+  domain_hint: nayapay.com
+  industry: fintech
+- name: Finja
+  domain_hint: finja.pk
+  industry: fintech
+- name: ABHI
+  domain_hint: abhi.com.pk
+  industry: fintech
+- name: Bazaar Technologies
+  domain_hint: bazaar.technology
+  industry: ecommerce
+- name: Retailo
+  domain_hint: retailo.com
+  industry: ecommerce
+- name: Dastgyr
+  domain_hint: dastgyr.com
+  industry: ecommerce
+- name: Bykea
+  domain_hint: bykea.com
+  industry: logistics
+- name: inDrive
+  domain_hint: indrive.com
+  industry: mobility
+- name: foodpanda Pakistan
+  domain_hint: foodpanda.pk
+  industry: ecommerce
+- name: Daraz Pakistan
+  domain_hint: daraz.pk
+  industry: ecommerce
+- name: PakWheels
+  domain_hint: pakwheels.com
+  industry: marketplace
+- name: Zameen.com
+  domain_hint: zameen.com
+  industry: proptech
+- name: Graana
+  domain_hint: graana.com
+  industry: proptech
+- name: Bookme
+  domain_hint: bookme.pk
+  industry: travel
+- name: PriceOye
+  domain_hint: priceoye.pk
+  industry: ecommerce
+- name: PostEx
+  domain_hint: postex.pk
+  industry: logistics
+- name: TCS
+  domain_hint: tcsexpress.com
+  industry: logistics
+- name: Leopards Courier
+  domain_hint: leopardscourier.com
+  industry: logistics
+- name: Careem
+  domain_hint: careem.com
+  industry: mobility
+- name: Cloudways
+  domain_hint: cloudways.com
+  industry: cloud
+- name: Kalsoft
+  domain_hint: kalsoft.com
+  industry: software
+- name: Cubix
+  domain_hint: cubix.co
+  industry: software
+- name: eOcean
+  domain_hint: eocean.com.pk
+  industry: software
+- name: Ovex Technologies
+  domain_hint: ovextech.com
+  industry: software
+- name: Vteams
+  domain_hint: vteams.com
+  industry: software
+- name: Xloop Digital
+  domain_hint: xloopdigital.com
+  industry: software
+- name: Rapidev
+  domain_hint: rapidevpk.com
+  industry: software
+- name: Zindigi
+  domain_hint: zindigi.pk
+  industry: fintech
+- name: Keenu
+  domain_hint: keenu.pk
+  industry: fintech
+- name: Tez Financial Services
+  domain_hint: tezfinancialservices.com
+  industry: fintech
+- name: Oraan
+  domain_hint: oraan.com
+  industry: fintech
+- name: SastaTicket
+  domain_hint: sastaticket.pk
+  industry: travel
+- name: Cheetay
+  domain_hint: cheetay.pk
+  industry: logistics
+- name: Airlift
+  domain_hint: airlift.tech
+  industry: ecommerce
+- name: Hugging Face
+  domain_hint: huggingface.co
+  industry: ai

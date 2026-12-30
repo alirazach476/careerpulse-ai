@@ -1,0 +1,39 @@
+{
+ "profiles": "SYNTHETIC: 70% of the skills of a real ad, plus its title as text",
+ "country": "United States",
+ "n_profiles": 40,
+ "req_shrink": 4.0,
+ "variants": {
+  "default 45/25/15/10": {
+   "top10_overlap_with_default_jaccard": 1.0,
+   "source_ad_in_top20": 0.925,
+   "mrr_top20": 0.742
+  },
+  "skills only": {
+   "top10_overlap_with_default_jaccard": 0.245,
+   "source_ad_in_top20": 0.55,
+   "mrr_top20": 0.339
+  },
+  "text similarity only": {
+   "top10_overlap_with_default_jaccard": 0.058,
+   "source_ad_in_top20": 0.675,
+   "mrr_top20": 0.5
+  },
+  "equal weights": {
+   "top10_overlap_with_default_jaccard": 0.543,
+   "source_ad_in_top20": 0.9,
+   "mrr_top20": 0.789
+  },
+  "no experience": {
+   "top10_overlap_with_default_jaccard": 1.0,
+   "source_ad_in_top20": 0.925,
+   "mrr_top20": 0.742
+  }
+ },
+ "real_user_judgments": {},
+ "reading": [
+  "Overlap near 1 means the weights barely matter for these profiles; near 0 means the ranking depends on them.",
+  "Source-ad recovery is circular for skills: it shows each component can find a known target, not that it predicts relevance or hiring.",
+  "No hiring outcomes exist, so no weight setting is shown to be right. The real-judgment counts show how much user feedback exists to check against; a check needs hundreds."
+ ]
+}

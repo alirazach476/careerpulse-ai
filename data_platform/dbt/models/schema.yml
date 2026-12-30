@@ -1,0 +1,40 @@
+version: 2
+models:
+  - name: stg_jobs
+    description: "One row per (source, external job id): current state of each posting."
+    columns:
+      - {name: job_key, tests: [unique, not_null]}
+      - {name: company_key, tests: [not_null, {relationships: {arguments: {to: "ref('stg_companies')", field: company_key}}}]}
+      - {name: status, tests: [{accepted_values: {arguments: {values: [active, expired]}}}]}
+      - {name: work_mode, tests: [{accepted_values: {arguments: {values: [remote, hybrid, onsite, unknown]}}}]}
+      - {name: employment_type, tests: [{accepted_values: {arguments: {values: [full_time, part_time, contract, internship, temporary, other, unknown]}}}]}
+      - {name: source_url, tests: [not_null]}
+  - name: stg_companies
+    columns: [{name: company_key, tests: [unique, not_null]}, {name: normalized_name, tests: [unique, not_null]}]
+  - name: stg_sources
+    columns:
+      - {name: source_id, tests: [unique, not_null]}
+      - {name: permission_status, tests: [{accepted_values: {arguments: {values: [approved, pending, blocked, unverified]}}}]}
+  - name: stg_salaries
+    columns:
+      - {name: observation_id, tests: [unique, not_null]}
+      - {name: salary_currency, tests: [not_null]}
+  - name: int_deduplicated_jobs
+    columns:
+      - {name: job_key, tests: [unique, not_null]}
+      - {name: canonical_job_key, tests: [not_null]}
+  - name: int_job_lifecycle
+    columns: [{name: job_key, tests: [unique, not_null]}]
+  - name: fact_salary_observations
+    description: "Grain: one disclosed salary observation per (job, run). Never contains predictions."
+    columns:
+      - {name: observation_id, tests: [unique, not_null]}
+      - {name: salary_basis, tests: [{accepted_values: {arguments: {values: [disclosed]}}}]}
+  - name: mart_market_overview
+    description: "Counts of advertisements observed by our sources. Not a measure of the labour market."
+    columns: [{name: source_id, tests: [unique, not_null]}]
+  - name: mart_salary_intelligence
+    description: "Disclosed salaries by currency (no FX conversion) and work mode."
+  - name: mart_company_intelligence
+    columns: [{name: company_key, tests: [unique, not_null]}]
+  - name: mart_remote_jobs

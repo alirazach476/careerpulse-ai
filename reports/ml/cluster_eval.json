@@ -1,0 +1,933 @@
+{
+ "roles": 3938,
+ "ads_covered": 365216,
+ "kmeans": {
+  "15": {
+   "silhouette": 0.08,
+   "agreement_with_job_field_AMI": 0.388
+  },
+  "25": {
+   "silhouette": 0.096,
+   "agreement_with_job_field_AMI": 0.413
+  },
+  "40": {
+   "silhouette": 0.099,
+   "agreement_with_job_field_AMI": 0.428
+  },
+  "60": {
+   "silhouette": 0.105,
+   "agreement_with_job_field_AMI": 0.432
+  }
+ },
+ "chosen_k": 60,
+ "stability_ari_mean": 0.578,
+ "stability_ari_min": 0.556,
+ "hdbscan": {
+  "clusters": 2,
+  "share_of_roles_unassigned": 0.583,
+  "agreement_with_job_field_AMI": 0.039
+ },
+ "clusters": [
+  {
+   "cluster": 1,
+   "roles": 80,
+   "ads": 20617,
+   "main_field": "Software and IT",
+   "main_field_share_of_ads": 0.94,
+   "top_roles": [
+    "10070 - Software Engineer II",
+    "Back End Lead Software Engineer - Accommodation/Flights/Supply/FinTech(Bangkok based - Relocation provided)",
+    "Engineer Software Development II",
+    "Full Stack Senior Software Engineer",
+    "программист",
+    "Embedded & OS Software Engineer"
+   ]
+  },
+  {
+   "cluster": 51,
+   "roles": 159,
+   "ads": 17730,
+   "main_field": "Sales",
+   "main_field_share_of_ads": 0.74,
+   "top_roles": [
+    "(Canada) Sales Development Representative",
+    "Associate, Part Time Sales",
+    "Contract Manager, Sales",
+    "AT&T Sales Representative | $20/hr + Uncapped Commission | Costco",
+    "Engineer - Sales",
+    "Director of  Sales"
+   ]
+  },
+  {
+   "cluster": 50,
+   "roles": 144,
+   "ads": 17536,
+   "main_field": "Engineering",
+   "main_field_share_of_ads": 0.69,
+   "top_roles": [
+    "10068 - Mechanical Engineer - Senior",
+    "A&A Engineer",
+    "206303 - AI Engineer",
+    "инженер",
+    "Chief Engineer Electrical",
+    "Devops Engineer"
+   ]
+  },
+  {
+   "cluster": 17,
+   "roles": 175,
+   "ads": 14424,
+   "main_field": "Not classified",
+   "main_field_share_of_ads": 0.39,
+   "top_roles": [
+    "[High Growth/Global Startup] Operation Manager",
+    "Contract Territory Manager - Ottawa/Kingston, Ontario",
+    "General Manage - Ct at King Of Prussia",
+    "Contract manager",
+    "системный администратор",
+    "Branch Manager"
+   ]
+  },
+  {
+   "cluster": 6,
+   "roles": 89,
+   "ads": 14256,
+   "main_field": "Engineering",
+   "main_field_share_of_ads": 0.59,
+   "top_roles": [
+    "Engineering Lead Manager",
+    "Distinguished Forward Deployed Engineer, AI Security",
+    "[Ads] Staff, Back-end Engineer [L6-1] (Advertiser Platform)",
+    "206405 - Full Stack Engineer",
+    "Chief Project Engineer",
+    "инженер -конструктор"
+   ]
+  },
+  {
+   "cluster": 5,
+   "roles": 80,
+   "ads": 13187,
+   "main_field": "Management and consulting",
+   "main_field_share_of_ads": 0.54,
+   "top_roles": [
+    "(Agentic) Senior Product Manager",
+    "[AI Frontier Div.] Senior Product Designer (10년 이상)",
+    "Engineer, Product",
+    "Lead Product Manager, Technical",
+    "[28784] - Product Owner - Contract Position",
+    "Chief of Staff, Product"
+   ]
+  },
+  {
+   "cluster": 2,
+   "roles": 49,
+   "ads": 10175,
+   "main_field": "Sales",
+   "main_field_share_of_ads": 0.97,
+   "top_roles": [
+    "account executive",
+    "Account Executive Enterprise",
+    "Account Executive, Strategic",
+    "Account Executive Commercial",
+    "Account Executive Mid Market",
+    "Account Manager, Enterprise"
+   ]
+  },
+  {
+   "cluster": 29,
+   "roles": 101,
+   "ads": 9595,
+   "main_field": "Administration and public office",
+   "main_field_share_of_ads": 0.53,
+   "top_roles": [
+    "(Assistant) Vice President, HR Process, Risk and Control",
+    "(724) Executive Assistant",
+    "Administrative assistant",
+    "assistant manager",
+    "Assistant general manager",
+    "Administration Clerk"
+   ]
+  },
+  {
+   "cluster": 7,
+   "roles": 98,
+   "ads": 9345,
+   "main_field": "Trades, production and maintenance",
+   "main_field_share_of_ads": 0.82,
+   "top_roles": [
+    "FULL TIME Maintenance Technician",
+    "Field Services Technician",
+    "Apprentice Tech",
+    "Hybrid Service Technician - NSW",
+    "Behavioral Tech",
+    "Lead Registered Behavior Technician"
+   ]
+  },
+  {
+   "cluster": 38,
+   "roles": 86,
+   "ads": 9142,
+   "main_field": "Healthcare",
+   "main_field_share_of_ads": 1.0,
+   "top_roles": [
+    "[B] Registered Nurse, Casual, AgeCare Mount Royal",
+    "[B] Licensed Practical Nurse - AgeCare Bow Crest",
+    "FT Nurse Practitioner (NP)",
+    "Certified Nursing Assistant",
+    "FullTime Nurse Practitioner or Physician Assistant (Chickasha, OK)",
+    "Part-Time Registered Practical Nurse (RPN) - 7 AM to 1:30 PM"
+   ]
+  },
+  {
+   "cluster": 37,
+   "roles": 54,
+   "ads": 7595,
+   "main_field": "Data and AI",
+   "main_field_share_of_ads": 0.87,
+   "top_roles": [
+    "[CPLB] Senior, Data Engineer (Compliance Ops-Data)",
+    "[2027] Data Scientist - PhD Early Career - Economy",
+    "(760) Data Analyst",
+    "(Contract) Data Platform Engineer (AWS & Data Pipelines)",
+    "[29754] - Data Architect - Databricks",
+    "Chief Database Administrator"
+   ]
+  },
+  {
+   "cluster": 59,
+   "roles": 60,
+   "ads": 7503,
+   "main_field": "Sales",
+   "main_field_share_of_ads": 0.78,
+   "top_roles": [
+    "Account manager",
+    "[Evergreen] Technical Account Manager",
+    "(Junior) Key Account Manager - Europe and Middle East (m/f/d)",
+    "Account Director",
+    "Account Manager, Strategic",
+    "Senior Territory Account Manager (Mumbai) - Enterprise"
+   ]
+  },
+  {
+   "cluster": 8,
+   "roles": 91,
+   "ads": 7471,
+   "main_field": "Marketing, design and media",
+   "main_field_share_of_ads": 0.91,
+   "top_roles": [
+    "(Canada) Product Marketing Manager - EHR for Practice Groups",
+    "16190 - Senior Marketing Manager - GA - On Site",
+    "Chief of Staff, Marketing",
+    "Field Marketing Manager",
+    "Junior Performance Marketing Manager",
+    "Brand Rep Lead (Denim Specialist), Easton Town Center, A&F"
+   ]
+  },
+  {
+   "cluster": 36,
+   "roles": 124,
+   "ads": 7458,
+   "main_field": "Not classified",
+   "main_field_share_of_ads": 0.37,
+   "top_roles": [
+    "[261208] Cleaner",
+    "Shift Lead",
+    "Chief of Operations – Operational Excellence",
+    "технолог",
+    "Casual RN",
+    "Chief Porter"
+   ]
+  },
+  {
+   "cluster": 46,
+   "roles": 86,
+   "ads": 7061,
+   "main_field": "Customer service",
+   "main_field_share_of_ads": 0.72,
+   "top_roles": [
+    "Casual Customer Service Representative - Auckland",
+    "FT Server",
+    "Customer Deliver Driver, Supermarket Assistant",
+    "Holiday Customer Service Representative",
+    "Customer Support specialist",
+    "Delivery Service Manager"
+   ]
+  },
+  {
+   "cluster": 3,
+   "roles": 85,
+   "ads": 6844,
+   "main_field": "Retail",
+   "main_field_share_of_ads": 0.79,
+   "top_roles": [
+    "ASSISTANTS STORE MANAGER - MARBELLA CAÑADA TEEN",
+    "6002002 Store A Manager",
+    "Associate, Retail Sales",
+    "Associate, Hybrid Retail",
+    "Junior Associate Stores",
+    "Part Time Retail Associate Seasonal"
+   ]
+  },
+  {
+   "cluster": 4,
+   "roles": 87,
+   "ads": 6676,
+   "main_field": "Healthcare",
+   "main_field_share_of_ads": 0.93,
+   "top_roles": [
+    "Casual Medical Assistant (USSS)",
+    "Lead Patient Care Technician - 7 Mountain Phoenix Unit - FT",
+    "Sessional Appointment - ACC 680",
+    "Certified medical Assistant",
+    "Director, Medical",
+    "Lead Patient Services Representative"
+   ]
+  },
+  {
+   "cluster": 11,
+   "roles": 53,
+   "ads": 6485,
+   "main_field": "Sales",
+   "main_field_share_of_ads": 0.64,
+   "top_roles": [
+    "Business Development Rep",
+    "[쿠팡 Ads] Sr. Manager, Business Development(신규 광고 영업 팀장)",
+    "[31913] Senior Business Development Executive",
+    "Business Development",
+    "Growth and Marketing Manager",
+    "Chief of Staff Growth (m/f/d)"
+   ]
+  },
+  {
+   "cluster": 42,
+   "roles": 51,
+   "ads": 6392,
+   "main_field": "Management and consulting",
+   "main_field_share_of_ads": 0.86,
+   "top_roles": [
+    "(Associate) Project Manager - B2B Partnership, White Label, Customer Experience Group (Based in Bangkok, Thailand | Relocation Provided)",
+    "(Canada) Project Coordinator, Contractor - 6 Months",
+    "Junior Technical Project Manager",
+    "Chief Construction Project Manager",
+    "Assistant Manager - Project",
+    "Associate PM, Project / Program Management (Admin)"
+   ]
+  },
+  {
+   "cluster": 26,
+   "roles": 78,
+   "ads": 6233,
+   "main_field": "Trades, production and maintenance",
+   "main_field_share_of_ads": 0.32,
+   "top_roles": [
+    "Casual - Shift Supervisor",
+    "Casual Receptionist",
+    "Car Wash Attendant",
+    "Maintenance Night Shift Supervisor - Casa Grande, AZ",
+    "[CA DC FACTOR-AB] Production Supervisor",
+    "Custodia"
+   ]
+  },
+  {
+   "cluster": 16,
+   "roles": 76,
+   "ads": 5905,
+   "main_field": "Not classified",
+   "main_field_share_of_ads": 0.41,
+   "top_roles": [
+    "business analyst",
+    "Analytics Engineer",
+    "[2027 Bachelor's graduates] Analyst (European Competition practice)",
+    "Business Sys Analyst",
+    "Chief Estimator",
+    "Analyst - FP&A"
+   ]
+  },
+  {
+   "cluster": 33,
+   "roles": 61,
+   "ads": 5373,
+   "main_field": "Finance and insurance",
+   "main_field_share_of_ads": 0.83,
+   "top_roles": [
+    "cashier",
+    "personal banker",
+    "(Associate) Finance Manager (f/m/d)",
+    "Full-time Teller",
+    "Part Time Relationship Banker | Alton",
+    "personal banking associate"
+   ]
+  },
+  {
+   "cluster": 47,
+   "roles": 73,
+   "ads": 5249,
+   "main_field": "Hospitality and food",
+   "main_field_share_of_ads": 0.66,
+   "top_roles": [
+    "Casual Cook",
+    "(3K)照顧服務員",
+    "Cook Line",
+    "dishwasher",
+    "家庭照顧服務員",
+    "Casual Dietary Aide"
+   ]
+  },
+  {
+   "cluster": 45,
+   "roles": 68,
+   "ads": 5135,
+   "main_field": "Trades, production and maintenance",
+   "main_field_share_of_ads": 0.41,
+   "top_roles": [
+    "操作工",
+    "#(3K)(勞工就業通-僱)作業員",
+    "intern",
+    "(中科廠)操作員",
+    "倉管人員",
+    "Head / Sous Chef (Luxury Yacht)"
+   ]
+  },
+  {
+   "cluster": 53,
+   "roles": 50,
+   "ads": 5105,
+   "main_field": "Engineering",
+   "main_field_share_of_ads": 0.9,
+   "top_roles": [
+    "Contract Solutions Engineer",
+    "Chief Systems Engineer (CSE)",
+    "(Canada)- Process Engineer (Internship)",
+    "Automation Engineer",
+    "Control Engineer",
+    "Chief Integration Engineer"
+   ]
+  },
+  {
+   "cluster": 58,
+   "roles": 43,
+   "ads": 5081,
+   "main_field": "Healthcare",
+   "main_field_share_of_ads": 0.9,
+   "top_roles": [
+    "Hybrid Physical Therapist (Outpatient)",
+    "Chief Occupational Therapist",
+    "physical therapist assistant",
+    "Licensed Clinical  Social Worker",
+    "Full-time Home Health Physical Therapist",
+    "Casual Personal Support Worker  - Arbour Heights"
+   ]
+  },
+  {
+   "cluster": 10,
+   "roles": 74,
+   "ads": 5018,
+   "main_field": "Education",
+   "main_field_share_of_ads": 0.69,
+   "top_roles": [
+    "[261217B] Teaching Assistant",
+    "Full Time Speech Language Pathologist (SLP)",
+    "[261217] Class Teacher",
+    "Education Specialist Teacher (Special Education Teacher Mild/Moderate/Severe)",
+    "Working Student",
+    "Adjunct faculty"
+   ]
+  },
+  {
+   "cluster": 27,
+   "roles": 79,
+   "ads": 4956,
+   "main_field": "Healthcare",
+   "main_field_share_of_ads": 0.78,
+   "top_roles": [
+    "Full-Time Pharmacy Tech",
+    "Casual Staff Pharmacist - Contract - Express Scripts Canada",
+    "Early Years Lead Practitioner",
+    "Family Medicine Physician",
+    "[Alexion] Clinical Research Associate (Fixed Term)",
+    "Medical Science Liaison"
+   ]
+  },
+  {
+   "cluster": 31,
+   "roles": 67,
+   "ads": 4949,
+   "main_field": "Science, research and farming",
+   "main_field_share_of_ads": 0.41,
+   "top_roles": [
+    "[AI Research Div.] [전문연구요원] Research Scientist - Foundation Model (2년 이상)",
+    "[AI Research Div.] Research Engineer - Foundation Models (2년 이상 / 계약직)",
+    "Lead Subject Matter Expert",
+    "Associate Research (RL/2026)- Contractual and Non-Statutory",
+    "Lead Phlebotomist",
+    "Chief Scientist"
+   ]
+  },
+  {
+   "cluster": 28,
+   "roles": 50,
+   "ads": 4836,
+   "main_field": "Social care, community and sport",
+   "main_field_share_of_ads": 0.36,
+   "top_roles": [
+    "Apprentice Team Member",
+    "(Associate) Team Lead - Data Operations",
+    "(Brentwood) Team Leader",
+    "Level 3 Qualified Personal Trainer (12 hour contract) - Hemel Hempstead",
+    "Self Employed Personal Trainer",
+    "Personal trainer"
+   ]
+  },
+  {
+   "cluster": 49,
+   "roles": 69,
+   "ads": 4566,
+   "main_field": "Marketing, design and media",
+   "main_field_share_of_ads": 0.57,
+   "top_roles": [
+    "Contract Designer (4 months)",
+    "(793) Senior Graphic Designer",
+    "(Brentwood) Junior Stylist - Age 14 & 15",
+    "Art  Director",
+    "Contract UX Designer (Evergreen)",
+    "[AI Frontier Div.] Senior UI/UX Designer (7년 이상)"
+   ]
+  },
+  {
+   "cluster": 48,
+   "roles": 69,
+   "ads": 4559,
+   "main_field": "Management and consulting",
+   "main_field_share_of_ads": 0.58,
+   "top_roles": [
+    "Lead Solution Consultant - Chemicals & Energy",
+    "Deployment strategist",
+    "Consultant",
+    "Consultant - Technical - Data",
+    "Engagement Manager",
+    "Full-Time Leasing Consultant"
+   ]
+  },
+  {
+   "cluster": 56,
+   "roles": 47,
+   "ads": 4477,
+   "main_field": "Software and IT",
+   "main_field_share_of_ads": 0.42,
+   "top_roles": [
+    "(Canada) - Junior Site Reliability Engineer",
+    "[42dot Vietnam] QA Engineer (Automotive)",
+    "Board Certified Behavior Analyst",
+    "Chief Quality  Inspector (m/f/d)",
+    "Automation QA Engineer",
+    "(Customer Service) QA Manager"
+   ]
+  },
+  {
+   "cluster": 20,
+   "roles": 48,
+   "ads": 4459,
+   "main_field": "Not classified",
+   "main_field_share_of_ads": 0.36,
+   "top_roles": [
+    "[Backend] Member of Technical Staff",
+    "[Cymer Korea] Material Handler (Pyeongtaek Factory)",
+    "Full-Time Machine Operator (Nights)",
+    "Casual Forklift Operator",
+    "Contract Controller",
+    "copywriter"
+   ]
+  },
+  {
+   "cluster": 22,
+   "roles": 68,
+   "ads": 4439,
+   "main_field": "Management and consulting",
+   "main_field_share_of_ads": 0.51,
+   "top_roles": [
+    "Business Development Director",
+    "Director of Product Management",
+    "Director - Engineering",
+    "Chief Director",
+    "Chief of Staff Director, Product",
+    "Creative Director"
+   ]
+  },
+  {
+   "cluster": 44,
+   "roles": 55,
+   "ads": 4432,
+   "main_field": "Cybersecurity",
+   "main_field_share_of_ads": 0.78,
+   "top_roles": [
+    "Engineer - Security",
+    "Application Security Engineer",
+    "Engineer, Product Security - 3",
+    "инженер по защите информации",
+    "Chief Cybersecurity Engineer",
+    "Lead Security Architect"
+   ]
+  },
+  {
+   "cluster": 57,
+   "roles": 54,
+   "ads": 4388,
+   "main_field": "Finance and insurance",
+   "main_field_share_of_ads": 1.0,
+   "top_roles": [
+    "Accountant",
+    "Accounting Manager",
+    "Financial Accountant",
+    "Chief Internal Auditor",
+    "Audit Manager",
+    "Internal Audit Manager"
+   ]
+  },
+  {
+   "cluster": 0,
+   "roles": 59,
+   "ads": 4336,
+   "main_field": "Human resources",
+   "main_field_share_of_ads": 0.56,
+   "top_roles": [
+    "Service colleague",
+    "20051 - Human Resources Business Partner - GA - On Site",
+    "[Coupang Pay] Senior HR Generalist",
+    "HR  Manager",
+    "Lead Social Worker",
+    "Apprentice- HR"
+   ]
+  },
+  {
+   "cluster": 30,
+   "roles": 47,
+   "ads": 4078,
+   "main_field": "Engineering",
+   "main_field_share_of_ads": 0.45,
+   "top_roles": [
+    "Contract Platform Engineer",
+    "Engineer - Network",
+    "Engineer, Field Service",
+    "51590560 Cloud Engineer – Azure & AWS",
+    "cloud security engineer",
+    "AI Engineer, Platform"
+   ]
+  },
+  {
+   "cluster": 55,
+   "roles": 64,
+   "ads": 4073,
+   "main_field": "Transport and logistics",
+   "main_field_share_of_ads": 0.87,
+   "top_roles": [
+    "Associate, Warehouse",
+    "[CLS] Senior Manager, Procurement [L6] (CLS Procurement)",
+    "[CFS] Senior Procurement Specialist [L5] (CFS Indirect Procurement)",
+    "Delivery Lead Manager",
+    "Lead Supply Chain Manager",
+    "Junior Logistics Specialist"
+   ]
+  },
+  {
+   "cluster": 14,
+   "roles": 35,
+   "ads": 4044,
+   "main_field": "Management and consulting",
+   "main_field_share_of_ads": 0.65,
+   "top_roles": [
+    "[Coupang] Technical Program Manager (Rocket Growth) (6-month Contract)",
+    "10068 - Program Manager- Senior",
+    "[Contractor] Software Engineering Manager",
+    "*Implementation Manager*",
+    "Director of Software Engineering",
+    "Junior Programme Manager (US hours)"
+   ]
+  },
+  {
+   "cluster": 40,
+   "roles": 39,
+   "ads": 4030,
+   "main_field": "Human resources",
+   "main_field_share_of_ads": 0.91,
+   "top_roles": [
+    "(Contract) Recruiter",
+    "[Contract] Senior Technical Recruiter (PST timezone preferred)",
+    "Contract Sr. Talent Acquisition Partner (GTM Sales)",
+    "Contract - Senior Talent Acquisition Specialist (Sales)",
+    "Studio Experience Team - 4S Commons",
+    "[CONTRACT] Part-Time Recruiting Coordinator"
+   ]
+  },
+  {
+   "cluster": 9,
+   "roles": 71,
+   "ads": 3951,
+   "main_field": "Not classified",
+   "main_field_share_of_ads": 0.49,
+   "top_roles": [
+    "Advanced Practice Provider",
+    "Lead Technical Support Specialist",
+    "Contractor - Senior Specialist - Digital Site Merchandising",
+    "Intern IT Support Specialist I - White Plains, NY",
+    "(Crypto) Operation Specialist",
+    "Lead Scrum Master"
+   ]
+  },
+  {
+   "cluster": 12,
+   "roles": 62,
+   "ads": 3934,
+   "main_field": "Finance and insurance",
+   "main_field_share_of_ads": 0.86,
+   "top_roles": [
+    "Analyst - Financial",
+    "Finance",
+    "Analyst, Finance",
+    "Financial Advisor",
+    "Financial Planner",
+    "Analyst, Credit"
+   ]
+  },
+  {
+   "cluster": 19,
+   "roles": 57,
+   "ads": 3888,
+   "main_field": "Legal and compliance",
+   "main_field_share_of_ads": 0.83,
+   "top_roles": [
+    "Chief Legal Counsel, Employment, Litigation & Privacy",
+    "Counsel",
+    "case manager",
+    "Commercial counsel",
+    "Contract Paralegal (3 to 4-month contract)",
+    "Corporate Counsel"
+   ]
+  },
+  {
+   "cluster": 25,
+   "roles": 57,
+   "ads": 3735,
+   "main_field": "Not classified",
+   "main_field_share_of_ads": 0.38,
+   "top_roles": [
+    "Associate - Operations",
+    "(2027 PhD/ABD graduates) Senior Associate (Finance Practice)",
+    "Intern - People Partner",
+    "Associate Production",
+    "Head of People Business Partners",
+    "Associate Principal Product Manager - Networks"
+   ]
+  },
+  {
+   "cluster": 21,
+   "roles": 30,
+   "ads": 3622,
+   "main_field": "Customer service",
+   "main_field_share_of_ads": 0.89,
+   "top_roles": [
+    "(Associate) Customer Success Manager",
+    "(Canada) Sr. Customer Success Manager, Enterprise",
+    "Client Success Manager",
+    "Customer Success Engineer",
+    "Customer success",
+    "Customer Success (CX) Specialist"
+   ]
+  },
+  {
+   "cluster": 41,
+   "roles": 41,
+   "ads": 3489,
+   "main_field": "Software and IT",
+   "main_field_share_of_ads": 0.94,
+   "top_roles": [
+    "Developer - Software",
+    "[C] Full Stack Developer",
+    "Developer Salesforce",
+    "CONTRACT - Senior Developer - Application Integration | Auckland | 12 Months",
+    "Backend Developer",
+    "Java Developer"
+   ]
+  },
+  {
+   "cluster": 39,
+   "roles": 40,
+   "ads": 3314,
+   "main_field": "Software and IT",
+   "main_field_share_of_ads": 0.52,
+   "top_roles": [
+    "Architecte Solution (H/F)",
+    "Architect",
+    "Chief Enterprise Architect",
+    "Lead Technical Architect",
+    "Chief Quantity Surveyor",
+    "Entry Planner - Own Brand"
+   ]
+  },
+  {
+   "cluster": 54,
+   "roles": 47,
+   "ads": 3260,
+   "main_field": "Data and AI",
+   "main_field_share_of_ads": 0.49,
+   "top_roles": [
+    "[2027] Senior Machine Learning Engineer - PhD Early Career",
+    "2153469-Test Engineer",
+    "Automation and Test Engineer - Photonics",
+    "Design Verification (DV) Engineer",
+    "Distinguished Machine Learning Scientist, LLM Post-Training",
+    "Jr. Test Technician [Only Emirati]"
+   ]
+  },
+  {
+   "cluster": 43,
+   "roles": 39,
+   "ads": 3259,
+   "main_field": "Customer service",
+   "main_field_share_of_ads": 0.45,
+   "top_roles": [
+    "Customer experience associate",
+    "Associate, Customer Service",
+    "Associate, Client Service",
+    "Client Lead Partner (all genders)",
+    "[바쉐론 콘스탄틴] Client Advisor",
+    "Apprentice Learning Support Assistant (for SEN Pupils)"
+   ]
+  },
+  {
+   "cluster": 35,
+   "roles": 51,
+   "ads": 3019,
+   "main_field": "Healthcare",
+   "main_field_share_of_ads": 0.73,
+   "top_roles": [
+    "HYBRID Mental Health Therapist (LCSW, LMFT, LPCC)",
+    "Conseille(ère) aux retours",
+    "Intern - Respiratory Therapist",
+    "Contract Psychiatrist (Board-Certified) | Remote | California",
+    "Licensed Marriage and Family Therapist",
+    "HYBRID Psychiatric Mental Health Nurse Practitioner - Palm Desert, CA"
+   ]
+  },
+  {
+   "cluster": 23,
+   "roles": 40,
+   "ads": 2856,
+   "main_field": "Finance and insurance",
+   "main_field_share_of_ads": 0.69,
+   "top_roles": [
+    "[Finance Div.] Tax Manager (3년 이상)",
+    "Insurance Agent",
+    "Vertriebsmitarbeiter Versicherungen und Finanzen - Außendienst (w/m/d)",
+    "Contract Real Estate Agent",
+    "Insurance Producer",
+    "Associate  - Tax"
+   ]
+  },
+  {
+   "cluster": 32,
+   "roles": 31,
+   "ads": 2728,
+   "main_field": "Healthcare",
+   "main_field_share_of_ads": 0.97,
+   "top_roles": [
+    "Emergency Credentialed Veterinary Technician - Albuquerque, NM",
+    "Emergency Veterinarian",
+    "Casual Veterinary Assistant, Western Canada Veterinary Eye Specialists",
+    "Emergency Veterinary Assistant",
+    "Lead Veterinary Technician",
+    "Head Veterinarian | Bennetts Green"
+   ]
+  },
+  {
+   "cluster": 34,
+   "roles": 48,
+   "ads": 2696,
+   "main_field": "Transport and logistics",
+   "main_field_share_of_ads": 0.87,
+   "top_roles": [
+    "Casual Driver",
+    "Delivery Driver",
+    "CDL-A Diver",
+    "大貨車司機",
+    "Part Time School Bus Driver",
+    "Heavy Equipment CDL Driver"
+   ]
+  },
+  {
+   "cluster": 15,
+   "roles": 43,
+   "ads": 2612,
+   "main_field": "Security and public safety",
+   "main_field_share_of_ads": 0.37,
+   "top_roles": [
+    "🔥 Apply Now! Full-Time Security Officer - Carmel, IN",
+    "Medical Officer Grade 1 -3",
+    "Chief Compliance Officer",
+    "Administrative Officer",
+    "dispatcher",
+    "Security Guard"
+   ]
+  },
+  {
+   "cluster": 18,
+   "roles": 32,
+   "ads": 2580,
+   "main_field": "Not classified",
+   "main_field_share_of_ads": 0.65,
+   "top_roles": [
+    "2027 Graduate Summer Intern (NJ) - NFL Films",
+    "CUPE -Winter 2027 - ADM1300 Teaching Assistant",
+    "STAGE 2027 - Accompagnement au changement /support à la montée en compétences en IA (H/F)",
+    "Seasonal Operations Associate - (BOH)",
+    "APTPUO - Hiver 2027 - AHL3580-A00",
+    "Planet Fitness - Assistant General Manager - Aurora"
+   ]
+  },
+  {
+   "cluster": 24,
+   "roles": 41,
+   "ads": 2492,
+   "main_field": "Trades, production and maintenance",
+   "main_field_share_of_ads": 0.52,
+   "top_roles": [
+    "Apprentice Diesel Technician",
+    "Core Crew (Front Desk & Sales) - 14th & U, DC",
+    "其它機械操作員",
+    "Heavy Equipment Field Technician",
+    "Lead Maintenance Mechanic",
+    "casual crew member"
+   ]
+  },
+  {
+   "cluster": 52,
+   "roles": 49,
+   "ads": 2439,
+   "main_field": "Marketing, design and media",
+   "main_field_share_of_ads": 0.69,
+   "top_roles": [
+    "Freelance Social Media Manager",
+    "Graduate Site Manager - Water",
+    "Freelance Video Editor",
+    "Host",
+    "Affiliate Manager",
+    "Content creator"
+   ]
+  },
+  {
+   "cluster": 13,
+   "roles": 34,
+   "ads": 2129,
+   "main_field": "Healthcare",
+   "main_field_share_of_ads": 0.37,
+   "top_roles": [
+    "FT Housekeeper",
+    "(3K)居家照顧服務員",
+    "家庭幫傭",
+    "Caregive",
+    "Head Housekeeping",
+    "Aide Home Health"
+   ]
+  }
+ ],
+ "mean_main_field_share": 0.686
+}

@@ -1,0 +1,240 @@
+{
+ "proxy": "relevant = other employers' ads with the same role (strict) or the same job field (broad), in the US; not user relevance",
+ "pool_ads": 120000,
+ "queries": 400,
+ "k": 10,
+ "weights": {
+  "required": 0.45,
+  "preferred": 0.1,
+  "meaning": 0.3,
+  "level": 0.1,
+  "mode": 0.05
+ },
+ "systems": {
+  "random (US pool)": {
+   "same_role": {
+    "precision_at_10": 0.0,
+    "recall_at_10": 0.0,
+    "ndcg_at_10": 0.0,
+    "mrr": 0.001
+   },
+   "same_field": {
+    "precision_at_10": 0.075,
+    "recall_at_10": 0.0001,
+    "ndcg_at_10": 0.079,
+    "mrr": 0.199
+   },
+   "diversity_distinct_roles_in_top_10": 0.997,
+   "coverage_share_of_pool_shown": 0.033
+  },
+  "skill match only": {
+   "same_role": {
+    "precision_at_10": 0.002,
+    "recall_at_10": 0.0025,
+    "ndcg_at_10": 0.003,
+    "mrr": 0.009
+   },
+   "same_field": {
+    "precision_at_10": 0.196,
+    "recall_at_10": 0.0002,
+    "ndcg_at_10": 0.2,
+    "mrr": 0.345
+   },
+   "diversity_distinct_roles_in_top_10": 0.947,
+   "coverage_share_of_pool_shown": 0.029
+  },
+  "meaning match only": {
+   "same_role": {
+    "precision_at_10": 0.003,
+    "recall_at_10": 0.0016,
+    "ndcg_at_10": 0.003,
+    "mrr": 0.006
+   },
+   "same_field": {
+    "precision_at_10": 0.215,
+    "recall_at_10": 0.0003,
+    "ndcg_at_10": 0.221,
+    "mrr": 0.345
+   },
+   "diversity_distinct_roles_in_top_10": 0.881,
+   "coverage_share_of_pool_shown": 0.012
+  },
+  "skills + meaning": {
+   "same_role": {
+    "precision_at_10": 0.003,
+    "recall_at_10": 0.0025,
+    "ndcg_at_10": 0.003,
+    "mrr": 0.008
+   },
+   "same_field": {
+    "precision_at_10": 0.23,
+    "recall_at_10": 0.0003,
+    "ndcg_at_10": 0.232,
+    "mrr": 0.37
+   },
+   "diversity_distinct_roles_in_top_10": 0.935,
+   "coverage_share_of_pool_shown": 0.023
+  },
+  "all signals": {
+   "same_role": {
+    "precision_at_10": 0.004,
+    "recall_at_10": 0.0043,
+    "ndcg_at_10": 0.006,
+    "mrr": 0.014
+   },
+   "same_field": {
+    "precision_at_10": 0.238,
+    "recall_at_10": 0.0003,
+    "ndcg_at_10": 0.238,
+    "mrr": 0.375
+   },
+   "diversity_distinct_roles_in_top_10": 0.919,
+   "coverage_share_of_pool_shown": 0.025
+  }
+ },
+ "examples": [
+  {
+   "profile_skills": [
+    "Adaptability",
+    "Communication",
+    "Human Resources",
+    "Sales",
+    "Time Management"
+   ],
+   "profile_source_title": "Client Success",
+   "top3": [
+    {
+     "title": "Data Privacy & Cybersecurity Equity Partner",
+     "matched_required": [
+      "Communication",
+      "Time Management"
+     ],
+     "missing_required": [],
+     "matched_preferred": [
+      "Sales"
+     ],
+     "score": 0.872
+    },
+    {
+     "title": "Sales Engineer",
+     "matched_required": [
+      "Sales"
+     ],
+     "missing_required": [],
+     "matched_preferred": [
+      "Adaptability",
+      "Communication"
+     ],
+     "score": 0.862
+    },
+    {
+     "title": "Registration Specialist",
+     "matched_required": [
+      "Communication",
+      "Sales"
+     ],
+     "missing_required": [],
+     "matched_preferred": [
+      "Adaptability"
+     ],
+     "score": 0.852
+    }
+   ]
+  },
+  {
+   "profile_skills": [
+    "Excel",
+    "Manufacturing",
+    "Mentoring",
+    "Microsoft Office",
+    "PowerPoint",
+    "Problem Solving"
+   ],
+   "profile_source_title": "Environmental Manager",
+   "top3": [
+    {
+     "title": "Manager, Firmware System Engineering",
+     "matched_required": [
+      "Problem Solving"
+     ],
+     "missing_required": [],
+     "matched_preferred": [
+      "Mentoring"
+     ],
+     "score": 0.804
+    },
+    {
+     "title": "Operations Manager (Immediate)",
+     "matched_required": [
+      "Excel",
+      "Microsoft Office"
+     ],
+     "missing_required": [],
+     "matched_preferred": [],
+     "score": 0.787
+    },
+    {
+     "title": "Quality Manager - CMM Programming & Inspection",
+     "matched_required": [
+      "Manufacturing",
+      "Problem Solving"
+     ],
+     "missing_required": [],
+     "matched_preferred": [
+      "Mentoring"
+     ],
+     "score": 0.782
+    }
+   ]
+  },
+  {
+   "profile_skills": [
+    "Compliance",
+    "Empathy",
+    "Leadership",
+    "Social Work",
+    "Teamwork"
+   ],
+   "profile_source_title": "Primary Care Physician",
+   "top3": [
+    {
+     "title": "Nurse Practitioner",
+     "matched_required": [
+      "Teamwork"
+     ],
+     "missing_required": [],
+     "matched_preferred": [
+      "Leadership",
+      "Social Work"
+     ],
+     "score": 0.841
+    },
+    {
+     "title": "School Social Worker",
+     "matched_required": [
+      "Empathy"
+     ],
+     "missing_required": [],
+     "matched_preferred": [
+      "Compliance",
+      "Leadership",
+      "Teamwork"
+     ],
+     "score": 0.84
+    },
+    {
+     "title": "Palliative Care Social Worker Specialist (MSW)",
+     "matched_required": [
+      "Social Work"
+     ],
+     "missing_required": [],
+     "matched_preferred": [
+      "Leadership",
+      "Teamwork"
+     ],
+     "score": 0.833
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "salary_model_inputs": {
+  "reference_ads": 6963,
+  "current_ads": 5057,
+  "current_period_starts": "2026-10-25",
+  "features": {
+   "job_field": {
+    "psi": 0.131,
+    "status": "watch"
+   },
+   "job_level": {
+    "psi": 0.013,
+    "status": "steady"
+   },
+   "us_state": {
+    "psi": 0.14,
+    "status": "watch"
+   },
+   "employment_type": {
+    "psi": 0.054,
+    "status": "steady"
+   },
+   "work_mode": {
+    "psi": 0.068,
+    "status": "steady"
+   },
+   "pay_value (log)": {
+    "psi": 0.065,
+    "status": "steady",
+    "median_reference": 100000,
+    "median_current": 86500
+   }
+  }
+ },
+ "corpus_mix": {
+  "reference_ads_sampled": 173887,
+  "current_ads_sampled": 56638,
+  "current_period_starts": "2026-11-26",
+  "features": {
+   "country": {
+    "psi": 0.392,
+    "status": "retrain"
+   },
+   "job_field": {
+    "psi": 0.113,
+    "status": "watch"
+   },
+   "job_level": {
+    "psi": 0.044,
+    "status": "steady"
+   },
+   "language": {
+    "psi": 0.104,
+    "status": "watch"
+   },
+   "text_chars": {
+    "psi": 0.024,
+    "status": "steady"
+   }
+  }
+ },
+ "overall": "retrain",
+ "max_psi": 0.392,
+ "retrain_rule": "retrain the pay model when any pay input or the pay value has PSI over 0.25, or every 3 months; retrain the classifiers when country, field or language mix has PSI over 0.25",
+ "cannot_measure": "accuracy over time: no new true labels"
+}

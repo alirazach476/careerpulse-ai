@@ -1,0 +1,6 @@
+{
+ "ads_in_pool": 30000,
+ "queries": 1000,
+ "same_field_nearest5": 0.604,
+ "same_field_random": 0.074
+}

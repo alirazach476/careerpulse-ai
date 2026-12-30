@@ -1,0 +1,119 @@
+{
+ "labels": "hand-labelled by one reader (the assistant); set A was used while building the skill list, set B was drawn afterwards and not used for tuning",
+ "sets": {
+  "A (used while tuning)": {
+   "ads": 26,
+   "skills": 101
+  },
+  "B (held out)": {
+   "ads": 19,
+   "skills": 56
+  }
+ },
+ "results": [
+  {
+   "method": "dictionary",
+   "set": "A (used while tuning)",
+   "min_confidence": 0.0,
+   "precision": 0.73,
+   "recall": 0.911,
+   "f1": 0.811,
+   "level_accuracy": 0.728,
+   "tp": 92,
+   "fp": 34,
+   "fn": 9,
+   "seconds": 0.1
+  },
+  {
+   "method": "dictionary",
+   "set": "B (held out)",
+   "min_confidence": 0.0,
+   "precision": 0.614,
+   "recall": 0.768,
+   "f1": 0.683,
+   "level_accuracy": 0.791,
+   "tp": 43,
+   "fp": 27,
+   "fn": 13,
+   "seconds": 0.0
+  },
+  {
+   "method": "spacy_rules",
+   "set": "A (used while tuning)",
+   "min_confidence": 0.0,
+   "precision": 0.695,
+   "recall": 0.653,
+   "f1": 0.673,
+   "level_accuracy": 0.682,
+   "tp": 66,
+   "fp": 29,
+   "fn": 35,
+   "seconds": 0.7
+  },
+  {
+   "method": "spacy_rules",
+   "set": "B (held out)",
+   "min_confidence": 0.0,
+   "precision": 0.588,
+   "recall": 0.536,
+   "f1": 0.561,
+   "level_accuracy": 0.8,
+   "tp": 30,
+   "fp": 21,
+   "fn": 26,
+   "seconds": 0.5
+  },
+  {
+   "method": "dictionary",
+   "set": "A (used while tuning)",
+   "min_confidence": 0.6,
+   "precision": 0.783,
+   "recall": 0.891,
+   "f1": 0.833,
+   "level_accuracy": 0.722,
+   "tp": 90,
+   "fp": 25,
+   "fn": 11,
+   "seconds": 0.0
+  },
+  {
+   "method": "dictionary",
+   "set": "B (held out)",
+   "min_confidence": 0.6,
+   "precision": 0.702,
+   "recall": 0.589,
+   "f1": 0.641,
+   "level_accuracy": 0.758,
+   "tp": 33,
+   "fp": 14,
+   "fn": 23,
+   "seconds": 0.0
+  },
+  {
+   "method": "spacy_rules",
+   "set": "A (used while tuning)",
+   "min_confidence": 0.6,
+   "precision": 0.742,
+   "recall": 0.653,
+   "f1": 0.695,
+   "level_accuracy": 0.682,
+   "tp": 66,
+   "fp": 23,
+   "fn": 35,
+   "seconds": 0.5
+  },
+  {
+   "method": "spacy_rules",
+   "set": "B (held out)",
+   "min_confidence": 0.6,
+   "precision": 0.667,
+   "recall": 0.464,
+   "f1": 0.547,
+   "level_accuracy": 0.808,
+   "tp": 26,
+   "fp": 13,
+   "fn": 30,
+   "seconds": 0.3
+  }
+ ]
+}

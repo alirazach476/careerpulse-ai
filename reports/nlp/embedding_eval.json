@@ -1,0 +1,8 @@
+{
+ "roles_in_pool": 5059,
+ "queries": 1000,
+ "same_field_embedding": 0.698,
+ "same_field_tfidf": 0.663,
+ "same_field_random": 0.068,
+ "model": "paraphrase-multilingual-MiniLM-L12-v2"
+}

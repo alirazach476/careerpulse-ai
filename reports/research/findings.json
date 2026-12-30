@@ -1,0 +1,2445 @@
+{
+ "made_at": "2026-12-27T19:23:05+00:00",
+ "seed": 20261227,
+ "findings": [
+  {
+   "id": "pay_by_city",
+   "question": "Does stated pay differ between cities?",
+   "answer": "Yes, across 21 US cities. San Francisco has the highest middle pay ($150,000 a year) and Atlanta the lowest ($61,880). City explains about 11% of the differences in rank between employers.",
+   "method": "Kruskal-Wallis, because pay is skewed and spread differs by city. Checked with Welch ANOVA on log pay and with one value per employer.",
+   "n": 3849,
+   "stats": {
+    "kruskal_h": 361.44353949817753,
+    "p": 1.9449929141134853e-64,
+    "epsilon_squared": 0.09393023375732264,
+    "levene_p": 9.15092728231194e-23,
+    "welch_f": 22.168959622663156,
+    "welch_p": 4.419281484263673e-65,
+    "employer_level_h": 101.13222897236756,
+    "employer_level_p": 7.895375777244042e-13,
+    "employer_level_epsilon_squared": 0.10862752843433679,
+    "employer_level_n": 932
+   },
+   "chart": {
+    "kind": "interval",
+    "label": "city",
+    "value": "median",
+    "low": "low",
+    "high": "high",
+    "unit": "USD a year"
+   },
+   "rows": [
+    {
+     "city": "San Francisco",
+     "ads": 337,
+     "employers": 80,
+     "median": 150000.0,
+     "low": 120051.25,
+     "high": 165000.0,
+     "delta": 0.30756355488262366,
+     "p_adjusted": 2.0125098314449294e-19
+    },
+    {
+     "city": "Palo Alto",
+     "ads": 99,
+     "employers": 15,
+     "median": 143500.0,
+     "low": 107868.75,
+     "high": 165000.0,
+     "delta": 0.21835420875420875,
+     "p_adjusted": 0.00047611437493344467
+    },
+    {
+     "city": "Austin",
+     "ads": 126,
+     "employers": 37,
+     "median": 141250.0,
+     "low": 98517.0,
+     "high": 162525.0,
+     "delta": 0.17373768381020605,
+     "p_adjusted": 0.001565451663440576
+    },
+    {
+     "city": "Irvine",
+     "ads": 123,
+     "employers": 18,
+     "median": 125000.0,
+     "low": 83447.0,
+     "high": 150000.0,
+     "delta": 0.14209968186638378,
+     "p_adjusted": 0.01170275868171138
+    },
+    {
+     "city": "Boston",
+     "ads": 208,
+     "employers": 62,
+     "median": 121360.0,
+     "low": 100400.0,
+     "high": 145000.0,
+     "delta": 0.13979807956394064,
+     "p_adjusted": 0.0013047318207953427
+    },
+    {
+     "city": "Denver",
+     "ads": 228,
+     "employers": 47,
+     "median": 120320.0,
+     "low": 85380.0,
+     "high": 138500.0,
+     "delta": 0.09742026289141803,
+     "p_adjusted": 0.01803045453527919
+    },
+    {
+     "city": "San Jose",
+     "ads": 82,
+     "employers": 23,
+     "median": 118000.0,
+     "low": 76960.0,
+     "high": 145600.0,
+     "delta": 0.027527242354982606,
+     "p_adjusted": 0.7398125133960824
+    },
+    {
+     "city": "New York",
+     "ads": 767,
+     "employers": 170,
+     "median": 115000.0,
+     "low": 104737.5,
+     "high": 139189.0,
+     "delta": 0.11552125433712335,
+     "p_adjusted": 2.4906803638378606e-06
+    },
+    {
+     "city": "Seattle",
+     "ads": 129,
+     "employers": 41,
+     "median": 110000.0,
+     "low": 74334.0,
+     "high": 143375.0,
+     "delta": 0.01733766775027079,
+     "p_adjusted": 0.7743189462074036
+    },
+    {
+     "city": "Arlington",
+     "ads": 158,
+     "employers": 24,
+     "median": 109000.0,
+     "low": 84612.50000000001,
+     "high": 137500.0,
+     "delta": -0.0015261206698469199,
+     "p_adjusted": 0.9740754368020904
+    },
+    {
+     "city": "Chicago",
+     "ads": 283,
+     "employers": 64,
+     "median": 102500.0,
+     "low": 73687.5,
+     "high": 125000.0,
+     "delta": -0.0886186579572682,
+     "p_adjusted": 0.01803045453527919
+    },
+    {
+     "city": "San Diego",
+     "ads": 116,
+     "employers": 37,
+     "median": 100310.0,
+     "low": 63440.0,
+     "high": 131585.49999999994,
+     "delta": -0.04488162428295628,
+     "p_adjusted": 0.47798153221512873
+    },
+    {
+     "city": "Los Angeles",
+     "ads": 353,
+     "employers": 72,
+     "median": 97500.0,
+     "low": 82500.0,
+     "high": 115762.5,
+     "delta": -0.07229792364888077,
+     "p_adjusted": 0.030832558774716235
+    },
+    {
+     "city": "Washington",
+     "ads": 222,
+     "employers": 50,
+     "median": 95000.0,
+     "low": 77500.0,
+     "high": 122500.0,
+     "delta": -0.1527669108314269,
+     "p_adjusted": 0.0003409371118513026
+    },
+    {
+     "city": "Miami",
+     "ads": 65,
+     "employers": 27,
+     "median": 87500.0,
+     "low": 75000.0,
+     "high": 108161.89374999996,
+     "delta": -0.17798422507724831,
+     "p_adjusted": 0.01803045453527919
+    },
+    {
+     "city": "Houston",
+     "ads": 68,
+     "employers": 27,
+     "median": 79000.0,
+     "low": 61302.25,
+     "high": 120000.0,
+     "delta": -0.24235340790640514,
+     "p_adjusted": 0.0012655863012691793
+    },
+    {
+     "city": "Baltimore",
+     "ads": 101,
+     "employers": 16,
+     "median": 70000.0,
+     "low": 57500.0,
+     "high": 105000.0,
+     "delta": -0.3235309656899521,
+     "p_adjusted": 1.1544668755556411e-07
+    },
+    {
+     "city": "Dallas",
+     "ads": 121,
+     "employers": 42,
+     "median": 70000.0,
+     "low": 57500.0,
+     "high": 100000.0,
+     "delta": -0.3265637746958465,
+     "p_adjusted": 4.830428998189631e-09
+    },
+    {
+     "city": "Columbus",
+     "ads": 55,
+     "employers": 22,
+     "median": 69000.0,
+     "low": 51000.0,
+     "high": 82160.0,
+     "delta": -0.3817367134710308,
+     "p_adjusted": 3.3849652360696014e-06
+    },
+    {
+     "city": "Las Vegas",
+     "ads": 92,
+     "employers": 20,
+     "median": 62970.0,
+     "low": 52000.0,
+     "high": 73500.0,
+     "delta": -0.37809711726516304,
+     "p_adjusted": 3.822042108829572e-09
+    },
+    {
+     "city": "Atlanta",
+     "ads": 116,
+     "employers": 38,
+     "median": 61880.0,
+     "low": 55000.0,
+     "high": 92500.0,
+     "delta": -0.36881910638573023,
+     "p_adjusted": 1.3054189841034527e-10
+    }
+   ],
+   "limits": [
+    "US ads with stated yearly or hourly pay in dollars only.",
+    "Cities differ in the kinds of jobs collected, so this is not the same job compared across cities.",
+    "These are ads we collected, not the whole job market."
+   ]
+  },
+  {
+   "id": "pay_remote",
+   "question": "Do remote jobs state different pay?",
+   "answer": "The middle pay of remote ads is $5,500 a year higher (95% range -$37,838 to $48,015). After allowing for job field and level, the difference is not clear (+7%, 95% range -1% to +16%).",
+   "method": "Mann-Whitney U with Cliff's delta, an interval that redraws whole employers, and a regression on log pay with field and level (errors grouped by employer).",
+   "n": 12258,
+   "stats": {
+    "mann_whitney_p": 0.29351954527653656,
+    "cliffs_delta": 0.023449948042951085,
+    "median_difference": 5500.0,
+    "difference_low": -37837.6625,
+    "difference_high": 48014.937499999985,
+    "adjusted_effect": 0.07481590942793194,
+    "adjusted_low": -0.005156420942544287,
+    "adjusted_high": 0.16121696262430601,
+    "adjusted_p": 0.06741224228389094,
+    "r_squared": 0.4594522897279607
+   },
+   "chart": {
+    "kind": "range",
+    "label": "work_mode",
+    "value": "median",
+    "low": "q1",
+    "high": "q3",
+    "unit": "USD a year"
+   },
+   "rows": [
+    {
+     "work_mode": "Says remote",
+     "ads": 710,
+     "employers": 110,
+     "q1": 55000.0,
+     "median": 100000.0,
+     "q3": 151156.375
+    },
+    {
+     "work_mode": "Does not say",
+     "ads": 11548,
+     "employers": 764,
+     "q1": 60320.0,
+     "median": 94500.0,
+     "q3": 145000.0
+    }
+   ],
+   "limits": [
+    "Remote is known only when the title or place says it, so some remote jobs sit in the other group.",
+    "A link between two things does not show that one causes the other.",
+    "These are ads we collected, not the whole job market."
+   ]
+  },
+  {
+   "id": "pay_skills",
+   "question": "Which skills go with higher stated pay, at the same level and in the same field?",
+   "answer": "Linked with higher pay: Machine Learning (+25%), Negotiation (+17%), Supply Chain (+13%), Agile (+11%). Linked with lower pay: Social Media (-27%), Customer Service (-25%), Excel (-16%), Microsoft Office (-16%).",
+   "method": "Regression of log pay on 27 skills, level and job field together, errors grouped by employer, Benjamini-Hochberg correction. Middle-value regression as a check.",
+   "n": 4563,
+   "stats": {
+    "r_squared": 0.5831032144979393,
+    "skills_tested": 27,
+    "clear_after_correction": 9,
+    "same_direction_in_median_model": 9
+   },
+   "chart": {
+    "kind": "effect",
+    "label": "skill",
+    "value": "effect",
+    "low": "low",
+    "high": "high",
+    "unit": "difference in pay"
+   },
+   "rows": [
+    {
+     "skill": "Machine Learning",
+     "ads": 162,
+     "employers": 73,
+     "effect": 0.25116642389965405,
+     "low": 0.11915809158698229,
+     "high": 0.3987455678170225,
+     "p_adjusted": 0.0011052305243788275,
+     "median_effect": 0.17398159696351057
+    },
+    {
+     "skill": "Negotiation",
+     "ads": 173,
+     "employers": 68,
+     "effect": 0.16729603491494568,
+     "low": 0.052791065943555995,
+     "high": 0.29425493548138365,
+     "p_adjusted": 0.0128004389330543,
+     "median_effect": 0.12487636614226563
+    },
+    {
+     "skill": "PowerPoint",
+     "ads": 142,
+     "employers": 35,
+     "effect": 0.13753314006338754,
+     "low": 0.0015948346777147932,
+     "high": 0.2919212439417557,
+     "p_adjusted": 0.10434645091539829,
+     "median_effect": 0.039952963902240284
+    },
+    {
+     "skill": "Supply Chain",
+     "ads": 213,
+     "employers": 87,
+     "effect": 0.13106984308423056,
+     "low": 0.04633575690840026,
+     "high": 0.22266584266849426,
+     "p_adjusted": 0.010449657254988289,
+     "median_effect": 0.10729450918366606
+    },
+    {
+     "skill": "Performance Management",
+     "ads": 100,
+     "employers": 51,
+     "effect": 0.12484648467283246,
+     "low": -0.1002324679457537,
+     "high": 0.4062294637283555,
+     "p_adjusted": 0.4073071511435791,
+     "median_effect": 0.1273316772415475
+    },
+    {
+     "skill": "Agile",
+     "ads": 282,
+     "employers": 63,
+     "effect": 0.11101258947086114,
+     "low": 0.036290994187156395,
+     "high": 0.19112197335164924,
+     "p_adjusted": 0.0128004389330543,
+     "median_effect": 0.1056912328886161
+    },
+    {
+     "skill": "Risk Management",
+     "ads": 117,
+     "employers": 70,
+     "effect": 0.08726952774985505,
+     "low": -0.02255247237248951,
+     "high": 0.2094306779237085,
+     "p_adjusted": 0.22236841972354102,
+     "median_effect": 0.038216245373709865
+    },
+    {
+     "skill": "AWS",
+     "ads": 146,
+     "employers": 53,
+     "effect": 0.08616073890019905,
+     "low": 0.010704217575598005,
+     "high": 0.1672506458497929,
+     "p_adjusted": 0.06604727468758131,
+     "median_effect": 0.052920889775208646
+    },
+    {
+     "skill": "Financial Reporting",
+     "ads": 102,
+     "employers": 49,
+     "effect": 0.0582498817097879,
+     "low": -0.02631300795764748,
+     "high": 0.1501568997956461,
+     "p_adjusted": 0.28555220203790954,
+     "median_effect": 0.06044981242722099
+    },
+    {
+     "skill": "Accounting",
+     "ads": 433,
+     "employers": 156,
+     "effect": 0.05804003454874647,
+     "low": -0.02182392984912023,
+     "high": 0.1444245559342319,
+     "p_adjusted": 0.26807275724219415,
+     "median_effect": 0.012094439321942825
+    },
+    {
+     "skill": "Python",
+     "ads": 168,
+     "employers": 74,
+     "effect": 0.052611010030196984,
+     "low": -0.025147979313671645,
+     "high": 0.13657243861148233,
+     "p_adjusted": 0.28555220203790954,
+     "median_effect": 0.08278943471913269
+    },
+    {
+     "skill": "DevOps",
+     "ads": 102,
+     "employers": 55,
+     "effect": 0.0508833584216341,
+     "low": -0.010773119868736775,
+     "high": 0.11638275828189452,
+     "p_adjusted": 0.2076104377918533,
+     "median_effect": 0.04749516044420702
+    },
+    {
+     "skill": "Azure",
+     "ads": 108,
+     "employers": 45,
+     "effect": 0.008597887325212054,
+     "low": -0.1012164257340962,
+     "high": 0.13182942751012425,
+     "p_adjusted": 0.9075429654560959,
+     "median_effect": -0.0419992106765593
+    },
+    {
+     "skill": "Business Development",
+     "ads": 322,
+     "employers": 143,
+     "effect": 0.0069818971736696845,
+     "low": -0.05443401731903343,
+     "high": 0.07238686649920478,
+     "p_adjusted": 0.9075429654560959,
+     "median_effect": -0.05213416467259837
+    },
+    {
+     "skill": "Procurement",
+     "ads": 193,
+     "employers": 89,
+     "effect": 0.0037868331085642876,
+     "low": -0.058241771464191225,
+     "high": 0.06990093188637199,
+     "p_adjusted": 0.9075429654560959,
+     "median_effect": -0.008332989017249243
+    },
+    {
+     "skill": "Cybersecurity",
+     "ads": 250,
+     "employers": 55,
+     "effect": -0.00597869934853522,
+     "low": -0.07435342669671165,
+     "high": 0.06744666338767463,
+     "p_adjusted": 0.9075429654560959,
+     "median_effect": 0.012569600628645011
+    },
+    {
+     "skill": "Project Management",
+     "ads": 371,
+     "employers": 136,
+     "effect": -0.011990113239678088,
+     "low": -0.0622404592971558,
+     "high": 0.04095292446133515,
+     "p_adjusted": 0.7637524246373144,
+     "median_effect": -0.03732309385145166
+    },
+    {
+     "skill": "Networking",
+     "ads": 178,
+     "employers": 73,
+     "effect": -0.024684634548682596,
+     "low": -0.11465223915833514,
+     "high": 0.07442533223456825,
+     "p_adjusted": 0.7519884097407582,
+     "median_effect": -0.014537070052196982
+    },
+    {
+     "skill": "CRM",
+     "ads": 251,
+     "employers": 83,
+     "effect": -0.038732368293966445,
+     "low": -0.13762620183744026,
+     "high": 0.0715022438466335,
+     "p_adjusted": 0.611676030453655,
+     "median_effect": -0.029215365206475965
+    },
+    {
+     "skill": "Payroll",
+     "ads": 180,
+     "employers": 62,
+     "effect": -0.04522768236157369,
+     "low": -0.12326095165184729,
+     "high": 0.039750858874327166,
+     "p_adjusted": 0.4073071511435791,
+     "median_effect": -0.06254225661295354
+    },
+    {
+     "skill": "Salesforce",
+     "ads": 169,
+     "employers": 64,
+     "effect": -0.1082835244648944,
+     "low": -0.2049374468901165,
+     "high": 0.00012039257853698559,
+     "p_adjusted": 0.10434645091539829,
+     "median_effect": -0.047988214656206
+    },
+    {
+     "skill": "Data Analysis",
+     "ads": 103,
+     "employers": 49,
+     "effect": -0.10896634142305706,
+     "low": -0.20322721197827934,
+     "high": -0.0035540964090146295,
+     "p_adjusted": 0.10434645091539829,
+     "median_effect": -0.0553421691964503
+    },
+    {
+     "skill": "Customer Support",
+     "ads": 101,
+     "employers": 35,
+     "effect": -0.1096598006430636,
+     "low": -0.17969052584255546,
+     "high": -0.0336504751390902,
+     "p_adjusted": 0.018408296902626863,
+     "median_effect": -0.14594742912346448
+    },
+    {
+     "skill": "Microsoft Office",
+     "ads": 244,
+     "employers": 53,
+     "effect": -0.1553143516831857,
+     "low": -0.26131847427647614,
+     "high": -0.03409816053874649,
+     "p_adjusted": 0.040871012223657056,
+     "median_effect": -0.14643737300754286
+    },
+    {
+     "skill": "Excel",
+     "ads": 361,
+     "employers": 85,
+     "effect": -0.16201600231637925,
+     "low": -0.24413084182586178,
+     "high": -0.07098050928538527,
+     "p_adjusted": 0.0070353510984382545,
+     "median_effect": -0.09279513421560263
+    },
+    {
+     "skill": "Customer Service",
+     "ads": 1078,
+     "employers": 127,
+     "effect": -0.254834998506822,
+     "low": -0.3172256175557763,
+     "high": -0.18674324384792165,
+     "p_adjusted": 1.1617287668954662e-09,
+     "median_effect": -0.261653773404816
+    },
+    {
+     "skill": "Social Media",
+     "ads": 130,
+     "employers": 60,
+     "effect": -0.2728692991568691,
+     "low": -0.3998925052145405,
+     "high": -0.11895941859942687,
+     "p_adjusted": 0.007711884284051857,
+     "median_effect": -0.21891409421149866
+    }
+   ],
+   "limits": [
+    "Skills are found by keyword in the ad.",
+    "Years of experience are not known, so level from the title stands in for it.",
+    "A link between two things does not show that one causes the other.",
+    "These are ads we collected, not the whole job market."
+   ]
+  },
+  {
+   "id": "field_and_level",
+   "question": "Do job fields ask for different levels?",
+   "answer": "Yes. 52% of marketing, design and media titles are senior, manager or director level, against 5% in education.",
+   "method": "Chi-square test of field against level, with Cramer's V for the size of the link.",
+   "n": 1026652,
+   "stats": {
+    "chi_square": 236297.70269347506,
+    "p": 0.0,
+    "cramers_v": 0.21455227245336422
+   },
+   "chart": {
+    "kind": "share",
+    "label": "job_field",
+    "value": "senior_or_above",
+    "unit": "share of ads"
+   },
+   "rows": [
+    {
+     "job_field": "Marketing, design and media",
+     "ads": 53247,
+     "senior_or_above": 0.519127838188067,
+     "Director or executive": 0.10163952898754859,
+     "Entry level": 0.011024095254192725,
+     "Intern or trainee": 0.06325238980599845,
+     "Manager or lead": 0.29115255319548516,
+     "Not stated": 0.4065956767517419,
+     "Senior": 0.12633575600503313
+    },
+    {
+     "job_field": "Data and AI",
+     "ads": 50957,
+     "senior_or_above": 0.5110975920874463,
+     "Director or executive": 0.05532115312910885,
+     "Entry level": 0.009694448260297897,
+     "Intern or trainee": 0.045136095139038795,
+     "Manager or lead": 0.18753066310811076,
+     "Not stated": 0.434071864513217,
+     "Senior": 0.2682457758502267
+    },
+    {
+     "job_field": "Cybersecurity",
+     "ads": 9794,
+     "senior_or_above": 0.4929548703287727,
+     "Director or executive": 0.06350827036961405,
+     "Entry level": 0.008066162956912395,
+     "Intern or trainee": 0.029405758627731263,
+     "Manager or lead": 0.13089646722483153,
+     "Not stated": 0.46957320808658365,
+     "Senior": 0.2985501327343271
+    },
+    {
+     "job_field": "Sales",
+     "ads": 88197,
+     "senior_or_above": 0.4410127328593943,
+     "Director or executive": 0.08257650486978015,
+     "Entry level": 0.006950349785140084,
+     "Intern or trainee": 0.02318672970735966,
+     "Manager or lead": 0.3101919566425162,
+     "Not stated": 0.528850187648106,
+     "Senior": 0.048244271347097974
+    },
+    {
+     "job_field": "Software and IT",
+     "ads": 90548,
+     "senior_or_above": 0.43762424349516277,
+     "Director or executive": 0.01929363431550117,
+     "Entry level": 0.016013606043203604,
+     "Intern or trainee": 0.027046428413659052,
+     "Manager or lead": 0.10400008835092989,
+     "Not stated": 0.5193157220479746,
+     "Senior": 0.3143305208287317
+    },
+    {
+     "job_field": "Finance and insurance",
+     "ads": 67883,
+     "senior_or_above": 0.42296303934711194,
+     "Director or executive": 0.10195483405270833,
+     "Entry level": 0.01352326797578186,
+     "Intern or trainee": 0.044517773227464905,
+     "Manager or lead": 0.19406920731258195,
+     "Not stated": 0.5189959194496413,
+     "Senior": 0.12693899798182168
+    },
+    {
+     "job_field": "Legal and compliance",
+     "ads": 19605,
+     "senior_or_above": 0.3978576893649579,
+     "Director or executive": 0.10844172404998725,
+     "Entry level": 0.01106860494771742,
+     "Intern or trainee": 0.031318541188472326,
+     "Manager or lead": 0.14991073705687324,
+     "Not stated": 0.5597551644988523,
+     "Senior": 0.1395052282580974
+    },
+    {
+     "job_field": "Human resources",
+     "ads": 22617,
+     "senior_or_above": 0.3778573639297873,
+     "Director or executive": 0.06459742671441836,
+     "Entry level": 0.011539992041384799,
+     "Intern or trainee": 0.054074368837600036,
+     "Manager or lead": 0.16982800548260157,
+     "Not stated": 0.5565282751912278,
+     "Senior": 0.1434319317327674
+    },
+    {
+     "job_field": "Customer service",
+     "ads": 26185,
+     "senior_or_above": 0.32698109604735537,
+     "Director or executive": 0.036853160206224936,
+     "Entry level": 0.00569028069505442,
+     "Intern or trainee": 0.018063776971548595,
+     "Manager or lead": 0.2580485010502196,
+     "Not stated": 0.6492648462860416,
+     "Senior": 0.03207943479091083
+    },
+    {
+     "job_field": "Engineering",
+     "ads": 113384,
+     "senior_or_above": 0.3186252028504904,
+     "Director or executive": 0.02734953785366542,
+     "Entry level": 0.01699534325830805,
+     "Intern or trainee": 0.04169900515063854,
+     "Manager or lead": 0.09798560643477033,
+     "Not stated": 0.622680448740563,
+     "Senior": 0.1932900585620546
+    },
+    {
+     "job_field": "Science, research and farming",
+     "ads": 15069,
+     "senior_or_above": 0.3095759506271153,
+     "Director or executive": 0.07213484637334926,
+     "Entry level": 0.019842059857986594,
+     "Intern or trainee": 0.054615435662618624,
+     "Manager or lead": 0.10856725728316412,
+     "Not stated": 0.6159665538522795,
+     "Senior": 0.1288738469706019
+    },
+    {
+     "job_field": "Transport and logistics",
+     "ads": 37632,
+     "senior_or_above": 0.28475765306122447,
+     "Director or executive": 0.04187925170068027,
+     "Entry level": 0.004916028911564626,
+     "Intern or trainee": 0.03438562925170068,
+     "Manager or lead": 0.1991921768707483,
+     "Not stated": 0.6759406887755102,
+     "Senior": 0.04368622448979592
+    },
+    {
+     "job_field": "Retail",
+     "ads": 29652,
+     "senior_or_above": 0.27009982463240256,
+     "Director or executive": 0.01520976662619722,
+     "Entry level": 0.0025630648860110617,
+     "Intern or trainee": 0.01827869958181573,
+     "Manager or lead": 0.24065830298124916,
+     "Not stated": 0.7090584108997706,
+     "Senior": 0.014231755024956157
+    },
+    {
+     "job_field": "Healthcare",
+     "ads": 121833,
+     "senior_or_above": 0.2566956407541471,
+     "Director or executive": 0.15279932366436022,
+     "Entry level": 0.007994549916689239,
+     "Intern or trainee": 0.007584152077023467,
+     "Manager or lead": 0.07374849178793923,
+     "Not stated": 0.7277256572521402,
+     "Senior": 0.030147825301847613
+    },
+    {
+     "job_field": "Social care, community and sport",
+     "ads": 17614,
+     "senior_or_above": 0.22760304303395026,
+     "Director or executive": 0.04541841716816169,
+     "Entry level": 0.005166344952878392,
+     "Intern or trainee": 0.014704212558192348,
+     "Manager or lead": 0.16197343022595662,
+     "Not stated": 0.752526399454979,
+     "Senior": 0.020211195639831953
+    },
+    {
+     "job_field": "Security and public safety",
+     "ads": 13552,
+     "senior_or_above": 0.22077922077922077,
+     "Director or executive": 0.05032467532467533,
+     "Entry level": 0.003394332939787485,
+     "Intern or trainee": 0.025531286894923257,
+     "Manager or lead": 0.12905844155844157,
+     "Not stated": 0.7502951593860685,
+     "Senior": 0.041396103896103896
+    },
+    {
+     "job_field": "Hospitality and food",
+     "ads": 20815,
+     "senior_or_above": 0.14700936824405478,
+     "Director or executive": 0.016526543358155177,
+     "Entry level": 0.007542637521018496,
+     "Intern or trainee": 0.01647850108095124,
+     "Manager or lead": 0.11823204419889503,
+     "Not stated": 0.8289694931539755,
+     "Senior": 0.012250780687004564
+    },
+    {
+     "job_field": "Trades, production and maintenance",
+     "ads": 96084,
+     "senior_or_above": 0.13211356729528329,
+     "Director or executive": 0.014705882352941176,
+     "Entry level": 0.00903376212480746,
+     "Intern or trainee": 0.020544523541900835,
+     "Manager or lead": 0.09529161983264643,
+     "Not stated": 0.8383081470380084,
+     "Senior": 0.022116065109695684
+    },
+    {
+     "job_field": "Administration and public office",
+     "ads": 65790,
+     "senior_or_above": 0.0836905304757562,
+     "Director or executive": 0.0021431828545371637,
+     "Entry level": 0.01181030551755586,
+     "Intern or trainee": 0.016248670010639916,
+     "Manager or lead": 0.05075239398084815,
+     "Not stated": 0.888250493996048,
+     "Senior": 0.030794953640370878
+    },
+    {
+     "job_field": "Education",
+     "ads": 66194,
+     "senior_or_above": 0.054566879173338974,
+     "Director or executive": 0.009079372752817476,
+     "Entry level": 0.008263588844910415,
+     "Intern or trainee": 0.0065715925914735475,
+     "Manager or lead": 0.018702601444239658,
+     "Not stated": 0.930597939390277,
+     "Senior": 0.02678490497628184
+    }
+   ],
+   "limits": [
+    "Management and consulting is left out, because that field is recognised by the word manager itself.",
+    "No source states the industry, so job field from the title is used instead.",
+    "Most titles do not say a level; those count as 'not stated'.",
+    "With this many ads any difference passes the test, so read the size and not the p-value.",
+    "These are ads we collected, not the whole job market."
+   ]
+  },
+  {
+   "id": "ai_over_time",
+   "question": "Are AI jobs a growing share of ads?",
+   "answer": "Our data cannot settle this. Among ads we could still see, the share with AI in the title was 3.4% for January, 4.5% at its highest (May) and 2.1% for November. Most older ads are already gone, so this line mixes hiring with how long ads stay online.",
+   "method": "Logistic regression on month and country for 20 countries with ads in all 11 months, errors grouped by country. December is left out because it is not over.",
+   "n": 798677,
+   "stats": {
+    "odds_ratio_per_month": 0.9096850246200052,
+    "low": 0.8813608577262073,
+    "high": 0.9389194411841791,
+    "p": 4.485642692315379e-09,
+    "countries": 20
+   },
+   "chart": {
+    "kind": "line",
+    "label": "month",
+    "value": "share",
+    "low": "low",
+    "high": "high",
+    "unit": "share of ads"
+   },
+   "rows": [
+    {
+     "month": "2026-01-01",
+     "ads": 11436,
+     "ai": 384,
+     "share": 0.033578174186778595,
+     "low": 0.030430049530024435,
+     "high": 0.03703954448480918
+    },
+    {
+     "month": "2026-02-01",
+     "ads": 14327,
+     "ai": 528,
+     "share": 0.03685349340406226,
+     "low": 0.033890552761596325,
+     "high": 0.04006473185069397
+    },
+    {
+     "month": "2026-03-01",
+     "ads": 23034,
+     "ai": 889,
+     "share": 0.038595120257011374,
+     "low": 0.036183462596316586,
+     "high": 0.041160652389702006
+    },
+    {
+     "month": "2026-04-01",
+     "ads": 29385,
+     "ai": 1306,
+     "share": 0.044444444444444446,
+     "low": 0.042147139248460266,
+     "high": 0.04686084231780806
+    },
+    {
+     "month": "2026-05-01",
+     "ads": 27240,
+     "ai": 1214,
+     "share": 0.044566813509544785,
+     "low": 0.04217988607021812,
+     "high": 0.047082175687718775
+    },
+    {
+     "month": "2026-06-01",
+     "ads": 32282,
+     "ai": 1301,
+     "share": 0.04030109658633294,
+     "low": 0.03820989476904075,
+     "high": 0.042501690900620094
+    },
+    {
+     "month": "2026-07-01",
+     "ads": 38565,
+     "ai": 1462,
+     "share": 0.03791002204071049,
+     "low": 0.036049526781645455,
+     "high": 0.03986256567637411
+    },
+    {
+     "month": "2026-08-01",
+     "ads": 43717,
+     "ai": 1497,
+     "share": 0.034242971841617675,
+     "low": 0.032578799671670475,
+     "high": 0.035988989940619304
+    },
+    {
+     "month": "2026-09-01",
+     "ads": 106794,
+     "ai": 2995,
+     "share": 0.028044646702998294,
+     "low": 0.027071295230401846,
+     "high": 0.02905195011750914
+    },
+    {
+     "month": "2026-10-01",
+     "ads": 188409,
+     "ai": 4354,
+     "share": 0.023109299449601665,
+     "low": 0.022440516352303645,
+     "high": 0.023797528737233127
+    },
+    {
+     "month": "2026-11-01",
+     "ads": 283488,
+     "ai": 5889,
+     "share": 0.020773366068405012,
+     "low": 0.020254803293775273,
+     "high": 0.021304916372909013
+    }
+   ],
+   "limits": [
+    "Older ads are mostly the ones that stayed online. If AI jobs stay open longer or shorter than others, that alone can move this line.",
+    "This cannot show growth in hiring.",
+    "These are ads we collected, not the whole job market."
+   ]
+  },
+  {
+   "id": "skill_pairs",
+   "question": "Which skills are asked for together?",
+   "answer": "The most common pair is Python with SQL in data and AI (8,565 ads). In software and IT it is AWS with Azure (8,131 ads, 2.4 times more often than chance).",
+   "method": "Count of ads that contain both skills. Lift compares it with the count expected if the skills were unrelated. Pairs in under 100 ads are left out.",
+   "n": 484913,
+   "stats": {
+    "pairs": 8438
+   },
+   "chart": {
+    "kind": "pairs",
+    "label": "skill_a",
+    "value": "together",
+    "unit": "ads"
+   },
+   "rows": [
+    {
+     "job_field": "Data and AI",
+     "skill_a": "Python",
+     "skill_b": "SQL",
+     "together": 8565,
+     "ads_a": 17622,
+     "ads_b": 11183,
+     "base_ads": 34640,
+     "lift": 1.51
+    },
+    {
+     "job_field": "Finance and insurance",
+     "skill_a": "Accounting",
+     "skill_b": "Excel",
+     "together": 8265,
+     "ads_a": 19296,
+     "ads_b": 12158,
+     "base_ads": 38146,
+     "lift": 1.34
+    },
+    {
+     "job_field": "Software and IT",
+     "skill_a": "AWS",
+     "skill_b": "Azure",
+     "together": 8131,
+     "ads_a": 17707,
+     "ads_b": 11554,
+     "base_ads": 60803,
+     "lift": 2.42
+    },
+    {
+     "job_field": "Software and IT",
+     "skill_a": "AWS",
+     "skill_b": "Python",
+     "together": 8032,
+     "ads_a": 17707,
+     "ads_b": 19711,
+     "base_ads": 60803,
+     "lift": 1.4
+    },
+    {
+     "job_field": "Software and IT",
+     "skill_a": "AWS",
+     "skill_b": "CI/CD",
+     "together": 7965,
+     "ads_a": 17707,
+     "ads_b": 15874,
+     "base_ads": 60803,
+     "lift": 1.72
+    },
+    {
+     "job_field": "Software and IT",
+     "skill_a": "AWS",
+     "skill_b": "Kubernetes",
+     "together": 7801,
+     "ads_a": 17707,
+     "ads_b": 12505,
+     "base_ads": 60803,
+     "lift": 2.14
+    },
+    {
+     "job_field": "Data and AI",
+     "skill_a": "Machine Learning",
+     "skill_b": "Python",
+     "together": 7016,
+     "ads_a": 10429,
+     "ads_b": 17622,
+     "base_ads": 34640,
+     "lift": 1.32
+    },
+    {
+     "job_field": "Sales",
+     "skill_a": "CRM",
+     "skill_b": "Salesforce",
+     "together": 6812,
+     "ads_a": 16950,
+     "ads_b": 12349,
+     "base_ads": 50055,
+     "lift": 1.63
+    },
+    {
+     "job_field": "Software and IT",
+     "skill_a": "CI/CD",
+     "skill_b": "Python",
+     "together": 6742,
+     "ads_a": 15874,
+     "ads_b": 19711,
+     "base_ads": 60803,
+     "lift": 1.31
+    },
+    {
+     "job_field": "Finance and insurance",
+     "skill_a": "Accounting",
+     "skill_b": "Financial Reporting",
+     "together": 5643,
+     "ads_a": 19296,
+     "ads_b": 6263,
+     "base_ads": 38146,
+     "lift": 1.78
+    },
+    {
+     "job_field": "Sales",
+     "skill_a": "Business Development",
+     "skill_b": "CRM",
+     "together": 5518,
+     "ads_a": 14781,
+     "ads_b": 16950,
+     "base_ads": 50055,
+     "lift": 1.1
+    },
+    {
+     "job_field": "Data and AI",
+     "skill_a": "AWS",
+     "skill_b": "Python",
+     "together": 5430,
+     "ads_a": 7937,
+     "ads_b": 17622,
+     "base_ads": 34640,
+     "lift": 1.34
+    },
+    {
+     "job_field": "Data and AI",
+     "skill_a": "LLM",
+     "skill_b": "Python",
+     "together": 4980,
+     "ads_a": 8220,
+     "ads_b": 17622,
+     "base_ads": 34640,
+     "lift": 1.19
+    },
+    {
+     "job_field": "Sales",
+     "skill_a": "CRM",
+     "skill_b": "Negotiation",
+     "together": 4496,
+     "ads_a": 16950,
+     "ads_b": 11126,
+     "base_ads": 50055,
+     "lift": 1.19
+    },
+    {
+     "job_field": "Finance and insurance",
+     "skill_a": "Accounting",
+     "skill_b": "ERP",
+     "together": 4111,
+     "ads_a": 19296,
+     "ads_b": 4597,
+     "base_ads": 38146,
+     "lift": 1.77
+    },
+    {
+     "job_field": "Data and AI",
+     "skill_a": "AWS",
+     "skill_b": "Azure",
+     "together": 4012,
+     "ads_a": 7937,
+     "ads_b": 5995,
+     "base_ads": 34640,
+     "lift": 2.92
+    },
+    {
+     "job_field": "Sales",
+     "skill_a": "Business Development",
+     "skill_b": "Negotiation",
+     "together": 3970,
+     "ads_a": 14781,
+     "ads_b": 11126,
+     "base_ads": 50055,
+     "lift": 1.21
+    },
+    {
+     "job_field": "Management and consulting",
+     "skill_a": "Excel",
+     "skill_b": "PowerPoint",
+     "together": 3811,
+     "ads_a": 9208,
+     "ads_b": 4111,
+     "base_ads": 55930,
+     "lift": 5.63
+    },
+    {
+     "job_field": "Sales",
+     "skill_a": "Business Development",
+     "skill_b": "Salesforce",
+     "together": 3635,
+     "ads_a": 14781,
+     "ads_b": 12349,
+     "base_ads": 50055,
+     "lift": 1.0
+    },
+    {
+     "job_field": "Transport and logistics",
+     "skill_a": "Procurement",
+     "skill_b": "Supply Chain",
+     "together": 3634,
+     "ads_a": 5149,
+     "ads_b": 7162,
+     "base_ads": 16297,
+     "lift": 1.61
+    },
+    {
+     "job_field": "Engineering",
+     "skill_a": "C++",
+     "skill_b": "Python",
+     "together": 3355,
+     "ads_a": 4474,
+     "ads_b": 15140,
+     "base_ads": 56524,
+     "lift": 2.8
+    },
+    {
+     "job_field": "Engineering",
+     "skill_a": "AWS",
+     "skill_b": "Azure",
+     "together": 3330,
+     "ads_a": 6385,
+     "ads_b": 4718,
+     "base_ads": 56524,
+     "lift": 6.25
+    },
+    {
+     "job_field": "Engineering",
+     "skill_a": "Linux",
+     "skill_b": "Python",
+     "together": 3136,
+     "ads_a": 5179,
+     "ads_b": 15140,
+     "base_ads": 56524,
+     "lift": 2.26
+    },
+    {
+     "job_field": "Engineering",
+     "skill_a": "AWS",
+     "skill_b": "Python",
+     "together": 3053,
+     "ads_a": 6385,
+     "ads_b": 15140,
+     "base_ads": 56524,
+     "lift": 1.79
+    },
+    {
+     "job_field": "Engineering",
+     "skill_a": "Networking",
+     "skill_b": "Python",
+     "together": 3046,
+     "ads_a": 8074,
+     "ads_b": 15140,
+     "base_ads": 56524,
+     "lift": 1.41
+    },
+    {
+     "job_field": "Finance and insurance",
+     "skill_a": "Excel",
+     "skill_b": "Financial Reporting",
+     "together": 3002,
+     "ads_a": 12158,
+     "ads_b": 6263,
+     "base_ads": 38146,
+     "lift": 1.5
+    },
+    {
+     "job_field": "Finance and insurance",
+     "skill_a": "Excel",
+     "skill_b": "PowerPoint",
+     "together": 2779,
+     "ads_a": 12158,
+     "ads_b": 2883,
+     "base_ads": 38146,
+     "lift": 3.02
+    },
+    {
+     "job_field": "Management and consulting",
+     "skill_a": "Excel",
+     "skill_b": "Project Management",
+     "together": 2629,
+     "ads_a": 9208,
+     "ads_b": 14299,
+     "base_ads": 55930,
+     "lift": 1.12
+    },
+    {
+     "job_field": "Healthcare",
+     "skill_a": "Excel",
+     "skill_b": "PowerPoint",
+     "together": 2272,
+     "ads_a": 4461,
+     "ads_b": 2393,
+     "base_ads": 25941,
+     "lift": 5.52
+    },
+    {
+     "job_field": "Transport and logistics",
+     "skill_a": "Excel",
+     "skill_b": "Supply Chain",
+     "together": 2262,
+     "ads_a": 3849,
+     "ads_b": 7162,
+     "base_ads": 16297,
+     "lift": 1.34
+    },
+    {
+     "job_field": "Management and consulting",
+     "skill_a": "Agile",
+     "skill_b": "Project Management",
+     "together": 2250,
+     "ads_a": 6524,
+     "ads_b": 14299,
+     "base_ads": 55930,
+     "lift": 1.35
+    },
+    {
+     "job_field": "Administration and public office",
+     "skill_a": "Excel",
+     "skill_b": "PowerPoint",
+     "together": 2205,
+     "ads_a": 4713,
+     "ads_b": 2297,
+     "base_ads": 13587,
+     "lift": 2.77
+    },
+    {
+     "job_field": "Management and consulting",
+     "skill_a": "Project Management",
+     "skill_b": "Risk Management",
+     "together": 2169,
+     "ads_a": 14299,
+     "ads_b": 6052,
+     "base_ads": 55930,
+     "lift": 1.4
+    },
+    {
+     "job_field": "Management and consulting",
+     "skill_a": "Excel",
+     "skill_b": "Microsoft Office",
+     "together": 2152,
+     "ads_a": 9208,
+     "ads_b": 4370,
+     "base_ads": 55930,
+     "lift": 2.99
+    },
+    {
+     "job_field": "Transport and logistics",
+     "skill_a": "ERP",
+     "skill_b": "Supply Chain",
+     "together": 2130,
+     "ads_a": 2986,
+     "ads_b": 7162,
+     "base_ads": 16297,
+     "lift": 1.62
+    },
+    {
+     "job_field": "Transport and logistics",
+     "skill_a": "Negotiation",
+     "skill_b": "Procurement",
+     "together": 1811,
+     "ads_a": 2305,
+     "ads_b": 5149,
+     "base_ads": 16297,
+     "lift": 2.49
+    },
+    {
+     "job_field": "Administration and public office",
+     "skill_a": "Excel",
+     "skill_b": "Microsoft Office",
+     "together": 1696,
+     "ads_a": 4713,
+     "ads_b": 3354,
+     "base_ads": 13587,
+     "lift": 1.46
+    },
+    {
+     "job_field": "Marketing, design and media",
+     "skill_a": "Illustrator",
+     "skill_b": "Photoshop",
+     "together": 1619,
+     "ads_a": 1736,
+     "ads_b": 2366,
+     "base_ads": 29804,
+     "lift": 11.75
+    },
+    {
+     "job_field": "Transport and logistics",
+     "skill_a": "Excel",
+     "skill_b": "Procurement",
+     "together": 1616,
+     "ads_a": 3849,
+     "ads_b": 5149,
+     "base_ads": 16297,
+     "lift": 1.33
+    },
+    {
+     "job_field": "Human resources",
+     "skill_a": "HRIS",
+     "skill_b": "Payroll",
+     "together": 1512,
+     "ads_a": 2555,
+     "ads_b": 3711,
+     "base_ads": 11890,
+     "lift": 1.9
+    },
+    {
+     "job_field": "Marketing, design and media",
+     "skill_a": "Digital Marketing",
+     "skill_b": "Social Media",
+     "together": 1478,
+     "ads_a": 3785,
+     "ads_b": 6743,
+     "base_ads": 29804,
+     "lift": 1.73
+    },
+    {
+     "job_field": "Marketing, design and media",
+     "skill_a": "Excel",
+     "skill_b": "PowerPoint",
+     "together": 1478,
+     "ads_a": 3072,
+     "ads_b": 1962,
+     "base_ads": 29804,
+     "lift": 7.31
+    },
+    {
+     "job_field": "Healthcare",
+     "skill_a": "Excel",
+     "skill_b": "Microsoft Office",
+     "together": 1382,
+     "ads_a": 4461,
+     "ads_b": 4191,
+     "base_ads": 25941,
+     "lift": 1.92
+    },
+    {
+     "job_field": "Cybersecurity",
+     "skill_a": "AWS",
+     "skill_b": "Azure",
+     "together": 1338,
+     "ads_a": 2403,
+     "ads_b": 1686,
+     "base_ads": 6897,
+     "lift": 2.28
+    },
+    {
+     "job_field": "Human resources",
+     "skill_a": "Excel",
+     "skill_b": "Payroll",
+     "together": 1311,
+     "ads_a": 2667,
+     "ads_b": 3711,
+     "base_ads": 11890,
+     "lift": 1.57
+    },
+    {
+     "job_field": "Cybersecurity",
+     "skill_a": "AWS",
+     "skill_b": "Python",
+     "together": 1287,
+     "ads_a": 2403,
+     "ads_b": 2452,
+     "base_ads": 6897,
+     "lift": 1.51
+    },
+    {
+     "job_field": "Healthcare",
+     "skill_a": "Customer Service",
+     "skill_b": "Microsoft Office",
+     "together": 1261,
+     "ads_a": 9171,
+     "ads_b": 4191,
+     "base_ads": 25941,
+     "lift": 0.85
+    },
+    {
+     "job_field": "Marketing, design and media",
+     "skill_a": "Project Management",
+     "skill_b": "Social Media",
+     "together": 1244,
+     "ads_a": 5136,
+     "ads_b": 6743,
+     "base_ads": 29804,
+     "lift": 1.07
+    },
+    {
+     "job_field": "Marketing, design and media",
+     "skill_a": "CRM",
+     "skill_b": "Salesforce",
+     "together": 1232,
+     "ads_a": 4188,
+     "ads_b": 2578,
+     "base_ads": 29804,
+     "lift": 3.4
+    },
+    {
+     "job_field": "Customer service",
+     "skill_a": "Customer Service",
+     "skill_b": "Excel",
+     "together": 1225,
+     "ads_a": 8793,
+     "ads_b": 2199,
+     "base_ads": 16000,
+     "lift": 1.01
+    },
+    {
+     "job_field": "Trades, production and maintenance",
+     "skill_a": "Excel",
+     "skill_b": "Microsoft Office",
+     "together": 1207,
+     "ads_a": 3653,
+     "ads_b": 3534,
+     "base_ads": 19993,
+     "lift": 1.87
+    },
+    {
+     "job_field": "Trades, production and maintenance",
+     "skill_a": "Excel",
+     "skill_b": "PowerPoint",
+     "together": 1149,
+     "ads_a": 3653,
+     "ads_b": 1196,
+     "base_ads": 19993,
+     "lift": 5.26
+    },
+    {
+     "job_field": "Customer service",
+     "skill_a": "Customer Service",
+     "skill_b": "Customer Support",
+     "together": 1142,
+     "ads_a": 8793,
+     "ads_b": 2515,
+     "base_ads": 16000,
+     "lift": 0.83
+    },
+    {
+     "job_field": "Cybersecurity",
+     "skill_a": "AWS",
+     "skill_b": "GCP",
+     "together": 1139,
+     "ads_a": 2403,
+     "ads_b": 1256,
+     "base_ads": 6897,
+     "lift": 2.6
+    },
+    {
+     "job_field": "Healthcare",
+     "skill_a": "Customer Service",
+     "skill_b": "Excel",
+     "together": 1037,
+     "ads_a": 9171,
+     "ads_b": 4461,
+     "base_ads": 25941,
+     "lift": 0.66
+    },
+    {
+     "job_field": "Administration and public office",
+     "skill_a": "Customer Service",
+     "skill_b": "Excel",
+     "together": 1020,
+     "ads_a": 4229,
+     "ads_b": 4713,
+     "base_ads": 13587,
+     "lift": 0.7
+    },
+    {
+     "job_field": "Cybersecurity",
+     "skill_a": "Cybersecurity",
+     "skill_b": "Python",
+     "together": 1009,
+     "ads_a": 3395,
+     "ads_b": 2452,
+     "base_ads": 6897,
+     "lift": 0.84
+    },
+    {
+     "job_field": "Customer service",
+     "skill_a": "CRM",
+     "skill_b": "Salesforce",
+     "together": 1000,
+     "ads_a": 2525,
+     "ads_b": 2000,
+     "base_ads": 16000,
+     "lift": 3.17
+    },
+    {
+     "job_field": "Customer service",
+     "skill_a": "Customer Service",
+     "skill_b": "Microsoft Office",
+     "together": 989,
+     "ads_a": 8793,
+     "ads_b": 1513,
+     "base_ads": 16000,
+     "lift": 1.19
+    },
+    {
+     "job_field": "Administration and public office",
+     "skill_a": "Microsoft Office",
+     "skill_b": "PowerPoint",
+     "together": 983,
+     "ads_a": 3354,
+     "ads_b": 2297,
+     "base_ads": 13587,
+     "lift": 1.73
+    },
+    {
+     "job_field": "Cybersecurity",
+     "skill_a": "AWS",
+     "skill_b": "Cybersecurity",
+     "together": 974,
+     "ads_a": 2403,
+     "ads_b": 3395,
+     "base_ads": 6897,
+     "lift": 0.82
+    },
+    {
+     "job_field": "Retail",
+     "skill_a": "Customer Service",
+     "skill_b": "Inventory Management",
+     "together": 959,
+     "ads_a": 10919,
+     "ads_b": 1555,
+     "base_ads": 14394,
+     "lift": 0.81
+    },
+    {
+     "job_field": "Administration and public office",
+     "skill_a": "Customer Service",
+     "skill_b": "Microsoft Office",
+     "together": 936,
+     "ads_a": 4229,
+     "ads_b": 3354,
+     "base_ads": 13587,
+     "lift": 0.9
+    },
+    {
+     "job_field": "Customer service",
+     "skill_a": "CRM",
+     "skill_b": "Customer Service",
+     "together": 915,
+     "ads_a": 2525,
+     "ads_b": 8793,
+     "base_ads": 16000,
+     "lift": 0.66
+    },
+    {
+     "job_field": "Human resources",
+     "skill_a": "Excel",
+     "skill_b": "PowerPoint",
+     "together": 909,
+     "ads_a": 2667,
+     "ads_b": 951,
+     "base_ads": 11890,
+     "lift": 4.26
+    },
+    {
+     "job_field": "Human resources",
+     "skill_a": "Accounting",
+     "skill_b": "Payroll",
+     "together": 836,
+     "ads_a": 1094,
+     "ads_b": 3711,
+     "base_ads": 11890,
+     "lift": 2.45
+    },
+    {
+     "job_field": "Healthcare",
+     "skill_a": "Microsoft Office",
+     "skill_b": "PowerPoint",
+     "together": 831,
+     "ads_a": 4191,
+     "ads_b": 2393,
+     "base_ads": 25941,
+     "lift": 2.15
+    },
+    {
+     "job_field": "Human resources",
+     "skill_a": "Excel",
+     "skill_b": "HRIS",
+     "together": 806,
+     "ads_a": 2667,
+     "ads_b": 2555,
+     "base_ads": 11890,
+     "lift": 1.41
+    },
+    {
+     "job_field": "Science, research and farming",
+     "skill_a": "Machine Learning",
+     "skill_b": "Python",
+     "together": 648,
+     "ads_a": 1050,
+     "ads_b": 1447,
+     "base_ads": 5695,
+     "lift": 2.43
+    },
+    {
+     "job_field": "Trades, production and maintenance",
+     "skill_a": "Customer Service",
+     "skill_b": "Microsoft Office",
+     "together": 623,
+     "ads_a": 6024,
+     "ads_b": 3534,
+     "base_ads": 19993,
+     "lift": 0.59
+    },
+    {
+     "job_field": "Trades, production and maintenance",
+     "skill_a": "Procurement",
+     "skill_b": "Project Management",
+     "together": 606,
+     "ads_a": 1770,
+     "ads_b": 2474,
+     "base_ads": 19993,
+     "lift": 2.77
+    },
+    {
+     "job_field": "Legal and compliance",
+     "skill_a": "Excel",
+     "skill_b": "PowerPoint",
+     "together": 578,
+     "ads_a": 1446,
+     "ads_b": 653,
+     "base_ads": 9524,
+     "lift": 5.83
+    },
+    {
+     "job_field": "Trades, production and maintenance",
+     "skill_a": "Microsoft Office",
+     "skill_b": "PowerPoint",
+     "together": 555,
+     "ads_a": 3534,
+     "ads_b": 1196,
+     "base_ads": 19993,
+     "lift": 2.63
+    },
+    {
+     "job_field": "Retail",
+     "skill_a": "Customer Service",
+     "skill_b": "Payroll",
+     "together": 519,
+     "ads_a": 10919,
+     "ads_b": 720,
+     "base_ads": 14394,
+     "lift": 0.95
+    },
+    {
+     "job_field": "Legal and compliance",
+     "skill_a": "Negotiation",
+     "skill_b": "Procurement",
+     "together": 473,
+     "ads_a": 1981,
+     "ads_b": 1171,
+     "base_ads": 9524,
+     "lift": 1.94
+    },
+    {
+     "job_field": "Legal and compliance",
+     "skill_a": "Excel",
+     "skill_b": "Microsoft Office",
+     "together": 442,
+     "ads_a": 1446,
+     "ads_b": 1013,
+     "base_ads": 9524,
+     "lift": 2.87
+    },
+    {
+     "job_field": "Retail",
+     "skill_a": "Customer Service",
+     "skill_b": "Performance Management",
+     "together": 436,
+     "ads_a": 10919,
+     "ads_b": 674,
+     "base_ads": 14394,
+     "lift": 0.85
+    },
+    {
+     "job_field": "Legal and compliance",
+     "skill_a": "Negotiation",
+     "skill_b": "Risk Management",
+     "together": 392,
+     "ads_a": 1981,
+     "ads_b": 2017,
+     "base_ads": 9524,
+     "lift": 0.93
+    },
+    {
+     "job_field": "Science, research and farming",
+     "skill_a": "Excel",
+     "skill_b": "PowerPoint",
+     "together": 389,
+     "ads_a": 860,
+     "ads_b": 417,
+     "base_ads": 5695,
+     "lift": 6.18
+    },
+    {
+     "job_field": "Retail",
+     "skill_a": "Customer Service",
+     "skill_b": "Excel",
+     "together": 387,
+     "ads_a": 10919,
+     "ads_b": 1208,
+     "base_ads": 14394,
+     "lift": 0.42
+    },
+    {
+     "job_field": "Retail",
+     "skill_a": "Excel",
+     "skill_b": "PowerPoint",
+     "together": 373,
+     "ads_a": 1208,
+     "ads_b": 392,
+     "base_ads": 14394,
+     "lift": 11.34
+    },
+    {
+     "job_field": "Science, research and farming",
+     "skill_a": "Data Analysis",
+     "skill_b": "Python",
+     "together": 344,
+     "ads_a": 999,
+     "ads_b": 1447,
+     "base_ads": 5695,
+     "lift": 1.36
+    },
+    {
+     "job_field": "Science, research and farming",
+     "skill_a": "C++",
+     "skill_b": "Python",
+     "together": 321,
+     "ads_a": 344,
+     "ads_b": 1447,
+     "base_ads": 5695,
+     "lift": 3.67
+    },
+    {
+     "job_field": "Social care, community and sport",
+     "skill_a": "Excel",
+     "skill_b": "PowerPoint",
+     "together": 320,
+     "ads_a": 784,
+     "ads_b": 353,
+     "base_ads": 5780,
+     "lift": 6.68
+    },
+    {
+     "job_field": "Legal and compliance",
+     "skill_a": "Project Management",
+     "skill_b": "Risk Management",
+     "together": 318,
+     "ads_a": 1357,
+     "ads_b": 2017,
+     "base_ads": 9524,
+     "lift": 1.11
+    },
+    {
+     "job_field": "Education",
+     "skill_a": "Excel",
+     "skill_b": "PowerPoint",
+     "together": 270,
+     "ads_a": 585,
+     "ads_b": 320,
+     "base_ads": 4421,
+     "lift": 6.38
+    },
+    {
+     "job_field": "Science, research and farming",
+     "skill_a": "Python",
+     "skill_b": "PyTorch",
+     "together": 263,
+     "ads_a": 1447,
+     "ads_b": 342,
+     "base_ads": 5695,
+     "lift": 3.03
+    },
+    {
+     "job_field": "Social care, community and sport",
+     "skill_a": "Excel",
+     "skill_b": "Microsoft Office",
+     "together": 252,
+     "ads_a": 784,
+     "ads_b": 721,
+     "base_ads": 5780,
+     "lift": 2.58
+    },
+    {
+     "job_field": "Social care, community and sport",
+     "skill_a": "Accounting",
+     "skill_b": "Customer Service",
+     "together": 247,
+     "ads_a": 385,
+     "ads_b": 1758,
+     "base_ads": 5780,
+     "lift": 2.11
+    },
+    {
+     "job_field": "Social care, community and sport",
+     "skill_a": "Customer Service",
+     "skill_b": "Excel",
+     "together": 218,
+     "ads_a": 1758,
+     "ads_b": 784,
+     "base_ads": 5780,
+     "lift": 0.91
+    },
+    {
+     "job_field": "Social care, community and sport",
+     "skill_a": "Customer Service",
+     "skill_b": "Microsoft Office",
+     "together": 200,
+     "ads_a": 1758,
+     "ads_b": 721,
+     "base_ads": 5780,
+     "lift": 0.91
+    },
+    {
+     "job_field": "Security and public safety",
+     "skill_a": "Cybersecurity",
+     "skill_b": "Risk Management",
+     "together": 191,
+     "ads_a": 601,
+     "ads_b": 615,
+     "base_ads": 3647,
+     "lift": 1.88
+    },
+    {
+     "job_field": "Education",
+     "skill_a": "Excel",
+     "skill_b": "Microsoft Office",
+     "together": 190,
+     "ads_a": 585,
+     "ads_b": 501,
+     "base_ads": 4421,
+     "lift": 2.87
+    },
+    {
+     "job_field": "Security and public safety",
+     "skill_a": "AWS",
+     "skill_b": "Azure",
+     "together": 166,
+     "ads_a": 270,
+     "ads_b": 224,
+     "base_ads": 3647,
+     "lift": 10.01
+    },
+    {
+     "job_field": "Security and public safety",
+     "skill_a": "ISO 27001",
+     "skill_b": "SOC",
+     "together": 160,
+     "ads_a": 239,
+     "ads_b": 334,
+     "base_ads": 3647,
+     "lift": 7.31
+    },
+    {
+     "job_field": "Hospitality and food",
+     "skill_a": "Customer Service",
+     "skill_b": "Excel",
+     "together": 137,
+     "ads_a": 3231,
+     "ads_b": 467,
+     "base_ads": 4945,
+     "lift": 0.45
+    },
+    {
+     "job_field": "Education",
+     "skill_a": "Microsoft Office",
+     "skill_b": "PowerPoint",
+     "together": 128,
+     "ads_a": 501,
+     "ads_b": 320,
+     "base_ads": 4421,
+     "lift": 3.53
+    },
+    {
+     "job_field": "Security and public safety",
+     "skill_a": "Excel",
+     "skill_b": "Microsoft Office",
+     "together": 122,
+     "ads_a": 392,
+     "ads_b": 309,
+     "base_ads": 3647,
+     "lift": 3.67
+    },
+    {
+     "job_field": "Hospitality and food",
+     "skill_a": "Excel",
+     "skill_b": "Microsoft Office",
+     "together": 120,
+     "ads_a": 467,
+     "ads_b": 296,
+     "base_ads": 4945,
+     "lift": 4.29
+    },
+    {
+     "job_field": "Hospitality and food",
+     "skill_a": "Customer Service",
+     "skill_b": "Microsoft Office",
+     "together": 115,
+     "ads_a": 3231,
+     "ads_b": 296,
+     "base_ads": 4945,
+     "lift": 0.59
+    },
+    {
+     "job_field": "Education",
+     "skill_a": "Machine Learning",
+     "skill_b": "Python",
+     "together": 112,
+     "ads_a": 234,
+     "ads_b": 272,
+     "base_ads": 4421,
+     "lift": 7.78
+    },
+    {
+     "job_field": "Hospitality and food",
+     "skill_a": "Customer Service",
+     "skill_b": "Payroll",
+     "together": 107,
+     "ads_a": 3231,
+     "ads_b": 245,
+     "base_ads": 4945,
+     "lift": 0.67
+    },
+    {
+     "job_field": "Security and public safety",
+     "skill_a": "AWS",
+     "skill_b": "Cybersecurity",
+     "together": 105,
+     "ads_a": 270,
+     "ads_b": 601,
+     "base_ads": 3647,
+     "lift": 2.36
+    }
+   ],
+   "limits": [
+    "Skills are found by keyword in the ad.",
+    "These are ads we collected, not the whole job market."
+   ]
+  },
+  {
+   "id": "entry_level",
+   "question": "Which fields are most open to beginners?",
+   "answer": "Science, research and farming (7.4% of titles say intern, trainee, junior or entry level), then marketing, design and media (7.4%) and human resources (6.6%). Lowest: education (1.5%).",
+   "method": "Share of titles with a beginner word, with Wilson 95% intervals.",
+   "n": 1125159,
+   "stats": {
+    "overall_share": 0.037933305426166436
+   },
+   "chart": {
+    "kind": "interval",
+    "label": "job_field",
+    "value": "share",
+    "low": "low",
+    "high": "high",
+    "unit": "share of ads"
+   },
+   "rows": [
+    {
+     "job_field": "Science, research and farming",
+     "ads": 15069,
+     "entry": 1122,
+     "share": 0.07445749552060521,
+     "low": 0.07037368828087598,
+     "high": 0.07875820997214036
+    },
+    {
+     "job_field": "Marketing, design and media",
+     "ads": 53247,
+     "entry": 3955,
+     "share": 0.07427648506019119,
+     "low": 0.07207982581964731,
+     "high": 0.07653456677996132
+    },
+    {
+     "job_field": "Human resources",
+     "ads": 22617,
+     "entry": 1484,
+     "share": 0.06561436087898484,
+     "low": 0.06246060233956769,
+     "high": 0.06891565367772848
+    },
+    {
+     "job_field": "Engineering",
+     "ads": 113384,
+     "entry": 6655,
+     "share": 0.058694348408946585,
+     "low": 0.057341084668186236,
+     "high": 0.06007751407686448
+    },
+    {
+     "job_field": "Finance and insurance",
+     "ads": 67883,
+     "entry": 3940,
+     "share": 0.05804104120324676,
+     "low": 0.056306981399118515,
+     "high": 0.059825118569075374
+    },
+    {
+     "job_field": "Data and AI",
+     "ads": 50957,
+     "entry": 2794,
+     "share": 0.0548305433993367,
+     "low": 0.0528873198268815,
+     "high": 0.056840881253534835
+    },
+    {
+     "job_field": "Software and IT",
+     "ads": 90548,
+     "entry": 3899,
+     "share": 0.043060034456862656,
+     "low": 0.04175713233725127,
+     "high": 0.04440170588326857
+    },
+    {
+     "job_field": "Legal and compliance",
+     "ads": 19605,
+     "entry": 831,
+     "share": 0.04238714613618975,
+     "low": 0.03965546669197668,
+     "high": 0.04529812234687725
+    },
+    {
+     "job_field": "Transport and logistics",
+     "ads": 37632,
+     "entry": 1479,
+     "share": 0.03930165816326531,
+     "low": 0.03738500093596995,
+     "high": 0.041312361578467176
+    },
+    {
+     "job_field": "Cybersecurity",
+     "ads": 9794,
+     "entry": 367,
+     "share": 0.03747192158464366,
+     "low": 0.03388842200481879,
+     "high": 0.04141810973707199
+    },
+    {
+     "job_field": "Management and consulting",
+     "ads": 98507,
+     "entry": 3447,
+     "share": 0.03499243708568934,
+     "low": 0.03386291150867638,
+     "high": 0.036158228872142685
+    },
+    {
+     "job_field": "Sales",
+     "ads": 88197,
+     "entry": 2658,
+     "share": 0.030137079492499746,
+     "low": 0.029029076566276638,
+     "high": 0.03128601080513385
+    },
+    {
+     "job_field": "Trades, production and maintenance",
+     "ads": 96084,
+     "entry": 2842,
+     "share": 0.029578285666708296,
+     "low": 0.02852570258306995,
+     "high": 0.030668482367564722
+    },
+    {
+     "job_field": "Security and public safety",
+     "ads": 13552,
+     "entry": 392,
+     "share": 0.028925619834710745,
+     "low": 0.0262346360674681,
+     "high": 0.031883590028194235
+    },
+    {
+     "job_field": "Administration and public office",
+     "ads": 65790,
+     "entry": 1846,
+     "share": 0.028058975528195775,
+     "low": 0.026824369142375768,
+     "high": 0.02934869169241167
+    },
+    {
+     "job_field": "Hospitality and food",
+     "ads": 20815,
+     "entry": 500,
+     "share": 0.024021138601969732,
+     "low": 0.022027238964286766,
+     "high": 0.026190691932889948
+    },
+    {
+     "job_field": "Customer service",
+     "ads": 26185,
+     "entry": 622,
+     "share": 0.023754057666603018,
+     "low": 0.021978263034406188,
+     "high": 0.02566956670188814
+    },
+    {
+     "job_field": "Retail",
+     "ads": 29652,
+     "entry": 618,
+     "share": 0.02084176446782679,
+     "low": 0.019276774669483472,
+     "high": 0.022530889447628308
+    },
+    {
+     "job_field": "Social care, community and sport",
+     "ads": 17614,
+     "entry": 350,
+     "share": 0.01987055751107074,
+     "low": 0.017911871557602897,
+     "high": 0.02203862183659796
+    },
+    {
+     "job_field": "Healthcare",
+     "ads": 121833,
+     "entry": 1898,
+     "share": 0.015578701993712704,
+     "low": 0.014898439516197423,
+     "high": 0.016289511626684034
+    },
+    {
+     "job_field": "Education",
+     "ads": 66194,
+     "entry": 982,
+     "share": 0.014835181436383963,
+     "low": 0.013941974361818132,
+     "high": 0.015784696711661175
+    }
+   ],
+   "limits": [
+    "Only titles that say it are counted. Many beginner jobs do not, so the real share is higher.",
+    "These are ads we collected, not the whole job market."
+   ]
+  },
+  {
+   "id": "pay_disclosure",
+   "question": "Who says what a job pays?",
+   "answer": "Only 9.0% of ads carry pay we could read. Russia leads with 99%. 85% of the 9,318 employers with 20 or more ads never state it. Country matters more than job field (Cramer's V 0.63 against 0.11).",
+   "method": "Chi-square test and Cramer's V for country and for job field, Wilson 95% intervals.",
+   "n": 1319295,
+   "stats": {
+    "chi_square_country": 517221.2023792314,
+    "p_country": 0.0,
+    "cramers_v_country": 0.6261338763923121,
+    "cramers_v_field": 0.11348152632169027,
+    "employers": 9318,
+    "employers_never": 0.8455677183945053
+   },
+   "chart": {
+    "kind": "interval",
+    "label": "country",
+    "value": "share",
+    "low": "low",
+    "high": "high",
+    "unit": "share of ads"
+   },
+   "rows": [
+    {
+     "country": "Russia",
+     "ads": 10191,
+     "paid": 10118,
+     "share": 0.9928368167991365,
+     "low": 0.9910036100645928,
+     "high": 0.9942986175937835
+    },
+    {
+     "country": "Taiwan",
+     "ads": 36171,
+     "paid": 29136,
+     "share": 0.8055071742556191,
+     "low": 0.8013958136783024,
+     "high": 0.8095536503340961
+    },
+    {
+     "country": "South Africa",
+     "ads": 28735,
+     "paid": 20914,
+     "share": 0.7278232121106665,
+     "low": 0.7226468805817758,
+     "high": 0.732938638366881
+    },
+    {
+     "country": "United Kingdom",
+     "ads": 107471,
+     "paid": 9796,
+     "share": 0.09115017074373552,
+     "low": 0.08944396536420444,
+     "high": 0.09288560305231562
+    },
+    {
+     "country": "United States",
+     "ads": 388429,
+     "paid": 34180,
+     "share": 0.08799548952318184,
+     "low": 0.08710867557983704,
+     "high": 0.0888904526145492
+    },
+    {
+     "country": "India",
+     "ads": 103795,
+     "paid": 6063,
+     "share": 0.058413218363119614,
+     "low": 0.05700275114883355,
+     "high": 0.05985637067125797
+    },
+    {
+     "country": "Philippines",
+     "ads": 13190,
+     "paid": 754,
+     "share": 0.05716451857467779,
+     "low": 0.053330000456954366,
+     "high": 0.061256904618364555
+    },
+    {
+     "country": "Canada",
+     "ads": 99247,
+     "paid": 4101,
+     "share": 0.0413211482462946,
+     "low": 0.04010053700402535,
+     "high": 0.042577265402569946
+    },
+    {
+     "country": "Germany",
+     "ads": 46984,
+     "paid": 1564,
+     "share": 0.03328792780521028,
+     "low": 0.03170364808059844,
+     "high": 0.034948518981925254
+    },
+    {
+     "country": "Hong Kong",
+     "ads": 6242,
+     "paid": 80,
+     "share": 0.01281640499839795,
+     "low": 0.010310443594037964,
+     "high": 0.01592164377175787
+    },
+    {
+     "country": "France",
+     "ads": 73627,
+     "paid": 914,
+     "share": 0.012413924239749005,
+     "low": 0.011639197037143096,
+     "high": 0.01323952799882139
+    },
+    {
+     "country": "New Zealand",
+     "ads": 4043,
+     "paid": 44,
+     "share": 0.010883007667573583,
+     "low": 0.00811715888355305,
+     "high": 0.014577443747966396
+    },
+    {
+     "country": "Malaysia",
+     "ads": 11463,
+     "paid": 107,
+     "share": 0.009334380179708628,
+     "low": 0.007731016796014166,
+     "high": 0.011266495256716176
+    },
+    {
+     "country": "Japan",
+     "ads": 12786,
+     "paid": 93,
+     "share": 0.007273580478648522,
+     "low": 0.005941488134671106,
+     "high": 0.008901655889586309
+    },
+    {
+     "country": "Vietnam",
+     "ads": 3968,
+     "paid": 26,
+     "share": 0.00655241935483871,
+     "low": 0.004475541246831496,
+     "high": 0.009583796065507851
+    },
+    {
+     "country": "Spain",
+     "ads": 83576,
+     "paid": 529,
+     "share": 0.00632956829711879,
+     "low": 0.005814122294095854,
+     "high": 0.006890394013749228
+    },
+    {
+     "country": "United Arab Emirates",
+     "ads": 5168,
+     "paid": 29,
+     "share": 0.005611455108359133,
+     "low": 0.0039099870808743924,
+     "high": 0.0080473513861086
+    },
+    {
+     "country": "Australia",
+     "ads": 30761,
+     "paid": 151,
+     "share": 0.004908813107506258,
+     "low": 0.004187208940132568,
+     "high": 0.005754056618803225
+    },
+    {
+     "country": "Italy",
+     "ads": 75971,
+     "paid": 358,
+     "share": 0.00471232443958879,
+     "low": 0.004249750564286462,
+     "high": 0.005224984032045102
+    },
+    {
+     "country": "Indonesia",
+     "ads": 4146,
+     "paid": 19,
+     "share": 0.004582730342498794,
+     "low": 0.0029358503606083724,
+     "high": 0.007146814058235396
+    },
+    {
+     "country": "Singapore",
+     "ads": 23237,
+     "paid": 90,
+     "share": 0.0038731333648921976,
+     "low": 0.003152372471413152,
+     "high": 0.00475790302986049
+    },
+    {
+     "country": "China",
+     "ads": 19117,
+     "paid": 60,
+     "share": 0.0031385677669090338,
+     "low": 0.002439304247508864,
+     "high": 0.004037474459505856
+    },
+    {
+     "country": "Saudi Arabia",
+     "ads": 2918,
+     "paid": 8,
+     "share": 0.0027416038382453737,
+     "low": 0.0013898713919804533,
+     "high": 0.005400866264505017
+    },
+    {
+     "country": "Thailand",
+     "ads": 6290,
+     "paid": 15,
+     "share": 0.0023847376788553257,
+     "low": 0.001445757661464587,
+     "high": 0.003931158653017086
+    },
+    {
+     "country": "South Korea",
+     "ads": 38782,
+     "paid": 39,
+     "share": 0.0010056211644577382,
+     "low": 0.0007357595485509064,
+     "high": 0.001374326393701655
+    },
+    {
+     "country": "Pakistan",
+     "ads": 82987,
+     "paid": 8,
+     "share": 9.640064106426307e-05,
+     "low": 4.884938443517206e-05,
+     "high": 0.00019023071731966168
+    }
+   ],
+   "limits": [
+    "Pay written only inside a long description may be missed, so real shares are higher.",
+    "The way a source publishes its ads affects this as much as the country does.",
+    "These are ads we collected, not the whole job market."
+   ]
+  }
+ ]
+}

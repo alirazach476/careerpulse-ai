@@ -1,0 +1,143 @@
+# Candidate sources to assess (brief sections 3-6, 9). Probed by scripts/feasibility.py.
+# api: optional unauthenticated probe URL. implemented: connector id already in configs/sources.yaml.
+candidates:
+  # --- Priority A: public APIs / feeds
+  - {id: himalayas, name: Himalayas, group: intl_api, url: "https://himalayas.app/", api: "https://himalayas.app/jobs/api?limit=1", docs: "https://himalayas.app/api", implemented: himalayas}
+  - {id: arbeitnow, name: Arbeitnow, group: intl_api, url: "https://www.arbeitnow.com/", api: "https://www.arbeitnow.com/api/job-board-api", docs: "https://www.arbeitnow.com/blog/job-board-api", implemented: arbeitnow}
+  - {id: remotive, name: Remotive, group: intl_api, url: "https://remotive.com/", api: "https://remotive.com/api/remote-jobs?limit=1", docs: "https://remotive.com/api-documentation", implemented: remotive}
+  - {id: jobicy, name: Jobicy, group: intl_api, url: "https://jobicy.com/", api: "https://jobicy.com/api/jobs?count=1", docs: "https://jobi.cy/apidocs", implemented: jobicy}
+  - {id: remoteok, name: Remote OK, group: intl_api, url: "https://remoteok.com/", api: "https://remoteok.com/api", implemented: remoteok}
+  - {id: adzuna, name: Adzuna, group: intl_api, url: "https://www.adzuna.com/", api: "https://api.adzuna.com/v1/api/jobs/gb/search/1", docs: "https://developer.adzuna.com/", needs_key: true}
+  - {id: usajobs, name: USAJobs, group: intl_api, url: "https://www.usajobs.gov/", api: "https://data.usajobs.gov/api/search", docs: "https://developer.usajobs.gov/", needs_key: true}
+  - {id: jooble, name: Jooble, group: intl_api, url: "https://jooble.org/", docs: "https://jooble.org/api/about", needs_key: true}
+  - {id: careerjet, name: Careerjet, group: intl_api, url: "https://www.careerjet.com/", docs: "https://www.careerjet.com/partners/api", needs_key: true}
+  - {id: reed, name: Reed, group: intl_api, url: "https://www.reed.co.uk/", api: "https://www.reed.co.uk/api/1.0/search", docs: "https://www.reed.co.uk/developers/jobseeker", needs_key: true}
+  - {id: findwork, name: Findwork, group: intl_api, url: "https://findwork.dev/", api: "https://findwork.dev/api/jobs/", docs: "https://findwork.dev/api/", needs_key: true}
+  - {id: themuse, name: The Muse, group: intl_api, url: "https://www.themuse.com/", api: "https://www.themuse.com/api/public/jobs?page=1", docs: "https://www.themuse.com/developers/api/v2"}
+  - {id: francetravail, name: France Travail, group: intl_api, url: "https://www.francetravail.fr/", docs: "https://francetravail.io/data/api", needs_key: true}
+  - {id: eures, name: EURES, group: intl_api, url: "https://eures.europa.eu/"}
+  - {id: skillzdunya, name: SkillzDunya, group: pk_portal, url: "https://skillzdunya.com/", api: "https://skillzdunya.com/api/v1/jobs"}
+  # --- Priority B: international job websites
+  - {id: weworkremotely, name: We Work Remotely, group: intl_site, url: "https://weworkremotely.com/"}
+  - {id: wellfound, name: Wellfound, group: intl_site, url: "https://wellfound.com/"}
+  - {id: workingnomads, name: Working Nomads, group: intl_site, url: "https://www.workingnomads.com/", api: "https://www.workingnomads.com/api/exposed_jobs/"}
+  - {id: remoteco, name: Remote.co, group: intl_site, url: "https://remote.co/"}
+  - {id: nodesk, name: NoDesk, group: intl_site, url: "https://nodesk.co/"}
+  - {id: remoterocketship, name: Remote Rocketship, group: intl_site, url: "https://www.remoterocketship.com/"}
+  - {id: ycjobs, name: Y Combinator Jobs, group: intl_site, url: "https://www.ycombinator.com/jobs"}
+  - {id: jobspresso, name: Jobspresso, group: intl_site, url: "https://jobspresso.co/"}
+  - {id: dynamitejobs, name: Dynamite Jobs, group: intl_site, url: "https://dynamitejobs.com/"}
+  - {id: authenticjobs, name: Authentic Jobs, group: intl_site, url: "https://authenticjobs.com/"}
+  - {id: pythonjobs, name: Python Job Board, group: intl_site, url: "https://www.python.org/jobs/"}
+  - {id: builtin, name: Built In, group: intl_site, url: "https://builtin.com/jobs"}
+  - {id: dice, name: Dice, group: intl_site, url: "https://www.dice.com/"}
+  - {id: flexjobs, name: FlexJobs, group: intl_site, url: "https://www.flexjobs.com/"}
+  - {id: simplyhired, name: SimplyHired, group: intl_site, url: "https://www.simplyhired.com/"}
+  - {id: monster, name: Monster, group: intl_site, url: "https://www.monster.com/"}
+  - {id: ziprecruiter, name: ZipRecruiter, group: intl_site, url: "https://www.ziprecruiter.com/"}
+  - {id: jobstreet, name: JobStreet, group: intl_site, url: "https://www.jobstreet.com/"}
+  - {id: seek, name: SEEK, group: intl_site, url: "https://www.seek.com.au/"}
+  - {id: techjobsforgood, name: Tech Jobs for Good, group: intl_site, url: "https://techjobsforgood.com/"}
+  - {id: climatebase, name: Climatebase, group: intl_site, url: "https://climatebase.org/"}
+  - {id: idealist, name: Idealist, group: intl_site, url: "https://www.idealist.org/"}
+  - {id: devitjobs, name: DevITjobs, group: intl_site, url: "https://devitjobs.com/"}
+  - {id: landingjobs, name: Landing.jobs, group: intl_site, url: "https://landing.jobs/"}
+  - {id: euremotejobs, name: EU Remote Jobs, group: intl_site, url: "https://euremotejobs.com/"}
+  - {id: relocateme, name: Relocate.me, group: intl_site, url: "https://relocate.me/"}
+  - {id: fourdayweek, name: 4 Day Week, group: intl_site, url: "https://4dayweek.io/"}
+  - {id: startupjobs, name: Startup Jobs, group: intl_site, url: "https://startup.jobs/"}
+  - {id: hn_whoishiring, name: "Hacker News (Who is hiring)", group: intl_site, url: "https://news.ycombinator.com/", api: "https://hacker-news.firebaseio.com/v0/user/whoishiring.json", docs: "https://github.com/HackerNews/API"}
+  - {id: findajobuk, name: Find a Job UK (DWP), group: intl_site, url: "https://findajob.dwp.gov.uk/"}
+  - {id: jobbankca, name: Canada Job Bank, group: intl_site, url: "https://www.jobbank.gc.ca/"}
+  # --- Pakistan
+  - {id: rozee, name: Rozee.pk, group: pk_portal, url: "https://www.rozee.pk/"}
+  - {id: mustakbil, name: Mustakbil, group: pk_portal, url: "https://www.mustakbil.com/"}
+  - {id: brightspyre, name: BrightSpyre, group: pk_portal, url: "https://www.brightspyre.com/"}
+  - {id: jobzpk, name: Jobz.pk, group: pk_portal, url: "https://www.jobz.pk/"}
+  - {id: paperpk, name: PaperPk, group: pk_portal, url: "https://paperpk.com/"}
+  - {id: jobsalertpk, name: JobsAlert.pk, group: pk_portal, url: "https://jobsalert.pk/"}
+  - {id: njp, name: National Job Portal, group: pk_gov, url: "https://njp.gov.pk/"}
+  - {id: punjabjobs, name: Punjab Job Portal, group: pk_gov, url: "https://jobs.punjab.gov.pk/"}
+  - {id: ppsc, name: PPSC, group: pk_gov, url: "https://www.ppsc.gop.pk/"}
+  - {id: fpsc, name: FPSC, group: pk_gov, url: "https://www.fpsc.gov.pk/"}
+  - {id: nts, name: NTS, group: pk_gov, url: "https://www.nts.org.pk/"}
+  - {id: pts, name: Pakistan Testing Service, group: pk_gov, url: "https://www.pts.org.pk/"}
+  - {id: ots, name: OTS, group: pk_gov, url: "https://ots.org.pk/"}
+  - {id: sts, name: SIBA Testing Services, group: pk_gov, url: "https://www.sts.net.pk/"}
+  - {id: etea, name: ETEA, group: pk_gov, url: "https://etea.edu.pk/"}
+  - {id: hec, name: Higher Education Commission, group: pk_gov, url: "https://www.hec.gov.pk/"}
+  - {id: pitb, name: PITB, group: pk_gov, url: "https://pitb.gov.pk/"}
+  - {id: nadra, name: NADRA Careers, group: pk_gov, url: "https://careers.nadra.gov.pk/"}
+  - {id: sbp, name: State Bank of Pakistan, group: pk_gov, url: "https://www.sbp.org.pk/"}
+  # --- Gulf
+  - {id: bayt, name: Bayt, group: gulf, url: "https://www.bayt.com/"}
+  - {id: gulftalent, name: GulfTalent, group: gulf, url: "https://www.gulftalent.com/"}
+  - {id: naukrigulf, name: Naukrigulf, group: gulf, url: "https://www.naukrigulf.com/"}
+  - {id: dubizzle, name: Dubizzle, group: gulf, url: "https://dubizzle.com/"}
+  - {id: akhtaboot, name: Akhtaboot, group: gulf, url: "https://www.akhtaboot.com/"}
+  - {id: gulfjobs, name: Gulf Jobs, group: gulf, url: "https://www.gulfjobs.com/"}
+  # --- Restricted by project policy (assessed for the record)
+  - {id: linkedin, name: LinkedIn, group: intl_site, url: "https://www.linkedin.com/jobs/"}
+  - {id: indeed, name: Indeed, group: intl_site, url: "https://www.indeed.com/"}
+  - {id: glassdoor, name: Glassdoor, group: intl_site, url: "https://www.glassdoor.com/"}
+  # --- ATS vendors (public job-board API probes use a vendor-owned demo board where one exists)
+  - {id: ats_greenhouse, name: Greenhouse, group: ats, url: "https://www.greenhouse.com/", api: "https://boards-api.greenhouse.io/v1/boards/gitlab/jobs", docs: "https://developers.greenhouse.io/job-board.html", implemented: greenhouse}
+  - {id: ats_lever, name: Lever, group: ats, url: "https://www.lever.co/", api: "https://api.lever.co/v0/postings/leverdemo?mode=json", docs: "https://github.com/lever/postings-api", implemented: lever}
+  - {id: ats_ashby, name: Ashby, group: ats, url: "https://www.ashbyhq.com/", api: "https://api.ashbyhq.com/posting-api/job-board/ashby", docs: "https://developers.ashbyhq.com/docs/public-job-posting-api", implemented: ashby}
+  - {id: ats_smartrecruiters, name: SmartRecruiters, group: ats, url: "https://www.smartrecruiters.com/", api: "https://api.smartrecruiters.com/v1/companies/smartrecruiters/postings?limit=1", docs: "https://developers.smartrecruiters.com/docs/posting-api", implemented: smartrecruiters}
+  - {id: ats_workable, name: Workable, group: ats, url: "https://www.workable.com/", api: "https://apply.workable.com/api/v1/widget/accounts/workable", docs: "https://help.workable.com/hc/en-us/articles/115012771647"}
+  - {id: ats_recruitee, name: Recruitee, group: ats, url: "https://recruitee.com/", api: "https://recruitee.recruitee.com/api/offers/", docs: "https://docs.recruitee.com/"}
+  - {id: ats_breezy, name: Breezy HR, group: ats, url: "https://breezy.hr/", docs: "https://developer.breezy.hr/"}
+  - {id: ats_teamtailor, name: Teamtailor, group: ats, url: "https://www.teamtailor.com/", docs: "https://docs.teamtailor.com/"}
+  - {id: ats_pinpoint, name: Pinpoint, group: ats, url: "https://www.pinpointhq.com/", docs: "https://developers.pinpointhq.com/"}
+  - {id: ats_workday, name: Workday, group: ats, url: "https://www.workday.com/"}
+  - {id: ats_bamboohr, name: BambooHR, group: ats, url: "https://www.bamboohr.com/", docs: "https://documentation.bamboohr.com/"}
+  - {id: ats_jazzhr, name: JazzHR, group: ats, url: "https://www.jazzhr.com/", docs: "https://www.resumatorapi.com/"}
+  - {id: ats_icims, name: iCIMS, group: ats, url: "https://www.icims.com/"}
+  - {id: ats_jobvite, name: Jobvite, group: ats, url: "https://www.jobvite.com/"}
+  - {id: ats_personio, name: Personio, group: ats, url: "https://www.personio.com/", docs: "https://developer.personio.de/"}
+  - {id: ats_zoho, name: Zoho Recruit, group: ats, url: "https://www.zoho.com/recruit/", docs: "https://www.zoho.com/recruit/developer-guide/"}
+  - {id: ats_oracle, name: Oracle Recruiting, group: ats, url: "https://www.oracle.com/human-capital-management/recruiting/"}
+  - {id: ats_successfactors, name: SAP SuccessFactors, group: ats, url: "https://www.sap.com/products/hcm/recruiting-software.html"}
+  - {id: ats_rippling, name: Rippling, group: ats, url: "https://www.rippling.com/"}
+  - {id: ats_dover, name: Dover, group: ats, url: "https://www.dover.com/"}
+  - {id: ats_comeet, name: Comeet, group: ats, url: "https://www.comeet.com/", docs: "https://developers.comeet.com/"}
+  - {id: ats_recruiterflow, name: Recruiterflow, group: ats, url: "https://recruiterflow.com/"}
+  # --- Datasets / reference / statistics (licence must be checked per dataset)
+  - {id: kaggle, name: Kaggle Datasets, group: dataset_repo, url: "https://www.kaggle.com/datasets"}
+  - {id: hf_datasets, name: Hugging Face Datasets, group: dataset_repo, url: "https://huggingface.co/datasets", api: "https://huggingface.co/api/datasets?search=job%20postings&limit=1"}
+  - {id: uci, name: UCI ML Repository, group: dataset_repo, url: "https://archive.ics.uci.edu/"}
+  - {id: zenodo, name: Zenodo, group: dataset_repo, url: "https://zenodo.org/", api: "https://zenodo.org/api/records?q=job%20postings&size=1"}
+  - {id: figshare, name: Figshare, group: dataset_repo, url: "https://figshare.com/"}
+  - {id: dataverse, name: Harvard Dataverse, group: dataset_repo, url: "https://dataverse.harvard.edu/"}
+  - {id: datagov, name: Data.gov, group: dataset_repo, url: "https://data.gov/"}
+  - {id: eudata, name: European Data Portal, group: dataset_repo, url: "https://data.europa.eu/"}
+  - {id: onet, name: "O*NET", group: reference, url: "https://www.onetcenter.org/database.html"}
+  - {id: esco, name: ESCO, group: reference, url: "https://esco.ec.europa.eu/", api: "https://ec.europa.eu/esco/api/search?language=en&text=data%20scientist&limit=1", docs: "https://esco.ec.europa.eu/en/use-esco/use-esco-services-and-tools/esco-web-service-api"}
+  - {id: pbs, name: Pakistan Bureau of Statistics, group: statistics, url: "https://www.pbs.gov.pk/"}
+  - {id: ilostat, name: ILOSTAT, group: statistics, url: "https://ilostat.ilo.org/data/"}
+  - {id: worldbank, name: World Bank Open Data, group: statistics, url: "https://data.worldbank.org/", api: "https://api.worldbank.org/v2/country/PAK/indicator/SL.UEM.TOTL.ZS?format=json&per_page=1", docs: "https://datahelpdesk.worldbank.org/knowledgebase/topics/125589"}
+  - {id: bls, name: BLS API, group: statistics, url: "https://www.bls.gov/developers/"}
+  - {id: oecd, name: OECD Data Explorer, group: statistics, url: "https://data-explorer.oecd.org/"}
+  - {id: eurostat, name: Eurostat, group: statistics, url: "https://ec.europa.eu/eurostat/", api: "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_a?format=JSON&geo=DE&lang=EN&sinceTimePeriod=2023", docs: "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-getting-started"}
+  - {id: ons, name: UK ONS, group: statistics, url: "https://www.ons.gov.uk/"}
+  - {id: statcan, name: Statistics Canada, group: statistics, url: "https://www.statcan.gc.ca/"}
+  - {id: so_survey, name: Stack Overflow Developer Survey, group: survey, url: "https://survey.stackoverflow.co/"}
+  # --- supplied by project owner 2026-12-25
+  - {id: pathfinder, name: pathfinder, group: pk_portal, url: "https://pathfinder.pk/job-postings"}
+  - {id: speedyapply, name: speedyapply, group: intl_site, url: "https://www.speedyapply.com/jobs"}
+  - {id: crawljobs, name: crawljobs, group: intl_site, url: "https://www.crawljobs.com/"}
+  - {id: accaglobal, name: accaglobal, group: intl_site, url: "https://jobs.accaglobal.com/jobs/"}
+  - {id: engineeralerts, name: engineeralerts, group: pk_portal, url: "https://engineeralerts.com/"}
+  - {id: jobbeacon, name: jobbeacon, group: intl_site, url: "https://jobbeacon.app/companies"}
+  - {id: bebee, name: bebee, group: intl_site, url: "https://bebee.com/pk/jobs"}
+  - {id: jobleads, name: jobleads, group: intl_site, url: "https://www.jobleads.com/"}
+  - {id: sargaai, name: sargaai, group: intl_site, url: "https://sargaai.com/career-tools?from=companies"}
+  - {id: praxy, name: praxy, group: intl_site, url: "https://praxy.me/jobs/companies"}
+  - {id: jobjunction, name: jobjunction, group: pk_portal, url: "https://jobjunction.pk/"}
+  - {id: jobstore, name: jobstore, group: intl_site, url: "https://www.jobstore.com/pk"}
+  - {id: nayinoukri, name: nayinoukri, group: pk_portal, url: "https://www.nayinoukri.com/"}
+  - {id: landed, name: landed, group: intl_site, url: "https://www.landed.jobs/"}
+  - {id: jobrapido, name: jobrapido, group: intl_site, url: "https://pk.jobrapido.com/"}
+  - {id: simplify, name: simplify, group: intl_site, url: "https://simplify.jobs/"}
+  - {id: hrpostingpartner, name: hrpostingpartner, group: pk_portal, url: "https://www.hrpostingpartner.com/"}

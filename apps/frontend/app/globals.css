@@ -1,0 +1,39 @@
+@import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --page: #f6f7fb; --card: #ffffff; --ink: #0f172a; --soft: #526077; --line: #e3e7ef; --hover: #f1f3f9;
+  --side: #0f172a; --side-ink: #c7d0e0; --side-on: #ffffff;
+  --s1: #4f46e5; --s2: #f47230; --s3: #14b8a6; --s4: #d99a1c; --s5: #2f7de1; --s6: #b04fd0;
+  --shadow: 0 1px 2px rgb(15 23 42 / .05), 0 4px 14px rgb(15 23 42 / .04); --ring: rgb(79 70 229 / .18); --wash: #e6e5fb; --accent-ink: #4338ca;
+  --map-0: #e8ebf2; --map-1: #dcdafb; --map-2: #a5a0f3; --map-3: #6d65ea; --map-4: #372fa8;
+  --warn-bg: #fff7e6; --warn-line: #f5d490; --warn-ink: #7a4b00;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b1220; --card: #131c31; --ink: #eef2f9; --soft: #9fadc4; --line: #26324b; --hover: #1b2640;
+  --side: #0a101d; --side-ink: #a9b6cc; --side-on: #ffffff;
+  --s1: #7c74f2; --s2: #e76624; --s3: #0fa593; --s4: #d9a43a; --s5: #5b9bf0; --s6: #c27ae0;
+  --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 4px 14px rgb(0 0 0 / .25); --ring: rgb(124 116 242 / .3); --wash: #252a55; --accent-ink: #b3adff;
+  --map-0: #202b43; --map-1: #2f2f6b; --map-2: #4a44a8; --map-3: #7c74f2; --map-4: #c4c0ff;
+  --warn-bg: #2b2413; --warn-line: #5c4a1c; --warn-ink: #f3d08a;
+}
+@theme inline {
+  --color-page: var(--page); --color-card: var(--card); --color-ink: var(--ink); --color-soft: var(--soft); --color-line: var(--line);
+  --color-hover: var(--hover); --color-accent: var(--accent-ink); --color-s1: var(--s1); --color-s2: var(--s2); --color-s3: var(--s3); --color-s4: var(--s4); --color-s5: var(--s5); --color-s6: var(--s6); --color-wash: var(--wash);
+  --font-sans: var(--font-geist-sans);
+}
+body { background: var(--page); color: var(--ink); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+button, select, a { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; border-radius: 4px; }
+.num { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.card { border: 1px solid var(--line); background: var(--card); border-radius: 14px; box-shadow: var(--shadow); }
+.skeleton { background: linear-gradient(90deg, var(--hover) 25%, var(--line) 37%, var(--hover) 63%); background-size: 400% 100%; animation: shimmer 1.4s ease infinite; border-radius: 8px; }
+@keyframes shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+.rise { animation: rise .25s ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.side { transition: width .2s ease; }
+::selection { background: var(--wash); }
