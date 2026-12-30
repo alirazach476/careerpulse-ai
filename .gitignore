@@ -62,3 +62,5 @@ Thumbs.db
 /reports/source_feasibility/user_sites_*.json
 /reports/ops/coverage_*.json
 .coverage
+
+!/reports/graph/

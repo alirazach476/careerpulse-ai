@@ -322,3 +322,22 @@ def test_guest_session_can_use_resume_and_interviews_without_signing_in(client):
     # the guest account cannot be signed in to with a guessed password
     assert client.post(f"{API}/auth/login", json={"email": r.json()["email"], "password": PW}).status_code == 401
     appdb.run("DELETE FROM app.account WHERE email LIKE '%%@guest.invalid'", None, "none")
+
+
+def test_graph_endpoints(client):
+    s = client.get(f"{API}/graph/skills/Python").json()
+    assert s["related"] and all(0 < r["npmi"] <= 1 and r["lift"] > 1 for r in s["related"]) and client.get(f"{API}/graph/skills/Nonexistent").status_code == 404
+    roles = client.get(f"{API}/graph/roles", params={"search": "engineer"}).json()["items"]; assert roles
+    r = client.get(f"{API}/graph/roles/{roles[0]['key']}").json()
+    assert 0 < len(r["neighbours"]) <= 12 and all(0 < n["similarity"] <= 1.0001 for n in r["neighbours"]) and r["notes"]
+    assert [n["similarity"] for n in r["neighbours"]] == sorted((n["similarity"] for n in r["neighbours"]), reverse=True)
+    m = client.get(f"{API}/graph/role-map", params={"top": 40}).json()
+    keys = {n["key"] for n in m["nodes"]}; assert len(keys) == 40 and all(e["a"] in keys and e["b"] in keys for e in m["links"])
+
+
+def test_graph_evaluation_beats_chance():
+    import json
+    from pathlib import Path
+    rep = json.loads((Path(__file__).resolve().parents[2] / "reports/graph/graph_eval.json").read_text(encoding="utf-8"))
+    assert rep["role_graph"]["top5_same_field"] > 3 * rep["role_graph"]["same_field_by_chance"]
+    assert rep["skill_graph"]["category_purity"] > rep["skill_graph"]["purity_if_one_big_cluster"]

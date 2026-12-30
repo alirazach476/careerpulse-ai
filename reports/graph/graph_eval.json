@@ -1,0 +1,19 @@
+{
+ "ads_used": 758660,
+ "skill_graph": {
+  "skills": 331,
+  "edges": 5805,
+  "clusters": 18,
+  "category_purity": 0.39,
+  "purity_if_one_big_cluster": 0.151,
+  "modularity": 0.478
+ },
+ "role_graph": {
+  "roles": 251,
+  "neighbours_per_role": 12,
+  "top5_same_field": 0.638,
+  "same_field_by_chance": 0.081
+ },
+ "seconds": 89,
+ "note": "Edges describe skills named in the same ads and roles with alike skill profiles. They are not observed career moves."
+}

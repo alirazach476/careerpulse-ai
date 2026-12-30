@@ -1,6 +1,6 @@
 "use client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BookOpen, Compass, GitCompare, PanelLeftClose, PanelLeftOpen, Search as SearchIcon, Briefcase, Building2, ClipboardList, Database, FileBarChart, FileText, FlaskConical, Gauge, LayoutDashboard, LineChart, Map as MapIcon, Menu, MessageSquare, Moon, Route, Settings, Sparkles, Sun, Target, Wallet, X } from "lucide-react";
+import { BookOpen, Compass, Network, GitCompare, PanelLeftClose, PanelLeftOpen, Search as SearchIcon, Briefcase, Building2, ClipboardList, Database, FileBarChart, FileText, FlaskConical, Gauge, LayoutDashboard, LineChart, Map as MapIcon, Menu, MessageSquare, Moon, Route, Settings, Sparkles, Sun, Target, Wallet, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, type ReactNode, Suspense, useContext, useEffect, useState } from "react";
@@ -18,7 +18,7 @@ const GROUPS: { title: string; pages: Page[] }[] = [
   { title: "Jobs", pages: [{ href: "/jobs", label: "Job explorer", icon: Briefcase }, { href: "/companies", label: "Companies", icon: Building2 }, { href: "/companies/compare", label: "Compare companies", icon: GitCompare }, { href: "/tracker", label: "Applications", icon: ClipboardList, need: "candidate" }] },
   { title: "Career", pages: [
     { href: "/resume", label: "Resume", icon: FileText, need: "candidate" }, { href: "/recommendations", label: "Recommendations", icon: Target, need: "candidate" },
-    { href: "/roadmaps", label: "Career roadmaps", icon: Compass }, { href: "/roadmap", label: "My skill gap", icon: Route, need: "candidate" }, { href: "/copilot", label: "Career Copilot", icon: MessageSquare }, { href: "/interviews", label: "Interview prep", icon: BookOpen } ] },
+    { href: "/roadmaps", label: "Career roadmaps", icon: Compass }, { href: "/career-graph", label: "Career graph", icon: Network }, { href: "/roadmap", label: "My skill gap", icon: Route, need: "candidate" }, { href: "/copilot", label: "Career Copilot", icon: MessageSquare }, { href: "/interviews", label: "Interview prep", icon: BookOpen } ] },
   { title: "Insight", pages: [{ href: "/research", label: "Research", icon: FlaskConical }, { href: "/reports", label: "Reports", icon: FileBarChart, need: "researcher" }, { href: "/data", label: "Data quality", icon: Database }, { href: "/methodology", label: "Methodology", icon: BookOpen }] },
   { title: "Administration", pages: [{ href: "/admin", label: "Monitoring and admin", icon: Settings, need: "researcher" }] },
 ];

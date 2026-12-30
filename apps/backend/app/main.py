@@ -24,6 +24,7 @@ from .routers import (
     auth,
     career,
     copilot,
+    graph,
     interviews,
     jobs,
     me,
@@ -75,6 +76,7 @@ app.include_router(admin.router)
 app.include_router(interviews.router)
 app.include_router(methodology.router)
 app.include_router(roadmaps.router)
+app.include_router(graph.router)
 
 
 @app.middleware("http")

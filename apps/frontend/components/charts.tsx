@@ -78,3 +78,20 @@ export function RadarCompare({ axes, series, height = 340, label }: { axes: stri
   }), [axes, series]);
   return <Chart label={label} height={height} option={option} />;
 }
+
+/** a network where every node can carry a field name (used for the role map); clicking a node reports its key */
+export function RoleMap({ nodes, links, height = 560, label, onPick }: { nodes: { key: string; label: string; ads: number; field: string }[]; links: { a: string; b: string; similarity: number }[]; height?: number; label: string; onPick?: (key: string) => void }) {
+  const fields = [...new Set(nodes.map((n) => n.field))];
+  const option = useCallback<Opt>((c: Colors) => {
+    const top = Math.max(...nodes.map((n) => n.ads), 1), colors = cat(c);
+    return {
+      tooltip: { ...tip(c), formatter: (p: unknown) => { const d = p as { dataType: string; data: { name?: string; value?: number; field?: string; source?: string; target?: string } }; return d.dataType === "edge" ? `${esc(d.data.source)} and ${esc(d.data.target)}<br/>similarity <b>${(d.data.value ?? 0).toFixed(2)}</b>` : `<b>${esc(d.data.name)}</b><br/>${esc(d.data.field)}<br/>${full(d.data.value ?? 0)} ads that name skills`; } },
+      legend: { type: "scroll", bottom: 0, icon: "circle", itemWidth: 9, itemHeight: 9, textStyle: { color: c.ink, fontSize: 11 }, data: fields },
+      series: [{ type: "graph", layout: "force", roam: true, draggable: true, top: 8, bottom: 44, left: 8, right: 8, zoom: 1.0, force: { repulsion: 200, edgeLength: [45, 120], gravity: 0.22 }, emphasis: { focus: "adjacency" }, label: { show: true, position: "right", fontSize: 10, color: c.ink, formatter: (p: unknown) => ((p as { value: number }).value > top * 0.12 ? (p as { name: string }).name : "") },
+        categories: fields.map((f) => ({ name: f })),
+        data: nodes.map((n) => ({ id: n.key, name: n.label, value: n.ads, field: n.field, category: fields.indexOf(n.field), symbolSize: 8 + 26 * Math.sqrt(n.ads / top), itemStyle: { color: colors[fields.indexOf(n.field) % colors.length], borderColor: c.card, borderWidth: 1.5 } })),
+        links: links.map((l) => ({ source: l.a, target: l.b, value: l.similarity, lineStyle: { width: 0.5 + 3 * (l.similarity - 0.6) * 2.5, color: c.soft, opacity: 0.35 } })) }],
+    };
+  }, [nodes, links, fields]);
+  return <Chart label={label} height={height} option={option} onPick={onPick ? (name) => { const n = nodes.find((x) => x.label === name); if (n) onPick(n.key); } : undefined} />;
+}

@@ -137,7 +137,7 @@ def sql_one(q: str, args=None):
     return r[0] if r else None
 
 
-@pytest.mark.parametrize("path", ["/", "/overview", "/skills", "/jobs", "/companies", "/login", "/methodology", "/forecasts", "/roadmaps", "/roadmaps/field/Data%20and%20AI", "/companies/compare"])
+@pytest.mark.parametrize("path", ["/", "/overview", "/skills", "/jobs", "/companies", "/login", "/methodology", "/forecasts", "/roadmaps", "/roadmaps/field/Data%20and%20AI", "/companies/compare", "/career-graph"])
 def test_accessibility_public_pages(page, path):
     page.goto(f"{WEB}{path}"); page.wait_for_load_state("networkidle"); assert axe_violations(page) == []
 
@@ -171,3 +171,11 @@ def test_resume_and_interview_pages_need_no_sign_in(page, tmp_path):
     page.get_by_text("No account needed").wait_for()
     assert page.get_by_text("Sign in to use this page").count() == 0
     sql("DELETE FROM app.account WHERE email LIKE '%@guest.invalid'")
+
+
+def test_career_graph_page(page):
+    page.goto(f"{WEB}/career-graph")
+    page.get_by_role("heading", name=re.compile("^Roles close to")).wait_for()
+    assert page.locator("li h3").count() >= 5
+    page.get_by_role("tab", name="Skill links").click(); page.get_by_role("heading", name=re.compile("^Skills linked with")).wait_for()
+    page.get_by_role("tab", name="Role map").click(); page.get_by_role("heading", name="Map of roles").wait_for()

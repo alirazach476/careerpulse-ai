@@ -30,6 +30,7 @@ CareerPulse AI turns hundreds of thousands of collected job advertisements into 
 | **Job explorer** | Keyword and meaning (semantic) search, filters for place, level, work mode, stated pay and skill, and a full-size detail window for every job. |
 | **Resume matching** | Upload a resume (PDF, DOCX, TXT, scans by OCR), correct what was read, and get ranked jobs with matched and missing skills. A compatibility score is never presented as a chance of being hired. |
 | **Career Copilot** | A multi-agent system with approved SQL tools, retrieval over ads and documents, citations and an approval step. No language model is used, so it says "I cannot answer that" instead of guessing. |
+| **Career graph** | Which roles ask for alike skills (with the skills to add when moving between them), which skills go together, and a map of roles joined by similar skill profiles. Not observed career moves; the page says so. |
 | **Company comparison** | Up to four employers side by side on a radar chart and a skill table. |
 | **Interview preparation** | Practice topics built from real skills in the ads, with a rule-based answer check. |
 | **Operations** | Admin dashboard for pipelines, models and live latency; Prometheus metrics; audit log; role-based access. |
@@ -50,7 +51,7 @@ CareerPulse AI turns hundreds of thousands of collected job advertisements into 
 <td><img src="docs/images/skills.png" alt="Skills page with skill network"><br><sub><b>Skills</b>: demand, heat map and the skill network</sub></td>
 </tr>
 <tr>
-<td><img src="docs/images/places.png" alt="World map of ads"><br><sub><b>Places</b>: ads by country</sub></td>
+<td><img src="docs/images/career-graph.png" alt="Career graph"><br><sub><b>Career graph</b>: roles with alike skill profiles</sub></td>
 <td><img src="docs/images/overview-dark.png" alt="Dark theme"><br><sub><b>Dark theme</b> and the same charts</sub></td>
 </tr>
 </table>
@@ -141,7 +142,7 @@ The app needs a loaded warehouse to show data. The full pipeline (collection, lo
 
 ## Documentation
 
-[Architecture](docs/architecture) · [Model cards](docs/model_cards) · [Security review](docs/ops/security_review.md) · [Runbook](docs/ops/runbook.md) · [Deployment plan](docs/ops/deployment.md) · [Monitoring](docs/ops/monitoring.md) · [Progress log](docs/PROGRESS.md)
+[Architecture](docs/architecture) (incl. the [skill and career graph](docs/architecture/08_graph.md)) · [Model cards](docs/model_cards) · [Security review](docs/ops/security_review.md) · [Runbook](docs/ops/runbook.md) · [Deployment plan](docs/ops/deployment.md) · [Monitoring](docs/ops/monitoring.md) · [Progress log](docs/PROGRESS.md)
 
 ## Known limits
 

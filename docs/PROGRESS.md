@@ -11,7 +11,7 @@
 | 7 Agentic AI | Done 2026-12-29 | LangGraph supervisor, task agents, validation agent, 18 typed tools, approval interrupt, 46-task evaluation; no language model; docs/architecture/06_agents.md |
 | 8 Full-stack application | Done 2026-12-29 | accounts and roles, resume intelligence, matching, job and company pages, Copilot page, tracker, reports, admin, methodology page; docs/architecture/07_app.md |
 | 9 | Done, **not deployed** | tests, monitoring, performance, security review, containers, CI, docs (`docs/ops/`) |
-| 10 | Not started | |
+| 10 | Done in part | skill graph, career-transition graph (see the Phase 10 section); other extensions deliberately not built |
 
 # Decision log
 - D1 (2026-12-22): Repo root is the existing folder `CareerVision AI` (not a nested `careerpulse-ai/`). Package dirs follow the spec layout, created only when they hold code.
@@ -217,3 +217,8 @@
 - Plotly: not added. ECharts draws every chart above, and a second chart library would add about 3.5 MB.
 - Mistake found: the first roadmap build query wrote about 43 GB of temporary files, filled the laptop disk, and made Docker's file system read-only. Fixed by restarting Docker Desktop (Postgres removed the files at start) and by capping `temp_file_limit` at 6 GB in the build script. The final build runs in 150 s.
 - Not done: violin plots (the API holds no per-ad distribution by group; box plots are drawn instead), a map of cities (no coordinates are stored), forecasts charts (no forecast passes the quality bar; the page says so).
+
+## Phase 10 additions (2026-12-30)
+- Built: skill knowledge graph (links, strength, families) and role-to-role career graph, with a page, API, tests and a measured check (`docs/architecture/08_graph.md`, `reports/graph/graph_eval.json`).
+- Not built, on purpose: Kafka, Spark and streaming ingestion (the data loads in batches and a laptop does not need them), advanced Bayesian forecasting (the history is too short for any forecast to beat a naive guess), learning-to-rank (no hiring or click outcomes exist to learn from, so any score would be checked only against itself), GraphRAG (the Copilot has no language model to write answers over a graph), multilingual NLP and new markets (need their own evaluation and, for markets, written permission).
+- Problems met: the first graph build lost its database connection because 370,000 role rows were being inserted when 251 were needed (fixed by keeping only the roles shown); a role-map query that recomputed each role's field was too slow, so the field is stored at build time.
