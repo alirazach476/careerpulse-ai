@@ -10,6 +10,19 @@ from data_platform.resume import match as MA
 from data_platform.resume import parse as PA
 from data_platform.resume import profile as PR
 
+
+def _warehouse_has_skills() -> bool:
+    try:
+        from data_platform.warehouse.load import connect
+        with connect() as c:
+            return c.execute("SELECT count(*) FROM nlp.skill").fetchone()[0] > 0
+    except Exception:  # noqa: BLE001
+        return False
+
+
+needs_warehouse = pytest.mark.skipif(not _warehouse_has_skills(), reason="needs the loaded warehouse (skill names come from nlp.skill)")
+
+
 TEXT = """Alex Sample
 Summary
 Analyst with 3 years of experience.
@@ -43,6 +56,7 @@ def test_too_big_is_refused():
         PA.read("a.txt", b"a" * (PA.MAX_BYTES + 1))
 
 
+@needs_warehouse
 def test_profile_copies_only_what_is_in_the_text():
     p = PR.extract(TEXT)
     assert p["has_email"] is False and p["has_phone"] is False   # contact details are never stored
@@ -73,6 +87,7 @@ def test_completeness_counts_checklist_items():
     assert AN.completeness(PR.extract("x"))["score"] < c["score"]
 
 
+@needs_warehouse
 def test_coverage_reports_matched_and_missing():
     p = PR.extract(TEXT)
     cov = AN.coverage(p, {"ok": True, "label": "t", "required": ["Python", "Go"], "other": []})
@@ -164,6 +179,7 @@ def test_skill_coverage_does_not_favour_short_skill_lists():
     assert short < 1.0 and long_ > 0.5
 
 
+@needs_warehouse
 def test_windows_line_endings_are_read_like_unix_ones():
     crlf = TEXT.replace("\n", "\r\n")
     assert set(PR.extract(crlf)["skills"]) == set(PR.extract(TEXT)["skills"]) and "Python" in PR.extract(crlf)["skills"]
