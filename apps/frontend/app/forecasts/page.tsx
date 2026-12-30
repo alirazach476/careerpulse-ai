@@ -20,7 +20,7 @@ export default function Page() {
           <Card title="A Bayesian model was tried too" note="Same past months, same one-month-ahead test, measured not assumed">
             <ul className="list-disc space-y-1 pl-5 text-[13px]">
               <li>Its error is {f.data.bayesian_check.mase_vs_naive_ratio} times the naive guess (above 1 means worse), so it is not shown either.</li>
-              <li>Its 80% range holds {Math.round(f.data.bayesian_check.interval_80_coverage * 100)}% of real values; the naive guess's range holds {Math.round(f.data.bayesian_check.naive_interval_80_coverage * 100)}%. A more honest range, not a better forecast.</li>
+              <li>Its 80% range holds {Math.round(f.data.bayesian_check.interval_80_coverage * 100)}% of real values; the naive guess&apos;s range holds {Math.round(f.data.bayesian_check.naive_interval_80_coverage * 100)}%. A more honest range, not a better forecast.</li>
             </ul>
           </Card>
         )}
