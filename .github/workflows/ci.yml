@@ -15,6 +15,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
       - run: pip install --extra-index-url https://download.pytorch.org/whl/cpu -e ".[dev,app,agents,ml]"
+      - name: Language model for skill reading
+        run: python -m spacy download en_core_web_sm
       - run: ruff check apps tests data_platform ingestion
       - run: mypy apps/backend/app/security.py apps/backend/app/crypto.py apps/backend/app/mailer.py apps/backend/app/metrics.py data_platform/export data_platform/resume/parse.py data_platform/resume/profile.py data_platform/resume/analyze.py
       - run: pytest --ignore=tests/integration --ignore=tests/e2e -q --cov=apps --cov=data_platform --cov=ingestion --cov-report=term
