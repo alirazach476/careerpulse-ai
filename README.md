@@ -146,7 +146,7 @@ The app needs a loaded warehouse to show data. The full pipeline (collection, lo
 
 ## Known limits
 
-Counts describe the advertisements collected, not the whole job market. Job field, level and work mode are read from titles by rules (about 89% right in a 150-title hand check). Skill reading is rule-based and strongest on English text; a French-aware reader exists and was tested on a sample labelled by the assistant (see its [model card](docs/model_cards/french_skill_reader.md)) but is not yet applied to the stored data. Only a few ads state their pay, so pay figures are examples, not going rates. No forecast is shown because the history held is too short to beat a naive guess; a Bayesian model was tried too and did not beat it either (its ranges are better calibrated, its point forecasts are not better).
+Counts describe the advertisements collected, not the whole job market. Job field, level and work mode are read from titles by rules (about 89% right in a 150-title hand check). Skill reading is rule-based and strongest on English text; French ads use a French-aware reader, tested on a sample labelled by the assistant (see its [model card](docs/model_cards/french_skill_reader.md)). Only a few ads state their pay, so pay figures are examples, not going rates. No forecast is shown because the history held is too short to beat a naive guess; a Bayesian model was tried too and did not beat it either (its ranges are better calibrated, its point forecasts are not better).
 
 ## License
 

@@ -1,19 +1,19 @@
 {
- "ads_used": 758660,
+ "ads_used": 762167,
  "skill_graph": {
   "skills": 331,
-  "edges": 5805,
+  "edges": 5808,
   "clusters": 18,
-  "category_purity": 0.39,
+  "category_purity": 0.393,
   "purity_if_one_big_cluster": 0.151,
-  "modularity": 0.478
+  "modularity": 0.479
  },
  "role_graph": {
-  "roles": 251,
+  "roles": 252,
   "neighbours_per_role": 12,
-  "top5_same_field": 0.638,
-  "same_field_by_chance": 0.081
+  "top5_same_field": 0.634,
+  "same_field_by_chance": 0.08
  },
- "seconds": 89,
+ "seconds": 32,
  "note": "Edges describe skills named in the same ads and roles with alike skill profiles. They are not observed career moves."
 }

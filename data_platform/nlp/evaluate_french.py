@@ -94,7 +94,7 @@ def main() -> None:
         out["all_french_ads"] = {"ads": n, "skills_per_ad_english_reader": round(nb / n, 2), "skills_per_ad_french_reader": round(nn / n, 2), "ads_with_no_skill_english": zb, "ads_with_no_skill_french": zn}
     out["limits"] = ["Alias list and labels were both written by the assistant; no human checked either.", "Levels (required / preferred) and standard company paragraphs use English cues and are not reliable for French.",
                      "One language only. Other languages (German, Spanish, Italian, Chinese) are read as before.", "Skills the taxonomy lacks (for example XML, PL/SQL) are not found in any language.",
-                     "The French reader is used by extract_any() and is not yet wired into the main pipeline or the warehouse: stored skills for French ads are unchanged."]
+                     "Stored skills for French ads were replaced by apply_french.py; the main pipeline (nlp.run) still reads English only and would undo this if re-run."]
     (ROOT / "reports/nlp/french_skill_eval.json").write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(out, indent=1, ensure_ascii=False))
 
